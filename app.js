@@ -1544,7 +1544,7 @@ function openUgImportDialog() {
     </div>
     <div class="ug-import-dialog-row">
       <button class="variant-save-dialog-btn" id="ugImportParseBtn" onclick="parseUgImportPreview()">🔍 Tolka text</button>
-      <span class="ug-import-dialog-hint">Ackordrad ovanför textrad eller inline som <code>[G]text</code>, sektioner som <code>[Vers]</code>/<code>[Refräng]</code></span>
+      <span class="ug-import-dialog-hint">Ackordrad ovanför textrad eller inline som <code>[G]text</code>, sektioner som <code>[Vers]</code>/<code>[Refräng]</code> eller <code>Intro:</code></span>
     </div>
     <div class="variant-save-dialog-group">
       <label class="variant-save-dialog-label">Titel</label>
@@ -1630,7 +1630,11 @@ function parseUgImportPreview() {
     previewEl.innerHTML = parsed.sections.map(sec => `
       <div class="ug-preview-section">
         <div class="ug-preview-label">${escHtml(sec.label)}</div>
-        ${sec.lines.map(line => `<pre class="ug-preview-line">${escHtml(line.c)}${line.c ? '\n' : ''}${escHtml(line.l)}</pre>`).join('')}
+        ${sec.lines.map(line => line.c.includes('|')
+          // Takter ("Em|D" / "|(X2)") visas som en rad med taktstreck.
+          ? `<pre class="ug-preview-line">${escHtml(line.c.split('|').join(' | '))}  ${escHtml(line.l.replace(/\|/g, ''))}</pre>`
+          : `<pre class="ug-preview-line">${escHtml(line.c)}${line.c ? '\n' : ''}${escHtml(line.l)}</pre>`
+        ).join('')}
       </div>
     `).join('');
   }

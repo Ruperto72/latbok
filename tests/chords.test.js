@@ -380,10 +380,10 @@ describe('parseUgImportText', () => {
     ]);
   });
 
-  it('lägger en taktstrecksrad utan text i c', () => {
+  it('gör en taktstrecksrad utan text till takter med lika många tomma texttakter', () => {
     const text = ['[Intro]', '|C|G/B|Am|Em/G|'].join('\n');
     const result = parseUgImportText(text);
-    assert.deepEqual(result.sections[0].lines, [{ c: '|C|G/B|Am|Em/G|', l: '' }]);
+    assert.deepEqual(result.sections[0].lines, [{ c: 'C|G/B|Am|Em/G', l: '|||' }]);
   });
 
   it('normaliserar b-ackord även i inline-format och tonart', () => {
@@ -487,6 +487,45 @@ describe('parseUgImportText', () => {
     const result = parseUgImportText(text);
     assert.equal(result.title, 'Wonderwall');
     assert.equal(result.artist, 'Oasis');
+  });
+
+  it('treats "Intro:" as a section header and keeps blank lines inside it', () => {
+    const text = [
+      'Intro:',
+      '| Em Em | Em Em |',
+      ' ',
+      '| Em Em | D  D  | (X2)',
+      ' ',
+      '           Em              D',
+      'Jag är en lugn person med takt',
+    ].join('\n');
+    const result = parseUgImportText(text);
+    assert.equal(result.sections.length, 2);
+    assert.equal(result.sections[0].label, 'Intro');
+    assert.deepEqual(result.sections[0].lines.map(l => l.c), ['Em Em|Em Em', 'Em Em|D D']);
+    assert.equal(result.sections[1].label, 'Vers 1');
+  });
+
+  it('turns a bar-line chord row into app measures with matching lyric measures', () => {
+    const text = ['Intro:', '| Em Em | D  D  | C  C  | D  Em | (X2)'].join('\n');
+    const rad = parseUgImportText(text).sections[0].lines[0];
+    assert.equal(rad.c, 'Em Em|D D|C C|D Em');
+    assert.equal(rad.l, '|||(X2)');
+  });
+
+  it('blanks out bar characters in a chord row above lyrics without moving chords', () => {
+    const text = ['[Vers]', '| G    D |', 'Jag vill ha mer'].join('\n');
+    const rad = parseUgImportText(text).sections[0].lines[0];
+    assert.equal(rad.c, '  G    D');
+    assert.equal(rad.l, 'Jag vill ha mer');
+  });
+
+  it('accepts Swedish colon headers with numbers but not arbitrary "Word:" lyrics', () => {
+    const text = ['Refräng 2:', 'C', 'Text', '', 'Han sa:', 'G', 'Mer text'].join('\n');
+    const result = parseUgImportText(text);
+    assert.equal(result.sections[0].label, 'Refräng 2');
+    assert.equal(result.sections[0].lines[0].l, 'Text');
+    assert.ok(result.sections.every(s => s.label !== 'Han sa'));
   });
 
   it('returns no sections for empty input', () => {

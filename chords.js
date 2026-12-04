@@ -75,6 +75,14 @@ const UG_SECTION_LABELS = {
   'breakdown': 'Breakdown',
 };
 
+// Rubriker utan hakparentes ("Intro:", "Refräng 2:") godtas bara för kända
+// sektionsord — annars skulle en textrad som "Han sa:" bli en rubrik.
+const UG_COLON_HEADER_RE = /^([A-Za-zÀ-ÿ\- ]+?)\s*(\d+)?\s*:$/;
+const UG_COLON_HEADER_WORDS = new Set([
+  ...Object.keys(UG_SECTION_LABELS),
+  'vers', 'refräng', 'brygga', 'stick', 'mellanspel', 'slut', 'förspel', 'efterspel',
+]);
+
 // Avgör om en rad ser ut att bestå enbart av ackord (ev. blandat med
 // repetitionsmarkörer som "x2") snarare än sångtext. Taktstreck räknas som
 // avgränsare, så "|C|G/B|Am|" är en ackordrad och inte en textrad.
@@ -89,10 +97,19 @@ export function isUgChordLine(line) {
 // Avgör om en rad är en sektionsrubrik, dvs. HELA raden är en enda
 // hakparentes vars innehåll INTE ser ut som ett ackord — "[Vers 1]" är en
 // rubrik, "[C]" är ett inline-ackord (se isUgInlineChordLine).
+function ugSectionHeaderText(line) {
+  const trimmed = line.trim();
+  const m = trimmed.match(UG_SECTION_HEADER_RE);
+  if (m) return UG_CHORD_TOKEN_RE.test(m[1].trim()) ? null : m[1];
+  const c = trimmed.match(UG_COLON_HEADER_RE);
+  if (c && UG_COLON_HEADER_WORDS.has(c[1].trim().toLowerCase().replace(/\s+/g, '-'))) {
+    return trimmed.slice(0, -1);
+  }
+  return null;
+}
+
 function isUgSectionHeader(line) {
-  const m = line.trim().match(UG_SECTION_HEADER_RE);
-  if (!m) return false;
-  return !UG_CHORD_TOKEN_RE.test(m[1].trim());
+  return ugSectionHeaderText(line) !== null;
 }
 
 // Avgör om en rad innehåller ackord skrivna inline i hakparenteser mitt i
@@ -136,6 +153,24 @@ export function parseUgInlineChordLine(line) {
   });
 
   return { c: chordLine, l: plain };
+}
+
+// "| Em Em | D D | (X2)" → { c: "Em Em|D D", l: "|(X2)" }: appens taktformat,
+// med lika många (tomma) texttakter så renderSong() inte flaggar takt-mismatch.
+// En repetitionsmarkör hamnar som text i sista takten.
+function ugBarLineToMeasures(raw) {
+  const delar = raw.trim().split('|').map(d => d.trim().replace(/\s+/g, ' '));
+  let repeat = '';
+  const sista = delar[delar.length - 1];
+  if (sista && sista.split(' ').every(t => UG_REPEAT_TOKEN_RE.test(t))) {
+    repeat = sista;
+    delar.pop();
+  }
+  const takter = delar.filter(Boolean);
+  return {
+    c: preferSharpSpelling(takter.join('|')),
+    l: takter.map((_, k) => (k === takter.length - 1 ? repeat : '')).join('|'),
+  };
 }
 
 // Slår upp en sektionsrubrik ("Verse 1", "Chorus") mot svenska etiketter.
@@ -190,8 +225,17 @@ export function parseUgImportText(rawText) {
   const labelCounts = {};
   let current = null;
   let currentIsAuto = false;
+  let currentIsColon = false;
+  let currentHasLyrics = false;
   let autoVerseCount = 0;
   let i = 0;
+
+  const isLyric = l => l !== undefined && l.trim() !== '' && !isUgChordLine(l) && !isUgSectionHeader(l);
+  const lyricsFollow = (from) => {
+    let j = from;
+    while (j < bodyLines.length && !bodyLines[j].trim()) j++;
+    return isLyric(bodyLines[j]) || (j < bodyLines.length && isUgChordLine(bodyLines[j]) && isLyric(bodyLines[j + 1]));
+  };
 
   while (i < bodyLines.length) {
     const raw = bodyLines[i];
@@ -200,16 +244,23 @@ export function parseUgImportText(rawText) {
     if (!trimmed) {
       // Tom rad avslutar bara en auto-genererad sektion (utan [header]) —
       // sektioner med explicit header behåller sina tomrader som styckepaus.
+      // Undantag: ett "Intro:" med bara ackord slutar där sångtexten börjar,
+      // annars hamnar hela låten under introt när inga fler rubriker finns.
       if (current && currentIsAuto) { current = null; }
+      else if (current && currentIsColon && !currentHasLyrics && lyricsFollow(i)) {
+        current = null;
+      }
       i++;
       continue;
     }
 
-    if (isUgSectionHeader(trimmed)) {
-      const headerMatch = trimmed.match(UG_SECTION_HEADER_RE);
-      current = { label: mapUgSectionLabel(headerMatch[1], labelCounts), lines: [] };
+    const headerText = ugSectionHeaderText(trimmed);
+    if (headerText !== null) {
+      current = { label: mapUgSectionLabel(headerText, labelCounts), lines: [] };
       sections.push(current);
       currentIsAuto = false;
+      currentIsColon = !UG_SECTION_HEADER_RE.test(trimmed);
+      currentHasLyrics = false;
       i++;
       continue;
     }
@@ -222,12 +273,17 @@ export function parseUgImportText(rawText) {
     }
 
     if (isUgChordLine(raw)) {
-      const next = bodyLines[i + 1];
-      const nextIsLyric = next !== undefined && next.trim() !== ''
-        && !isUgChordLine(next) && !isUgSectionHeader(next);
-      if (nextIsLyric) {
-        current.lines.push({ c: preferSharpSpelling(raw.replace(/\s+$/, '')), l: next.replace(/\s+$/, '') });
+      if (isLyric(bodyLines[i + 1])) {
+        const next = bodyLines[i + 1];
+        // '|' är taktsyntax i appen och måste matcha textens takter — ovanför
+        // en textrad blankas de ut, ett-mot-ett så positionerna står kvar.
+        const c = raw.replace(/\|/g, ' ').replace(/\s+$/, '');
+        current.lines.push({ c: preferSharpSpelling(c), l: next.replace(/\s+$/, '') });
+        currentHasLyrics = true;
         i += 2;
+      } else if (raw.includes('|')) {
+        current.lines.push(ugBarLineToMeasures(raw));
+        i += 1;
       } else {
         current.lines.push({ c: preferSharpSpelling(raw.replace(/\s+$/, '')), l: '' });
         i += 1;
@@ -235,9 +291,11 @@ export function parseUgImportText(rawText) {
     } else if (isUgInlineChordLine(raw)) {
       const rad = parseUgInlineChordLine(raw.replace(/\s+$/, ''));
       current.lines.push({ ...rad, c: preferSharpSpelling(rad.c) });
+      if (rad.l.trim()) currentHasLyrics = true;
       i += 1;
     } else {
       current.lines.push({ c: '', l: raw.replace(/\s+$/, '') });
+      currentHasLyrics = true;
       i += 1;
     }
   }
