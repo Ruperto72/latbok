@@ -5,6 +5,8 @@
 
 import { createHash } from 'crypto';
 import { readFileSync, writeFileSync } from 'fs';
+import { resolve } from 'path';
+import { fileURLToPath } from 'url';
 
 // sw.js själv ingår inte — dess innehåll ändras av den här stämplingen.
 const HASHED_FILES = [
@@ -37,21 +39,51 @@ function readSw() {
   return { source, current: match[1] };
 }
 
-const expected = cacheNameFor();
-const { source, current } = readSw();
+// Versionen i inställningsbladet stämplas från package.json före hashningen —
+// index.html ingår i hashen, så en ny version ger också nytt CACHE_NAME.
+const VERSION_FILE = 'index.html';
+const VERSION_RE = /(<span id="appVersion">)([^<]*)(<\/span>)/;
+const FIX_HINT = 'Kör "npm run cache" (eller "npm run dist") och committa ändringen.';
 
-if (process.argv.includes('--check')) {
-  if (current !== expected) {
-    console.error(
-      `${SW_FILE} har CACHE_NAME '${current}' men källfilerna ger '${expected}'.\n` +
-      `Kör "npm run cache" (eller "npm run dist") och committa ändringen.`
-    );
+// --check samlar alla fel innan den avslutar, så CI visar allt som är inaktuellt
+// på en gång i stället för bara det första.
+function main(check) {
+  const errors = [];
+
+  const version = `v${JSON.parse(readFileSync('package.json', 'utf8')).version}`;
+  const html = readFileSync(VERSION_FILE, 'utf8');
+  const htmlMatch = html.match(VERSION_RE);
+  if (!htmlMatch) throw new Error(`Hittade ingen appVersion-span i ${VERSION_FILE}`);
+  const shownVersion = htmlMatch[2];
+
+  if (shownVersion === version) {
+    if (check) console.log(`appVersion är aktuell (${version})`);
+  } else if (check) {
+    errors.push(`${VERSION_FILE} visar '${shownVersion}' men package.json har '${version}'.`);
+  } else {
+    writeFileSync(VERSION_FILE, html.replace(VERSION_RE, `$1${version}$3`));
+    console.log(`appVersion ${shownVersion} → ${version}`);
+  }
+
+  const expected = cacheNameFor();
+  const { source, current } = readSw();
+
+  if (current === expected) {
+    console.log(`CACHE_NAME är ${check ? '' : 'redan '}aktuell (${current})`);
+  } else if (check) {
+    errors.push(`${SW_FILE} har CACHE_NAME '${current}' men källfilerna ger '${expected}'.`);
+  } else {
+    writeFileSync(SW_FILE, source.replace(CACHE_NAME_RE, `const CACHE_NAME = '${expected}';`));
+    console.log(`CACHE_NAME ${current} → ${expected}`);
+  }
+
+  if (errors.length) {
+    console.error([...errors, FIX_HINT].join('\n'));
     process.exit(1);
   }
-  console.log(`CACHE_NAME är aktuell (${current})`);
-} else if (current === expected) {
-  console.log(`CACHE_NAME är redan aktuell (${current})`);
-} else {
-  writeFileSync(SW_FILE, source.replace(CACHE_NAME_RE, `const CACHE_NAME = '${expected}';`));
-  console.log(`CACHE_NAME ${current} → ${expected}`);
+}
+
+// Bara när skriptet körs direkt — en import av cacheNameFor() ska inte skriva filer.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.includes('--check'));
 }

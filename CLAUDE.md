@@ -30,6 +30,10 @@ måste göras för hand vid varje sådan commit:
 
 Rena data-/dokumentationsändringar (nya låtar, README, kommentarer) kräver ingen bump.
 
+Versionen visas överst i inställningsbladet (`#appVersion` i `index.html`). `npm run cache`
+stämplar in den från `package.json` före cache-hashningen, och `npm run cache:check` felar
+om den inte stämmer — kör alltså `npm run dist` efter en bump.
+
 ## Service Worker & mobilcache
 
 `sw.js` (och `dist/sw.js`) cachar statiska filer med **cache-first**. Mobila enheter fastnar i gammal cache om `CACHE_NAME` inte byts.
