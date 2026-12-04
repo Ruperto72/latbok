@@ -513,6 +513,7 @@ function toggleAutoScroll() {
       display.classList.remove('autoscrolling');
       display.style.transform = '';
     }
+    reloadIfSwPending();
   }
 }
 
@@ -2479,8 +2480,38 @@ Object.assign(window, {
 });
 
 // ─── Service Worker ───
+// sw.js gör skipWaiting() + clients.claim(), så en ny version tar över direkt —
+// men sidan som redan är öppen kör fortfarande den gamla koden tills den laddas
+// om. Utan det här krävdes två omstarter för att se en ny version, och en
+// hemskärms-PWA som bara väcks ur bakgrunden letade aldrig efter uppdateringar.
+let swReloadPending = false;
+
+// Ladda aldrig om mitt i en synlig auto-scroll — vänta tills scrollen stoppas
+// eller appen göms. Låtredigeraren och dialogerna kan ha osparade ändringar och
+// spärrar helt; omladdningen sker då vid nästa tillfälle de är stängda.
+function reloadIfSwPending() {
+  if (!swReloadPending) return;
+  if (songEditorMode || document.querySelector('.variant-save-dialog-backdrop')) return;
+  if (scrollActive && document.visibilityState === 'visible') return;
+  swReloadPending = false;
+  location.reload();
+}
+
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(err => {
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Första installationen ska inte trigga en omladdning
+    if (!hadController) { hadController = true; return; }
+    swReloadPending = true;
+    reloadIfSwPending();
+  });
+
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      else reloadIfSwPending();
+    });
+  }).catch(err => {
     console.warn('SW registration failed:', err);
   });
 }
