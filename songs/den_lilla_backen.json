@@ -1,0 +1,184 @@
+{
+  "title": "Den Lilla Bäcken",
+  "artist": "Allan Edwall",
+  "key": "Am",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "            Am6      B7          Em   Em/D",
+          "l": "Jag var ett barn med klara ljuva sinnen"
+        },
+        {
+          "c": "           F#7/C#  B7         Em",
+          "l": "och på mitt väsen solen lyste ned"
+        },
+        {
+          "c": "             Am7       D7       Gmaj7  Em7",
+          "l": "Mitt liv var nytt och ännu utan minnen"
+        },
+        {
+          "c": "          F#m7b5 B7           Em",
+          "l": "och genom natten månen stilla gled"
+        },
+        {
+          "c": "            Am6     B7            Em   Em/D",
+          "l": "Och jag var ung med fasta steg på jorden"
+        },
+        {
+          "c": "          F#7/C#      B7             Em",
+          "l": "Jag levde fritt bland träd och vilda djur"
+        },
+        {
+          "c": "          Am7  D7          Gmaj7 Em7",
+          "l": "Och som i lera formade jag orden"
+        },
+        {
+          "c": "             F#m7b5   B7          Em",
+          "l": "och rent var hjärtat som de kommo ur"
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "    Am               Em",
+          "l": "Och lilla bäcken mot älven rinner"
+        },
+        {
+          "c": "    B7               Em",
+          "l": "Och älven rinner mot stora hav"
+        },
+        {
+          "c": "    Am              Em",
+          "l": "Och aldrig någonsin mer man finner"
+        },
+        {
+          "c": "    B7                Em",
+          "l": "var lilla bäcken blev av"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "                Am6     B7               Em   Em/D",
+          "l": "Och jag blev en man med hatt och stövlar tunga"
+        },
+        {
+          "c": "          F#7/C#      B7             Em",
+          "l": "och lärde tyglarna av lämplighet och sed"
+        },
+        {
+          "c": "          Am7    D7             Gmaj7 Em7",
+          "l": "och lärde le när marken tycktes gunga"
+        },
+        {
+          "c": "              F#m7b5      B7       Em",
+          "l": "av tyngd från fiender som högg oss ned"
+        },
+        {
+          "c": "           Am6     B7          Em     Em/D",
+          "l": "Jag ser på världen genom dödas blickar"
+        },
+        {
+          "c": "           F#7/C# B7             Em7",
+          "l": "Med andras oro    köper jag min frid"
+        },
+        {
+          "c": "          Am7              D7    Gmaj7  Em7",
+          "l": "och nedåt slår jag när jag uppåt slickar"
+        },
+        {
+          "c": "            F#m7b5    B7         Em",
+          "l": "och snarkar däst med själens nöd bredvid"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "    Am               Em",
+          "l": "Och lilla bäcken mot älven rinner"
+        },
+        {
+          "c": "    B7               Em",
+          "l": "Och älven rinner mot stora hav"
+        },
+        {
+          "c": "    Am              Em",
+          "l": "Och aldrig någonsin mer man finner"
+        },
+        {
+          "c": "    B7                Em",
+          "l": "var lilla bäcken blev av"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "           Am6     B7           Em     Em/D",
+          "l": "Jag samlar tid som musen samlar skulor"
+        },
+        {
+          "c": "            F#7/C#  B7            Em7",
+          "l": "Till livets byggnad samlar jag på år"
+        },
+        {
+          "c": "            Am7       D7                 Gmaj7 Em7",
+          "l": "för allting stort och starkt är byggt av smulor"
+        },
+        {
+          "c": "          F#m7b5    B7          Em",
+          "l": "och sanningen    av ångrad lögn består"
+        },
+        {
+          "c": "          Am6      B7           Em     Em/D",
+          "l": "I munnens valv jag känner orden klinga"
+        },
+        {
+          "c": "        F#7/C#   B7             Em7",
+          "l": "som återskall av allt som sagts förut"
+        },
+        {
+          "c": "           Am7      D7         Gmaj7 Em7",
+          "l": "Min tro är klen och klokskapen ringa"
+        },
+        {
+          "c": "            F#m7b5  B7            Em",
+          "l": "och allt är början, mitt oppi och slut"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 3",
+      "lines": [
+        {
+          "c": "    Am               Em",
+          "l": "Och lilla bäcken mot älven rinner"
+        },
+        {
+          "c": "    B7               Em",
+          "l": "Och älven rinner mot stora hav"
+        },
+        {
+          "c": "    Am              Em",
+          "l": "Och aldrig någonsin mer man finner"
+        },
+        {
+          "c": "    B7                Em",
+          "l": "var lilla bäcken blev av"
+        }
+      ]
+    }
+  ]
+}

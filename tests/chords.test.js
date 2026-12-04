@@ -520,6 +520,24 @@ describe('parseUgImportText', () => {
     assert.equal(rad.l, 'Jag vill ha mer');
   });
 
+  it('labels repeated header-less blocks as Refräng and renumbers the verses', () => {
+    const text = [
+      'C', 'Första versen', '',
+      'G', 'Refrängtext', '',
+      'C', 'Andra versen', '',
+      'G ', 'Refrängtext', '',
+      'Am', 'Slutet',
+    ].join('\n');
+    const labels = parseUgImportText(text).sections.map(s => s.label);
+    assert.deepEqual(labels, ['Vers 1', 'Refräng', 'Vers 2', 'Refräng', 'Vers 3']);
+  });
+
+  it('leaves explicit headers alone when looking for repeated blocks', () => {
+    const text = ['[Verse]', 'C', 'Samma', '', '[Verse]', 'C', 'Samma'].join('\n');
+    const labels = parseUgImportText(text).sections.map(s => s.label);
+    assert.deepEqual(labels, ['Vers', 'Vers 2']);
+  });
+
   it('accepts Swedish colon headers with numbers but not arbitrary "Word:" lyrics', () => {
     const text = ['Refräng 2:', 'C', 'Text', '', 'Han sa:', 'G', 'Mer text'].join('\n');
     const result = parseUgImportText(text);

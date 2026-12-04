@@ -1,0 +1,147 @@
+{
+  "title": "Blinkar Blå",
+  "artist": "Adolphson & Falk",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "Em  (x2)  Em  Bm  Cadd9  B7",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "     Em                          Bm    Cadd9                             B7",
+          "l": "På panelen ser jag lamporna som lyser.   Processens steg står under min kontroll."
+        },
+        {
+          "c": "            Em                  Bm             Cadd9                    B7",
+          "l": "Jag håller ögonen på datorns analyser. Här har ovissheten spelat ut sin roll."
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "                   C         Dsus2         Em",
+          "l": "Kontrollen blinkar blå, en signal för det säkra."
+        },
+        {
+          "c": "                   C          Dsus2        Em",
+          "l": "Kontrollen blinkar blå, då är allt som det ska."
+        },
+        {
+          "c": "              Cmaj7   Dsus2                  Em",
+          "l": "Om skärmen är normal,    finns inga skäl att tveka."
+        },
+        {
+          "c": "                       C           Dsus2         Bsus4",
+          "l": "När kontrollen blinkar blå, då är allt   som det ska."
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "       Em                           Bm             Cadd9                    B7",
+          "l": "Men i nattens tysta timmar har jag undrat, vad som händer där tekniken inte ser."
+        },
+        {
+          "c": "         Em                       Bm             Cadd9                    B7",
+          "l": "Vad som döljer sig i tujaträdens skugga. Och jag känner oron växa mer och mer."
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "                        C         Dsus2        Em",
+          "l": "Men kontrollen blinkar blå, en signal för det säkra."
+        },
+        {
+          "c": "                   C          Dsus2        Em",
+          "l": "Kontrollen blinkar blå, då är allt som det ska."
+        },
+        {
+          "c": "              Cmaj7   Dsus2                  Em",
+          "l": "Om skärmen är normal,    finns inga skäl att tveka."
+        },
+        {
+          "c": "                       C           Dsus2         Bsus4",
+          "l": "När kontrollen blinkar blå, då är allt   som det ska."
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "                Em                      Bm     Cadd9                      B7",
+          "l": "Men det finns frågor datorn inte kan besvara. Signaler som jag inte kan förstå."
+        },
+        {
+          "c": "               Em                       Bm",
+          "l": "Det finns så mycket som vi inte kan förklara."
+        },
+        {
+          "c": "           Cadd9                       B7",
+          "l": "Det finns krafter som vi aldrig kan rå på."
+        }
+      ]
+    },
+    {
+      "label": "Instrumental",
+      "lines": [
+        {
+          "c": "Em  Bm  Cadd9  B7  x2",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Refräng 3",
+      "lines": [
+        {
+          "c": "                        C         Dsus2        Em",
+          "l": "Men kontrollen blinkar blå, en signal för det säkra."
+        },
+        {
+          "c": "                   C          Dsus2        Em",
+          "l": "Kontrollen blinkar blå, då är allt som det ska."
+        },
+        {
+          "c": "              Cmaj7   Dsus2                  Em",
+          "l": "Om skärmen är normal,    finns inga skäl att tveka."
+        },
+        {
+          "c": "                       C           Dsus2         Bsus4",
+          "l": "När kontrollen blinkar blå, då är allt   som det ska."
+        }
+      ]
+    },
+    {
+      "label": "Outro",
+      "lines": [
+        {
+          "c": "Em  Bm  Cadd9  B7",
+          "l": ""
+        },
+        {
+          "c": "",
+          "l": "(repeat and fade)"
+        }
+      ]
+    }
+  ]
+}

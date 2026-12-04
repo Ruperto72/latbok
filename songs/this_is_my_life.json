@@ -1,0 +1,157 @@
+{
+  "title": "This Is My Life",
+  "artist": "Gasolin'",
+  "key": "C",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "",
+          "l": "C - C - C - C"
+        }
+      ]
+    },
+    {
+      "label": "Vers",
+      "lines": [
+        {
+          "c": "        C            G   Am          F",
+          "l": "        This is my life, this is my time."
+        },
+        {
+          "c": "         Am                G       F   C    C",
+          "l": "        Just show me the light and I'd go there."
+        },
+        {
+          "c": "        C            G    Am          F",
+          "l": "         Give me the wine, bitter and sweet,"
+        },
+        {
+          "c": "        Am                   G             F     C    C",
+          "l": "         and a little bit of bread, that's all I need."
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "        Am                    E7",
+          "l": "         No, I don't want the gold from Xanadu"
+        },
+        {
+          "c": "           F                       C          Am",
+          "l": "         I think I leave it all to you, oh oh oh"
+        },
+        {
+          "c": "                      G      F       C    C",
+          "l": "         this is my life and I don't care."
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "        C           G             Am                    F",
+          "l": "         This is my street, oh oh oh, are you restless feet"
+        },
+        {
+          "c": "",
+          "l": "        Am        G     F       C - C"
+        },
+        {
+          "c": "",
+          "l": "         carry me on to anywhere."
+        },
+        {
+          "c": "        C         G    Am          F",
+          "l": "         Take the fear, take it away,"
+        },
+        {
+          "c": "        Am                 G         F        C   C",
+          "l": "         and give me some hope, for one more day."
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "        Am               E7",
+          "l": "         I saw a ghost behind the door"
+        },
+        {
+          "c": "                  F                              C           Am",
+          "l": "         when the kids were coming home from the war, oh wow wow"
+        },
+        {
+          "c": "                     G          F       C    C",
+          "l": "         with broken dreams and nothing more."
+        },
+        {
+          "c": "        Am                 E7",
+          "l": "         I heard a woman, singing her song"
+        },
+        {
+          "c": "                    F                   C             Am",
+          "l": "         and it was good, and warm and strong, oh wow wow"
+        },
+        {
+          "c": "                     G      F          C   C",
+          "l": "         She made me cry, I don't know why."
+        }
+      ]
+    },
+    {
+      "label": "Solo",
+      "lines": [
+        {
+          "c": "",
+          "l": "        C - G - Am - F - Am - G  F - C - C"
+        },
+        {
+          "c": "",
+          "l": "        C - G - Am - F - Am - G  F - C - C"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 3",
+      "lines": [
+        {
+          "c": "        Am                 E7",
+          "l": "        There's a woman singing her song"
+        },
+        {
+          "c": "                    F                   C            Am",
+          "l": "        and it was good and warm and strong, oh wow wow"
+        },
+        {
+          "c": "                     G      F         C   C",
+          "l": "        She makes me cry I don't know why"
+        },
+        {
+          "c": "        Am               E7",
+          "l": "         I don't want to bring you down"
+        },
+        {
+          "c": "             F                    C             Am",
+          "l": "         I think it's good to be here, wow wow wow"
+        },
+        {
+          "c": "",
+          "l": "                    G        F       C    C (break)"
+        },
+        {
+          "c": "",
+          "l": "         this is my life and I don't care."
+        }
+      ]
+    }
+  ]
+}

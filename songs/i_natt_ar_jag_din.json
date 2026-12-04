@@ -1,0 +1,104 @@
+{
+  "title": "I Natt Är Jag Din",
+  "artist": "Tomas Ledin",
+  "key": "C",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "",
+          "l": "Intro: C  Csus4  C  Csus4   (Some picking)"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "C                 G     F                              C",
+          "l": "   Dra ner rullgardinen,   släck alla lampor som stör."
+        },
+        {
+          "c": "                   G     F                      C",
+          "l": "Lägg dig ner och lyssna,    på stadens skrik utanför,"
+        },
+        {
+          "c": "Em             Dm          D               G",
+          "l": "   Vänd dig om sakta,  och le, som bara du gör."
+        },
+        {
+          "c": "C                F   Dm7             C",
+          "l": "   I natt är jag din,   I natt är du min"
+        },
+        {
+          "c": "              F        Dm7           C       C  F  G  F  C",
+          "l": "Och ingen ska,   få ta,   natten ifrån oss."
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "C                 G     F                             C",
+          "l": "   Nu är timmen slagen,   det är slut på blickar och prat"
+        },
+        {
+          "c": "                   G     F                     C",
+          "l": "Jag bjuder dej min kropp,   serverad på silverfat"
+        },
+        {
+          "c": "Em                 Dm          D               G",
+          "l": "   Allt som hörs i huset,   är grannens TV-apparat"
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "C                F   Dm7             C",
+          "l": "   I natt är jag din,   I natt är du min"
+        },
+        {
+          "c": "              F        Dm7           C       C  F  G  F  C",
+          "l": "Och ingen ska,   få ta,   natten ifrån oss."
+        }
+      ]
+    },
+    {
+      "label": "Vers 5",
+      "lines": [
+        {
+          "c": "C                  G       F                    C",
+          "l": "   Jag har alltid tyckt om,  att gömma mej ett tag"
+        },
+        {
+          "c": "             G      F                        C",
+          "l": "Smeka dej i mörkret,   och glömma att jag är jag"
+        },
+        {
+          "c": "Em            Dm               D                          G",
+          "l": "   Bara vara människa,   och njuta tills natten blir till dag."
+        }
+      ]
+    },
+    {
+      "label": "Vers 6",
+      "lines": [
+        {
+          "c": "C                F   Dm7             C",
+          "l": "   I natt är jag din,   I natt är du min"
+        },
+        {
+          "c": "              F        Dm7           C       Csus4  C",
+          "l": "Och ingen ska,   få ta,   natten ifrån oss."
+        }
+      ]
+    }
+  ]
+}

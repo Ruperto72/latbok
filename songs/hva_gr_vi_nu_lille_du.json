@@ -1,0 +1,161 @@
+{
+  "title": "Hva Gør Vi Nu Lille Du",
+  "artist": "Gasolin'",
+  "key": "G",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "G",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "G           D7           G",
+          "l": "Jeg kom til verden på 5. sal"
+        },
+        {
+          "c": "G                      C          G",
+          "l": "min far var tosset min mor var normal"
+        },
+        {
+          "c": "G                   D7        C       G",
+          "l": "men da de kørte ham væk sagde mor til mig"
+        },
+        {
+          "c": "Am          D7  C      G",
+          "l": "Hvad gør vi nu, lille du?"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "G         D7            G",
+          "l": "Jeg gik i skole i mange år"
+        },
+        {
+          "c": "G                    C   G",
+          "l": "røg på fabrik og fik mavesår"
+        },
+        {
+          "c": "G        D7           C          G",
+          "l": "og så en dag sparked' bossen mig ud."
+        },
+        {
+          "c": "Am           D7  C      G",
+          "l": "Hvad gør man så, lille du?"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "G        D7             G",
+          "l": "Og tiden gik og jeg gik med"
+        },
+        {
+          "c": "G                    C        G",
+          "l": "jeg fløj af sted fra sted til sted"
+        },
+        {
+          "c": "G              D7       C           G",
+          "l": "og gadens løse fugle de fløjted' og sang"
+        },
+        {
+          "c": "Am           D7  C       G",
+          "l": "Hvor skal vi hen, lille du?"
+        }
+      ]
+    },
+    {
+      "label": "Brygga",
+      "lines": [
+        {
+          "c": "G D7 G",
+          "l": ""
+        },
+        {
+          "c": "G C G",
+          "l": ""
+        },
+        {
+          "c": "G D7 C G",
+          "l": ""
+        },
+        {
+          "c": "Am D7 C G",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "",
+          "l": "(Spoken)"
+        },
+        {
+          "c": "G         D7                                    G",
+          "l": "Men så en dag gik jeg op til ministeren og sagde"
+        },
+        {
+          "c": "G                C                   G",
+          "l": "Du der - få lige fødderne ned og ta' hatten af!"
+        },
+        {
+          "c": "G    D7                    C                 G",
+          "l": "Mand kan du ikke se at det hele er ved at gå fuldstændig agurk?!"
+        },
+        {
+          "c": "Am             D7      C     G",
+          "l": "Så hvad gør vi nu, din gamle skurk?"
+        },
+        {
+          "c": "G                      D7         C             G",
+          "l": "Men han grinte bare og sagde Dig, du kan sgu gå fanden i vold!"
+        },
+        {
+          "c": "Am            D7  C      G",
+          "l": "Så det gør vi nu, lille du."
+        },
+        {
+          "c": "G",
+          "l": "Ja, vi gør!"
+        }
+      ]
+    },
+    {
+      "label": "Outro",
+      "lines": [
+        {
+          "c": "G D7 G",
+          "l": ""
+        },
+        {
+          "c": "G C G",
+          "l": ""
+        },
+        {
+          "c": "G D7 C G",
+          "l": ""
+        },
+        {
+          "c": "Am D7 C G",
+          "l": ""
+        }
+      ]
+    }
+  ]
+}

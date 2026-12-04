@@ -227,7 +227,6 @@ export function parseUgImportText(rawText) {
   let currentIsAuto = false;
   let currentIsColon = false;
   let currentHasLyrics = false;
-  let autoVerseCount = 0;
   let i = 0;
 
   const isLyric = l => l !== undefined && l.trim() !== '' && !isUgChordLine(l) && !isUgSectionHeader(l);
@@ -266,8 +265,7 @@ export function parseUgImportText(rawText) {
     }
 
     if (!current) {
-      autoVerseCount++;
-      current = { label: `Vers ${autoVerseCount}`, lines: [] };
+      current = { label: '', lines: [], auto: true };
       sections.push(current);
       currentIsAuto = true;
     }
@@ -302,8 +300,25 @@ export function parseUgImportText(rawText) {
 
   return {
     ...detected,
-    sections: sections.filter(s => s.lines.length > 0).map(rescueChordLines),
+    sections: labelAutoSections(sections.filter(s => s.lines.length > 0).map(rescueChordLines)),
   };
+}
+
+// Sektioner utan rubrik namnges i efterhand: ett textblock som förekommer
+// minst två gånger är refrängen, resten numreras som verser i ordning.
+function labelAutoSections(sections) {
+  const textOf = s => s.lines.map(r => r.l.replace(/\|/g, '').trim()).filter(Boolean).join('\n');
+  const antal = {};
+  sections.forEach(s => {
+    const t = s.auto && textOf(s);
+    if (t) antal[t] = (antal[t] || 0) + 1;
+  });
+  let vers = 0;
+  return sections.map(({ auto, ...s }) => {
+    if (!auto) return s;
+    const label = antal[textOf(s)] > 1 ? 'Refräng' : `Vers ${++vers}`;
+    return { ...s, label };
+  });
 }
 
 // Sista skyddsnät: en ackordrad som ändå hamnat i l flyttas till c. Kriteriet är

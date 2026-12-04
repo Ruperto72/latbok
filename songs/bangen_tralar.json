@@ -1,0 +1,218 @@
+{
+  "title": "Bängen Trålar",
+  "artist": "Nationalteatern",
+  "key": "E",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers",
+      "lines": [
+        {
+          "c": "E",
+          "l": "Om du letar efter röka när du är i Göteborg"
+        },
+        {
+          "c": "E",
+          "l": "Upp vid Näckrosdammen,Vasaparken eller Femmans torg"
+        },
+        {
+          "c": "             B                                   A E",
+          "l": "Kom ihåg, skvallerbytta bingbång, sitter som på nålar"
+        },
+        {
+          "c": "B",
+          "l": "Ett tu tre är bängen där och trålar"
+        },
+        {
+          "c": "A",
+          "l": "Och torskar du finns ingen förmildrande omständighet"
+        },
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "E",
+          "l": "En september eftermiddag lägger man sej i Allén"
+        },
+        {
+          "c": "E",
+          "l": "Och man tänder liten braja, gottar sej i solens sken"
+        },
+        {
+          "c": "               B                                    A E",
+          "l": "Men du vet, skvallerbytta bing bång, slickar alla skålar"
+        },
+        {
+          "c": "B",
+          "l": "Ett, tu, tre är bängen där och trålar"
+        },
+        {
+          "c": "A",
+          "l": "Och torskar du finns ingen förmildrande omständighet"
+        },
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "        E                    D",
+          "l": "Och du går på en nit och sen åker du dit"
+        },
+        {
+          "c": "      A         G           A",
+          "l": "En semester på vatten och bröd"
+        },
+        {
+          "c": "        E                         D",
+          "l": "Där är tillvaron hård, där finns samhällets vård"
+        },
+        {
+          "c": "         A         G           A",
+          "l": "Och dom vårdar dej intill din död"
+        },
+        {
+          "c": "                E",
+          "l": "För sånt är systemet"
+        },
+        {
+          "c": "      E                       D",
+          "l": "Kolla in dom du gillar, dom tjejer och killar"
+        },
+        {
+          "c": "     A        G     A",
+          "l": "Som sitter i samma båt"
+        },
+        {
+          "c": "        E                       D",
+          "l": "Och gå hem och tänk över, fall någon behöver"
+        },
+        {
+          "c": "   A           G       A",
+          "l": "Polis för att göra nåt åt"
+        },
+        {
+          "c": "                  E",
+          "l": "Själva pundarproblemet"
+        }
+      ]
+    },
+    {
+      "label": "Solo",
+      "lines": [
+        {
+          "c": "B A E",
+          "l": ""
+        },
+        {
+          "c": "B A E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "A",
+          "l": "För dom som själv har nåt att dölja ropar på förstärkt polis"
+        },
+        {
+          "c": "A",
+          "l": "Propagandaapparaten skyddar dom på alla vis"
+        },
+        {
+          "c": "      B                               A E",
+          "l": "Miljonärerna och skattefifflarna går fria"
+        },
+        {
+          "c": "B",
+          "l": "Dom handlar aldrig bara för en tia"
+        },
+        {
+          "c": "A",
+          "l": "Och klasstillhörigheten är en förmildrande omständighet"
+        },
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "E",
+          "l": "För dom som själv har nåt att dölja ropar på förstärkt polis"
+        },
+        {
+          "c": "E",
+          "l": "Propagandaapparaten skyddar dom på alla vis"
+        },
+        {
+          "c": "      B                               A E",
+          "l": "Miljonärerna och skattefifflarna går fria"
+        },
+        {
+          "c": "B",
+          "l": "Dom handlar aldrig bara för en tia"
+        },
+        {
+          "c": "A",
+          "l": "Och klasstillhörigheten är en förmildrande omständighet"
+        },
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Outro",
+      "lines": [
+        {
+          "c": "E",
+          "l": ""
+        },
+        {
+          "c": "E",
+          "l": "Bängen trålar"
+        },
+        {
+          "c": "E",
+          "l": "Bängen trålar"
+        },
+        {
+          "c": "E",
+          "l": "Bängen trålar"
+        },
+        {
+          "c": "E",
+          "l": ""
+        }
+      ]
+    }
+  ]
+}

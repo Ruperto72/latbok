@@ -1,0 +1,304 @@
+{
+  "title": "Sent En Lördagskväll",
+  "artist": "Nationalteatern",
+  "key": "Am",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        },
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "   Am      F         E7",
+          "l": "Vi satt en kväll och pratade"
+        },
+        {
+          "c": "Dm      E7        Am",
+          "l": "Greven, Plast och jag"
+        },
+        {
+          "c": "   Am    F      E7",
+          "l": "Vi grundade med groggen"
+        },
+        {
+          "c": "    Dm       E7     Am",
+          "l": "Och hade det ganska bra"
+        },
+        {
+          "c": "   C           G",
+          "l": "Vi hade blivit gamla"
+        },
+        {
+          "c": "Dm     E7     Am",
+          "l": "Nästan hundra år"
+        },
+        {
+          "c": "   C                  G",
+          "l": "Vi satt som vi alltid hade gjort"
+        },
+        {
+          "c": "    Dm     E7    Am",
+          "l": "Och följde gamla spår"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "   Am  F     E7",
+          "l": "Vi talade om Sverige"
+        },
+        {
+          "c": "       Dm     E7     Am",
+          "l": "Som är landet där vi bor"
+        },
+        {
+          "c": "    Am   F       E7",
+          "l": "Där alla har det bra"
+        },
+        {
+          "c": "        Dm    E7       Am",
+          "l": "Och där ingen blir för stor"
+        },
+        {
+          "c": "    C           G",
+          "l": "Men varje fredagkväll"
+        },
+        {
+          "c": "       Dm E7      Am",
+          "l": "Tjuter varulven i sta'n"
+        },
+        {
+          "c": "    C                    G",
+          "l": "Han springer längs trottoaren"
+        },
+        {
+          "c": "    Dm     E7      Am",
+          "l": "Och vädrar ut sitt hat"
+        }
+      ]
+    },
+    {
+      "label": "Mellanspel",
+      "lines": [
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        },
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "Am     F     E7",
+          "l": "Greven lutar sig tillbaks"
+        },
+        {
+          "c": "    Dm        E7  Am",
+          "l": "Och tänder en cigarett"
+        },
+        {
+          "c": "    Am       F       E7",
+          "l": "Han försöker få nå't sagt"
+        },
+        {
+          "c": "    Dm     E7      Am",
+          "l": "Men det är inte så lätt"
+        },
+        {
+          "c": "        C           G",
+          "l": "För han ser så onda bilder"
+        },
+        {
+          "c": "     Dm   E7   Am",
+          "l": "I en öken utan slut"
+        },
+        {
+          "c": "    C            G",
+          "l": "Där ingen är tillsammans"
+        },
+        {
+          "c": "           Dm     E7    Am",
+          "l": "Och hjälps åt att hitta ut"
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "    Am    F     E7",
+          "l": "\"De kloka låser dörren\""
+        },
+        {
+          "c": "      Dm     E7      Am",
+          "l": "Säger Greven för sig själv"
+        },
+        {
+          "c": "    Am    F     E7",
+          "l": "\"De kloka låser dörren"
+        },
+        {
+          "c": "    Dm     E7         Am",
+          "l": "Och barnen skriker på hjälp.\""
+        },
+        {
+          "c": "    C           G",
+          "l": "Och varje sjuttifemma"
+        },
+        {
+          "c": "       Dm      E7      Am",
+          "l": "Som en män'ska dricker ur"
+        },
+        {
+          "c": "     C          G",
+          "l": "E en dröm om en bättre värld"
+        },
+        {
+          "c": "        Dm    E7     Am",
+          "l": "Som dom sedan pissar ut"
+        }
+      ]
+    },
+    {
+      "label": "Solo",
+      "lines": [
+        {
+          "c": "Am F E7 Dm E7 Am",
+          "l": ""
+        },
+        {
+          "c": "Am F E7 Dm E7 Am",
+          "l": ""
+        },
+        {
+          "c": "C G Dm E7 Am",
+          "l": ""
+        },
+        {
+          "c": "C G Dm E7 Am",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 5",
+      "lines": [
+        {
+          "c": "        Am     F      E7",
+          "l": "Nu blir Greven lätt extatisk"
+        },
+        {
+          "c": "      Dm     E7    Am",
+          "l": "Å han står i sin fåtölj"
+        },
+        {
+          "c": "    Am      F        E7",
+          "l": "Han spiller grogg åt alla håll"
+        },
+        {
+          "c": "       Dm   E7   Am",
+          "l": "Men är ännu inte nöjd"
+        },
+        {
+          "c": "    C            G",
+          "l": "Det är ju vad vi alla vill"
+        },
+        {
+          "c": "    Dm    E7       Am",
+          "l": "Som super tills vi dör!"
+        },
+        {
+          "c": "    C           G",
+          "l": "Att bygga nå't tillsammans"
+        },
+        {
+          "c": "    Dm    E7        Am",
+          "l": "Som ingen djävel förstör!"
+        }
+      ]
+    },
+    {
+      "label": "Vers 6",
+      "lines": [
+        {
+          "c": "    Am     F      E7",
+          "l": "Sen säckar Greven helt ihop"
+        },
+        {
+          "c": "   Dm     E7       Am",
+          "l": "Nu är han allt för full.."
+        },
+        {
+          "c": "    Am     F       E7",
+          "l": "Han somnar som ett litet barn"
+        },
+        {
+          "c": "Dm     E7    Am",
+          "l": "Mitt i sin fåtölj"
+        },
+        {
+          "c": "       C            G",
+          "l": "Men vi andra sitter vakna"
+        },
+        {
+          "c": "    Dm     E7      Am",
+          "l": "Och tänker på hans dröm"
+        },
+        {
+          "c": "    C             G",
+          "l": "Den svävar som en stjärna"
+        },
+        {
+          "c": "     Dm     E7     Am",
+          "l": "Mitt i vårt vardagsrum"
+        },
+        {
+          "c": "        C             G",
+          "l": "Ja, den svävar som en stjärna"
+        },
+        {
+          "c": "     Dm     E7     Am",
+          "l": "Mitt i vårt vardagsrum..."
+        }
+      ]
+    },
+    {
+      "label": "Outro",
+      "lines": [
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        },
+        {
+          "c": "Am G Am F E7",
+          "l": ""
+        },
+        {
+          "c": "G Am",
+          "l": ""
+        }
+      ]
+    }
+  ]
+}

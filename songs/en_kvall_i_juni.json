@@ -1,0 +1,178 @@
+{
+  "title": "En Kväll I Juni",
+  "artist": "Lasse Berghagen",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "    Em             Am",
+          "l": "Det var en kväll i juni"
+        },
+        {
+          "c": "         D               Gmaj7",
+          "l": "just när sommar'n är som bäst"
+        },
+        {
+          "c": "        Em          Am",
+          "l": "Och hon dansade för morfar"
+        },
+        {
+          "c": "        B7           Em",
+          "l": "som hon gilla' allra mest"
+        },
+        {
+          "c": "       Em              Am",
+          "l": "Hennes morfar satt och nynna"
+        },
+        {
+          "c": "      D       Gmaj7",
+          "l": "på en sommarmelodi"
+        },
+        {
+          "c": "          Em                Am",
+          "l": "Plötsligt spratt det till i gubben"
+        },
+        {
+          "c": "         B                Em D7",
+          "l": "Han blev ung och han blev fri___"
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "           G            D7",
+          "l": "Så han tog av sig sin kavaj"
+        },
+        {
+          "c": "       B7          Em",
+          "l": "sparka av sig båda skorna"
+        },
+        {
+          "c": "       Em            Am",
+          "l": "och så spotta han ut snuset"
+        },
+        {
+          "c": "            B7",
+          "l": "och sa ”min sköna, får jag lov?”"
+        },
+        {
+          "c": "        G               D7",
+          "l": "Hon var vacker, han var stolt"
+        },
+        {
+          "c": "      B7            Em",
+          "l": "rak i ryggen som en fura"
+        },
+        {
+          "c": "        Em              Am",
+          "l": "Det var sommar, det var glädje"
+        },
+        {
+          "c": "        B7",
+          "l": "och hon skrattade och sjöng"
+        },
+        {
+          "c": "     G          D7       B7        Em",
+          "l": "Tralala lala la la, tralala lalala lala"
+        },
+        {
+          "c": "     Em         Am         B7",
+          "l": "Tralala lala la lala, tralala lala lala"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "   Am      B",
+          "l": "Så mindes han och sa:"
+        },
+        {
+          "c": "   Em              Am",
+          "l": "Du skulle sett din mormor"
+        },
+        {
+          "c": "        D              Gmaj7",
+          "l": "hon var lika grann som du"
+        },
+        {
+          "c": "        Em        Am",
+          "l": "när hon dansade i gräset"
+        },
+        {
+          "c": "    B7              Em",
+          "l": "likadant som du gör nu"
+        },
+        {
+          "c": "       Em               Am",
+          "l": "Hennes hår var blekt av solen"
+        },
+        {
+          "c": "       D               Gmaj7",
+          "l": "hennes mun av smultron röd"
+        },
+        {
+          "c": "        Em             Am",
+          "l": "Hon var ljuvlig som en lilja"
+        },
+        {
+          "c": "       B7             Em D7",
+          "l": "hennes kärlek var som glöd"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "           G            D7",
+          "l": "Så han tog av sig sin kavaj"
+        },
+        {
+          "c": "       B7          Em",
+          "l": "sparka av sig båda skorna"
+        },
+        {
+          "c": "       Em            Am",
+          "l": "och så spotta han ut snuset"
+        },
+        {
+          "c": "            B7",
+          "l": "och sa ”min sköna, får jag lov?”"
+        },
+        {
+          "c": "        G               D",
+          "l": "Hon var vacker, han var stolt"
+        },
+        {
+          "c": "      B7            Em",
+          "l": "rak i ryggen som en fura"
+        },
+        {
+          "c": "        Em             Am",
+          "l": "Det var sommar det var glädje"
+        },
+        {
+          "c": "        B7",
+          "l": "och hon skrattade och sjöng"
+        },
+        {
+          "c": "     G          D7       B7        Em",
+          "l": "Tralala lala la la, tralala lalala lala"
+        },
+        {
+          "c": "     Em         Am         B",
+          "l": "Tralala lala la lala, tralala lala lala"
+        }
+      ]
+    }
+  ]
+}

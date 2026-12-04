@@ -1,0 +1,150 @@
+{
+  "title": "Mer Jul",
+  "artist": "Adolphson & Falk",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "Em Em|Em Em|Em Em|Em Em",
+          "l": "|||"
+        },
+        {
+          "c": "Em Em|D D|C C|D Em",
+          "l": "|||(X2)"
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "           Em              D             C                D  Em",
+          "l": "Jag är en lugn person med takt och ton, måttfull och balanserad."
+        },
+        {
+          "c": "        Em                         D                 C           D  Em",
+          "l": "Jag är tyst och still och det ska mycket till innan jag blir exalterad."
+        },
+        {
+          "c": "        Em                D                     C             D  Em",
+          "l": "Men jag har en last som håller mig fast i ett järngrepp varje vinter."
+        },
+        {
+          "c": "     Em               D                     C              D  Em",
+          "l": "När året är slut och snön ligger djup och slädarnas medar slinter."
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "           G     D         Am   Em              G     D        Am    Em",
+          "l": "Jag vill ha mer jul. Ge mig mer jul. Jag vill ha mer jul. Ge mig mer jul."
+        },
+        {
+          "c": " D                  Em        D                  Em",
+          "l": "Tusen stjärnor som tindrar, glitter så långt jag ser."
+        },
+        {
+          "c": "    D            C                    B",
+          "l": "Av juleljus som glimmar, vill jag ha mer."
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "    Em                     D               C                       D  Em",
+          "l": "En show glöms bort om den bara visar opp effekter som man knappast anar."
+        },
+        {
+          "c": "            Em                    D                     C            D  Em",
+          "l": "Så ge mig trettio grader kallt, tomtar överallt och en skog av gröna granar."
+        },
+        {
+          "c": "             Em              D              C              D  Em",
+          "l": "Jag vill ha snötyngda hus, tusentals ljus, kulörta kulor i drivor."
+        },
+        {
+          "c": "  Em                 D              C          D  Em",
+          "l": "Bjällerklang som ackompanjemang på alla julens skivor."
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "           G     D         Am   Em              G     D        Am    Em",
+          "l": "Jag vill ha mer jul. Ge mig mer jul. Jag vill ha mer jul. Ge mig mer jul."
+        },
+        {
+          "c": " D                  Em        D                  Em",
+          "l": "Tusen stjärnor som tindrar, glitter så långt jag ser."
+        },
+        {
+          "c": "    D            C                    B",
+          "l": "Av juleljus som glimmar, vill jag ha mer."
+        }
+      ]
+    },
+    {
+      "label": "Vers 5",
+      "lines": [
+        {
+          "c": "            Em              D             C           D  Em",
+          "l": "Ge mig en svårknäckt nöt, sötare gröt, djupare dopp i grytan."
+        },
+        {
+          "c": " Em                    D                C               D  Em",
+          "l": "Glittrigare glim och grötigare rim och mer Arne Weise i rutan."
+        },
+        {
+          "c": "             Em               D             C               D  Em",
+          "l": "Jag vill ha rymligare säck, segare knäck, fetare fläsk från grisen."
+        },
+        {
+          "c": " Em                 D                   C            D  Em",
+          "l": "Krimsigare krams, längre långdans och raskare räv på isen."
+        }
+      ]
+    },
+    {
+      "label": "Vers 6",
+      "lines": [
+        {
+          "c": "           G     D         Am   Em              G     D        Am    Em",
+          "l": "Jag vill ha mer jul. Ge mig mer jul. Jag vill ha mer jul. Ge mig mer jul."
+        },
+        {
+          "c": " D                  Em        D                  Em",
+          "l": "Tusen stjärnor som tindrar, glitter så långt jag ser."
+        },
+        {
+          "c": "    D            C                    B",
+          "l": "Av juleljus som glimmar, vill jag ha mer."
+        }
+      ]
+    },
+    {
+      "label": "Vers 7",
+      "lines": [
+        {
+          "c": "            Em          D        Em          D",
+          "l": "Jag vill ha... mer, mer.  Ge mig... mer, mer."
+        },
+        {
+          "c": "            Em          D        Em          D",
+          "l": "Jag vill ha... mer, mer.  Ge mig... mer, mer."
+        }
+      ]
+    }
+  ]
+}
