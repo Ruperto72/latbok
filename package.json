@@ -1,6 +1,6 @@
 {
   "name": "latbok",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Låtbok — Ackord & Text för kören",
   "private": true,
   "type": "module",
