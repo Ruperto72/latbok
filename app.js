@@ -58,7 +58,8 @@ let scrollLevel = 3;       // 1–9, visas i knappen
 let scrollActive = false;
 let scrollRAF = null;
 let scrollLastTime = null;
-let scrollAccum = 0;
+let scrollPos = 0;        // exakt (flyttal) scrollposition
+let scrollLastSet = 0;    // senast satta värde, för att upptäcka manuell scroll
 let wakeLock = null;
 
 const PREFS_KEY = 'latbok-preferences';
@@ -500,7 +501,8 @@ function toggleAutoScroll() {
   updateMobileScrollBtn();
   if (scrollActive) {
     scrollLastTime = null;
-    scrollAccum = 0;
+    scrollPos = window.scrollY;
+    scrollLastSet = scrollPos;
     scrollRAF = requestAnimationFrame(autoScrollStep);
   } else {
     cancelAnimationFrame(scrollRAF);
@@ -508,14 +510,23 @@ function toggleAutoScroll() {
   }
 }
 
+// Positionen hålls som flyttal och skrivs ut i hela *enhetspixlar* (1/dpr CSS-px).
+// Tidigare stegade vi i hela CSS-pixlar: vid 18 px/s och 60 Hz blev det ett hopp
+// var 3:e–4:e bildruta, i ojämn takt — det var det som syntes som hack. Med dpr 3
+// blir stegen tre gånger så små och kommer tre gånger så tätt.
 function autoScrollStep(ts) {
   if (!scrollActive) return;
   if (scrollLastTime !== null) {
-    scrollAccum += (scrollLevel * 6) * (ts - scrollLastTime) / 1000;
-    const px = Math.floor(scrollAccum);
-    if (px >= 1) {
-      window.scrollBy(0, px);
-      scrollAccum -= px;
+    // Användaren har scrollat för hand → fortsätt därifrån
+    if (Math.abs(window.scrollY - scrollLastSet) > 2) scrollPos = window.scrollY;
+    // Tak på dt så att en bakgrundsflik eller ett tappat ramfönster inte ger ett ryck
+    const dt = Math.min(ts - scrollLastTime, 100) / 1000;
+    scrollPos += scrollLevel * 6 * dt;
+    const dpr = window.devicePixelRatio || 1;
+    const target = Math.round(scrollPos * dpr) / dpr;
+    if (target !== scrollLastSet) {
+      window.scrollTo(0, target);
+      scrollLastSet = target;
     }
     // Stanna automatiskt vid sidans slut
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
