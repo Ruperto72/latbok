@@ -1,6 +1,6 @@
 // ─── Låtbok — Service Worker ───
 
-const CACHE_NAME = 'latbok-25e091c8';
+const CACHE_NAME = 'latbok-6ca2577a';
 
 const PRECACHE_URLS = [
   './',
@@ -13,25 +13,31 @@ const PRECACHE_URLS = [
   './songs/index.json',
 ];
 
+// Förcachningen måste gå förbi webbläsarens HTTP-cache: GitHub Pages skickar
+// max-age=600, så en vanlig fetch strax efter en deploy kan ge den GAMLA
+// index.html — som då hamnar i den nya cachen och serveras cache-first tills
+// nästa CACHE_NAME-byte.
+const fresh = url => new Request(url, { cache: 'reload' });
+
 // Install: precache core assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(PRECACHE_URLS);
+      await cache.addAll(PRECACHE_URLS.map(fresh));
       // Also cache all song files listed in index.json
       try {
-        const resp = await fetch('./songs/index.json');
+        const resp = await fetch(fresh('./songs/index.json'));
         const songFiles = await resp.json();
         const songUrls = songFiles.map(f => `./songs/${f}`);
-        await cache.addAll(songUrls);
+        await cache.addAll(songUrls.map(fresh));
       } catch (e) {
         console.warn('SW: could not precache song files', e);
       }
       try {
-        const resp = await fetch('./songs/haften/index.json');
+        const resp = await fetch(fresh('./songs/haften/index.json'));
         const haften = await resp.json();
         const haftenUrls = ['./songs/haften/index.json', ...haften.map(h => `./songs/haften/${h.id}.json`)];
-        await cache.addAll(haftenUrls);
+        await cache.addAll(haftenUrls.map(fresh));
       } catch (e) {
         console.warn('SW: could not precache häften', e);
       }
