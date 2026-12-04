@@ -499,40 +499,51 @@ function toggleSettingsSheet() {
 function toggleAutoScroll() {
   scrollActive = !scrollActive;
   updateMobileScrollBtn();
+  const display = document.getElementById('songDisplay');
   if (scrollActive) {
     scrollLastTime = null;
     scrollPos = window.scrollY;
-    scrollLastSet = scrollPos;
+    scrollLastSet = Math.floor(scrollPos);
+    if (display) display.classList.add('autoscrolling');
     scrollRAF = requestAnimationFrame(autoScrollStep);
   } else {
     cancelAnimationFrame(scrollRAF);
     scrollRAF = null;
+    if (display) {
+      display.classList.remove('autoscrolling');
+      display.style.transform = '';
+    }
   }
 }
 
-// Positionen hålls som flyttal och skrivs ut i hela *enhetspixlar* (1/dpr CSS-px).
-// Tidigare stegade vi i hela CSS-pixlar: vid 18 px/s och 60 Hz blev det ett hopp
-// var 3:e–4:e bildruta, i ojämn takt — det var det som syntes som hack. Med dpr 3
-// blir stegen tre gånger så små och kommer tre gånger så tätt.
+// Positionen hålls som flyttal och delas i två: heltalsdelen sätts som riktig
+// scrollposition, bråkdelen läggs på låttexten som translateY() på GPU:n.
+// Sidan rör sig då i exakt rätt takt varje bildruta i stället för att hoppa en
+// hel pixel var tredje–fjärde ruta. När heltalsdelen ökar nollställs bråkdelen
+// i samma bildruta, så skarven syns inte.
 function autoScrollStep(ts) {
   if (!scrollActive) return;
+  const display = document.getElementById('songDisplay');
   if (scrollLastTime !== null) {
     // Användaren har scrollat för hand → fortsätt därifrån
-    if (Math.abs(window.scrollY - scrollLastSet) > 2) scrollPos = window.scrollY;
+    if (Math.abs(window.scrollY - scrollLastSet) > 1) scrollPos = window.scrollY;
     // Tak på dt så att en bakgrundsflik eller ett tappat ramfönster inte ger ett ryck
     const dt = Math.min(ts - scrollLastTime, 100) / 1000;
     scrollPos += scrollLevel * 6 * dt;
-    const dpr = window.devicePixelRatio || 1;
-    const target = Math.round(scrollPos * dpr) / dpr;
-    if (target !== scrollLastSet) {
-      window.scrollTo(0, target);
-      scrollLastSet = target;
+    const whole = Math.floor(scrollPos);
+    if (whole !== scrollLastSet) {
+      window.scrollTo(0, whole);
+      scrollLastSet = whole;
     }
     // Stanna automatiskt vid sidans slut
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
       toggleAutoScroll();
       return;
     }
+    // Bråkdelen räknas mot den faktiska scrollpositionen, så att det blir rätt
+    // även om webbläsaren avrundar scrollTo() till enhetspixlar
+    const frac = Math.max(0, Math.min(1, scrollPos - window.scrollY));
+    if (display) display.style.transform = `translate3d(0, ${-frac.toFixed(3)}px, 0)`;
   }
   scrollLastTime = ts;
   scrollRAF = requestAnimationFrame(autoScrollStep);
