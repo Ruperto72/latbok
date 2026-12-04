@@ -58,7 +58,8 @@ let scrollLevel = 3;       // 1–9, visas i knappen
 let scrollActive = false;
 let scrollRAF = null;
 let scrollLastTime = null;
-let scrollAccum = 0;
+let scrollPos = 0;        // exakt (flyttal) scrollposition
+let scrollLastSet = 0;    // senast satta värde, för att upptäcka manuell scroll
 let wakeLock = null;
 
 const PREFS_KEY = 'latbok-preferences';
@@ -498,30 +499,51 @@ function toggleSettingsSheet() {
 function toggleAutoScroll() {
   scrollActive = !scrollActive;
   updateMobileScrollBtn();
+  const display = document.getElementById('songDisplay');
   if (scrollActive) {
     scrollLastTime = null;
-    scrollAccum = 0;
+    scrollPos = window.scrollY;
+    scrollLastSet = Math.floor(scrollPos);
+    if (display) display.classList.add('autoscrolling');
     scrollRAF = requestAnimationFrame(autoScrollStep);
   } else {
     cancelAnimationFrame(scrollRAF);
     scrollRAF = null;
+    if (display) {
+      display.classList.remove('autoscrolling');
+      display.style.transform = '';
+    }
   }
 }
 
+// Positionen hålls som flyttal och delas i två: heltalsdelen sätts som riktig
+// scrollposition, bråkdelen läggs på låttexten som translateY() på GPU:n.
+// Sidan rör sig då i exakt rätt takt varje bildruta i stället för att hoppa en
+// hel pixel var tredje–fjärde ruta. När heltalsdelen ökar nollställs bråkdelen
+// i samma bildruta, så skarven syns inte.
 function autoScrollStep(ts) {
   if (!scrollActive) return;
+  const display = document.getElementById('songDisplay');
   if (scrollLastTime !== null) {
-    scrollAccum += (scrollLevel * 6) * (ts - scrollLastTime) / 1000;
-    const px = Math.floor(scrollAccum);
-    if (px >= 1) {
-      window.scrollBy(0, px);
-      scrollAccum -= px;
+    // Användaren har scrollat för hand → fortsätt därifrån
+    if (Math.abs(window.scrollY - scrollLastSet) > 1) scrollPos = window.scrollY;
+    // Tak på dt så att en bakgrundsflik eller ett tappat ramfönster inte ger ett ryck
+    const dt = Math.min(ts - scrollLastTime, 100) / 1000;
+    scrollPos += scrollLevel * 6 * dt;
+    const whole = Math.floor(scrollPos);
+    if (whole !== scrollLastSet) {
+      window.scrollTo(0, whole);
+      scrollLastSet = whole;
     }
     // Stanna automatiskt vid sidans slut
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
       toggleAutoScroll();
       return;
     }
+    // Bråkdelen räknas mot den faktiska scrollpositionen, så att det blir rätt
+    // även om webbläsaren avrundar scrollTo() till enhetspixlar
+    const frac = Math.max(0, Math.min(1, scrollPos - window.scrollY));
+    if (display) display.style.transform = `translate3d(0, ${-frac.toFixed(3)}px, 0)`;
   }
   scrollLastTime = ts;
   scrollRAF = requestAnimationFrame(autoScrollStep);

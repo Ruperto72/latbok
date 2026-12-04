@@ -221,6 +221,10 @@ body {
   overflow-x: hidden;
 }
 
+/* Egen GPU-yta under auto-scroll — bråkdelen av scrollpositionen läggs som
+   translateY() (se autoScrollStep() i app.js) */
+.song-display.autoscrolling { will-change: transform; }
+
 .song-display .header {
   margin-bottom: 18px;
   padding-bottom: 14px;
