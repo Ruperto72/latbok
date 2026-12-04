@@ -65,7 +65,19 @@ let wakeLock = null;
 const PREFS_KEY = 'latbok-preferences';
 
 // ─── Song Loading ───
+// Omladdning vid ny version får inte slå till mitt i en låtladdning — anroparen
+// (t.ex. changeHaft) har ofta kvar att spara sitt tillstånd efter await.
 async function loadSongs(bustCache = false) {
+  swBusy++;
+  try {
+    return await loadSongsImpl(bustCache);
+  } finally {
+    swBusy--;
+    scheduleSwReload();
+  }
+}
+
+async function loadSongsImpl(bustCache = false) {
   const qs = bustCache ? `?t=${Date.now()}` : '';
   try {
     const poolResp = await fetch(`songs/index.json${qs}`).catch(() => null);
@@ -339,7 +351,7 @@ function setupGlobalEvents() {
     
     if (e.code === 'Space') {
       e.preventDefault();
-      toggleAutoScroll();
+      userToggleAutoScroll();
     } else if (e.key === '+' || e.key === '=') {
       changeFontSize(1);
     } else if (e.key === '-') {
@@ -496,6 +508,14 @@ function toggleSettingsSheet() {
   }
 }
 
+// Start/stopp från knappen eller mellanslag. Bara ett stopp användaren själv gör
+// får trigga en väntande omladdning — inte stoppet vid låtens slut eller när
+// changeHaft/selectSong stänger av scrollen mitt i ett byte.
+function userToggleAutoScroll() {
+  toggleAutoScroll();
+  if (!scrollActive) scheduleSwReload();
+}
+
 function toggleAutoScroll() {
   scrollActive = !scrollActive;
   updateMobileScrollBtn();
@@ -513,7 +533,6 @@ function toggleAutoScroll() {
       display.classList.remove('autoscrolling');
       display.style.transform = '';
     }
-    reloadIfSwPending();
   }
 }
 
@@ -752,7 +771,7 @@ function renderSong() {
   html += `</div>`;
   display.innerHTML = html;
   const colClass = COL_CLASSES[columnsMode] || '';
-  display.className = 'song-display' + colClass;
+  display.className = 'song-display' + colClass + (scrollActive ? ' autoscrolling' : '');
   if (hideChords) display.classList.add('hide-chords');
   alignMeasureColumns();
   attachChordDiagramListeners();
@@ -905,6 +924,7 @@ function toggleSongEditor() {
   if (songEditorMode && scrollActive) toggleAutoScroll();
   updateMobileEditorBtn();
   renderSong();
+  if (!songEditorMode) scheduleSwReload();
 }
 
 function toggleVariantEditor(song) {
@@ -922,6 +942,7 @@ function closeVariantEditor() {
   variantEditorMode = false;
   variantEditorSong = null;
   renderSong();
+  scheduleSwReload();
 }
 
 function transposeAllChords(semitones) {
@@ -1042,6 +1063,7 @@ function closeVariantSaveDialog() {
     }
     backdrop.remove();
   }
+  scheduleSwReload();
 }
 
 // Genererar ett snake_case-filnamn från en låttitel (t.ex. "Min Låt" → "min_lat.json").
@@ -1225,6 +1247,7 @@ function destroyHaftManagerDialog() {
   haftManager = null;
   haftDragIndex = null;
   haftPoolQuery = '';
+  scheduleSwReload();
 }
 
 function haftManagerHtml() {
@@ -1630,6 +1653,7 @@ function closeUgImportDialog() {
     backdrop.remove();
   }
   ugImportParsed = null;
+  scheduleSwReload();
 }
 
 function parseUgImportPreview() {
@@ -2467,7 +2491,7 @@ async function saveSongEditorToFile() {
 // ─── Expose to HTML onclick handlers ───
 Object.assign(window, {
   toggleSidebar, reloadSongs, changeHaft, setSongHaften, changeFontSize, toggleColumns,
-  toggleHideChords, transpose, toggleSongEditor, toggleAutoScroll,
+  toggleHideChords, transpose, toggleSongEditor, toggleAutoScroll, userToggleAutoScroll,
   changeScrollSpeed, transposeSongData, selectSong, renderSongList, changeSort,
   toggleSettingsSheet, closeSettingsSheet,
   toggleVariantEditor, closeVariantEditor, closeVariantSaveDialog, saveVariantSong,
@@ -2485,20 +2509,34 @@ Object.assign(window, {
 // om. Utan det här krävdes två omstarter för att se en ny version, och en
 // hemskärms-PWA som bara väcks ur bakgrunden letade aldrig efter uppdateringar.
 let swReloadPending = false;
+let swBusy = 0;   // pågående loadSongs() — se där
 
-// Ladda aldrig om mitt i en synlig auto-scroll — vänta tills scrollen stoppas
-// eller appen göms. Låtredigeraren och dialogerna kan ha osparade ändringar och
-// spärrar helt; omladdningen sker då vid nästa tillfälle de är stängda.
+// Ladda aldrig om mitt i en synlig auto-scroll, mitt i en låtladdning eller med
+// låtredigeraren, varianteditorn eller en dialog öppen (osparade ändringar).
+// Anropas igen när något av det tar slut (scheduleSwReload) och när appen göms.
 function reloadIfSwPending() {
-  if (!swReloadPending) return;
-  if (songEditorMode || document.querySelector('.variant-save-dialog-backdrop')) return;
+  if (!swReloadPending || swBusy) return;
+  if (songEditorMode || variantEditorMode ||
+      document.querySelector('.variant-save-dialog-backdrop')) return;
   if (scrollActive && document.visibilityState === 'visible') return;
   swReloadPending = false;
   location.reload();
 }
 
+// Uppskjutet ett varv så att anroparen hinner köra klart sin synkrona kod
+// (t.ex. sätta igång loadSongs() efter att en dialog stängts).
+function scheduleSwReload() {
+  if (swReloadPending) setTimeout(reloadIfSwPending, 0);
+}
+
 if ('serviceWorker' in navigator) {
+  // Efter en hård omladdning (shift-reload) är controller null fast en SW är
+  // aktiv — kolla registreringen så att nästa uppdatering inte tas för en
+  // förstagångsinstallation.
   let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.getRegistration()
+    .then(r => { if (r?.active) hadController = true; })
+    .catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     // Första installationen ska inte trigga en omladdning
     if (!hadController) { hadController = true; return; }

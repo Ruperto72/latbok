@@ -49,14 +49,14 @@
     <!-- Mobile bottom bar (hidden on desktop via CSS) -->
     <div class="mobile-bar" id="mobileBar" role="toolbar" aria-label="Mobilmeny">
       <button class="mobile-bar__btn" onclick="toggleSidebar()" aria-label="Öppna/stäng låtlista">☰</button>
-      <button class="mobile-bar__scroll" id="mobileScrollBtn" onclick="toggleAutoScroll()" aria-pressed="false" aria-label="Autoscroll">▶ Scrolla</button>
+      <button class="mobile-bar__scroll" id="mobileScrollBtn" onclick="userToggleAutoScroll()" aria-pressed="false" aria-label="Autoscroll">▶ Scrolla</button>
       <button class="mobile-bar__btn" id="mobileSettingsBtn" onclick="toggleSettingsSheet()" aria-label="Inställningar" aria-expanded="false">⚙</button>
     </div>
 
     <!-- Mobile settings sheet (slides up from behind the bottom bar) -->
     <div class="mobile-sheet" id="mobileSheet" role="dialog" aria-label="Inställningar" aria-hidden="true" aria-modal="true">
       <div class="mobile-sheet__handle"></div>
-      <div class="mobile-sheet__version">Låtbok <span id="appVersion">v1.4.4</span></div>
+      <div class="mobile-sheet__version">Låtbok <span id="appVersion">v1.5.0</span></div>
       <div class="mobile-sheet__row">
         <span class="mobile-sheet__label">Textstorlek</span>
         <div class="mobile-sheet__ctrl">
