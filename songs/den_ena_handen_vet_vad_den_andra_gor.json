@@ -1,0 +1,240 @@
+{
+  "title": "Den Ena Handen Vet Vad Den Andra Gör",
+  "artist": "Blå tåget",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "  Em                         B7             Em",
+          "l": "Kapitalet höjer hyrorna, och staten bostadsbidragen"
+        },
+        {
+          "c": "   G                               D7             G",
+          "l": "Så kan man fiffla en smula med den järnhårda lönelagen"
+        },
+        {
+          "c": "                        B7/F#           Em                     D",
+          "l": "Och till och med betala mindre i lön än priset för mat och för hyra"
+        },
+        {
+          "c": "    C                 D              C                           D       Gm",
+          "l": "För staten skjuter så gärna till, om levnadsomkostnaderna blivit alltför dyra"
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "Em                C",
+          "l": "Sida vid sida, tillsammans hjälps dom åt"
+        },
+        {
+          "c": "G               C                Am             D",
+          "l": "Staten och kapitalet sitter, dom sitter i samma båt"
+        },
+        {
+          "c": "     G           D                A7                 D",
+          "l": "Fast det är inte dom som ror, som ror så att svetten lackar"
+        },
+        {
+          "c": "    G",
+          "l": "Och piskan som kittlar, kittlar inte heller"
+        },
+        {
+          "c": "      E7     Am         B7",
+          "l": "Deras feeeta nackaaar"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "Em                         B7                 Em",
+          "l": "Daghemmets utbyggnads takt regleras av konjunkturen"
+        },
+        {
+          "c": "   G                                D7              G",
+          "l": "Så tillmäts kvinnan sin plats i den ekonomiska strukturen"
+        },
+        {
+          "c": "                B7/F#            Em                   D",
+          "l": "En billig arbetskraftsreserv tillhands när fabrikerna visslar"
+        },
+        {
+          "c": "   C               D               C                     D         Gm",
+          "l": "Tillbakapressad av dagens brist om lönsamhetens drivhjul plötsligt gnisslar"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "Em                 C                          D",
+          "l": "Sida vid sida, tillsammans hjälps stryker dom fram"
+        },
+        {
+          "c": "G              C          Am                D",
+          "l": "Staten och kapitalet, två vargar fromma som lamm"
+        },
+        {
+          "c": "    G             D                  A7            D",
+          "l": "Kapitalet behöver arbetskraft, då är staten leverantör"
+        },
+        {
+          "c": "    G",
+          "l": "Den ena handen vet precis vad det är, som den andra gör"
+        },
+        {
+          "c": "        E7     Am    B7",
+          "l": "Som den andra  gör"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "Em                                 B7          Em",
+          "l": "Skolans uppgift är som sig bör att skola arbetskraften"
+        },
+        {
+          "c": "   G                              D7              G",
+          "l": "Om kvastarna ska sopa bra får man inte slarva med skaften"
+        },
+        {
+          "c": "                        B7/F#               Em                 D",
+          "l": " Spärrar och kvoter och testprogram, det är ett system för att sålla"
+        },
+        {
+          "c": "C            D         C                         D       Gm",
+          "l": "Agnarna från vetet och föra var och en till hans rätta fålla"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 3",
+      "lines": [
+        {
+          "c": "Em                C",
+          "l": "Sida vid sida, tillsammans hjälps dom åt"
+        },
+        {
+          "c": "G               C                Am             D",
+          "l": "Staten och kapitalet sitter, dom sitter i samma båt"
+        },
+        {
+          "c": "     G           D                A7                 D",
+          "l": "Fast det är inte dom som ror, som ror så att svetten lackar"
+        },
+        {
+          "c": "    G",
+          "l": "Och piskan som kittlar, kittlar inte heller"
+        },
+        {
+          "c": "      E7     Am         B7",
+          "l": "Deras feeeta nackaaar"
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "Em                              B7            Em",
+          "l": "Tempot höjs vid maskinerna, här drillar man eliten"
+        },
+        {
+          "c": "      G                                     D7              G",
+          "l": "Produktionen har inte plats för den som har blivit för illa sliten"
+        },
+        {
+          "c": "                      B7/F#              Em                  D",
+          "l": "Men för att ingen ska tro att det är nåt fel med dom tunga ackorden"
+        },
+        {
+          "c": "   C                  D                C                               D     Gm",
+          "l": "Betraktas han som ett sjukdomsfall och behandlas av den så barmhärtiga arbetsvården"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 4",
+      "lines": [
+        {
+          "c": "Em                 C                          D",
+          "l": "Sida vid sida, tillsammans hjälps stryker dom fram"
+        },
+        {
+          "c": "G              C          Am                D",
+          "l": "Staten och kapitalet, två vargar fromma som lamm"
+        },
+        {
+          "c": "    G             D                  A7            D",
+          "l": "Kapitalet behöver arbetskraft, då är staten leverantör"
+        },
+        {
+          "c": "    G",
+          "l": "Den ena handen vet precis vad det är, som den andra gör"
+        },
+        {
+          "c": "        E7     Am    B7",
+          "l": "Som den andra  gör"
+        }
+      ]
+    },
+    {
+      "label": "Vers 5",
+      "lines": [
+        {
+          "c": "   Em                           B7                Em",
+          "l": "Så bygger vi ett samhälle efter korporativa principer"
+        },
+        {
+          "c": "    G                                   D7       G",
+          "l": "Och lär oss att respektera sånt som vi  inte   begriper"
+        },
+        {
+          "c": "                   B7/F#               Em           D",
+          "l": "Åt var och en hans beskärda del av det växande överflödet"
+        },
+        {
+          "c": "    C               D               C                   D     Gm",
+          "l": "Kapitalet åt kapitalisterna, och åt understödstagarna - understödet"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 5",
+      "lines": [
+        {
+          "c": "Em                C",
+          "l": "Sida vid sida, tillsammans hjälps dom åt"
+        },
+        {
+          "c": "G               C                Am             D",
+          "l": "Staten och kapitalet sitter, dom sitter i samma båt"
+        },
+        {
+          "c": "     G           D                A7                 D",
+          "l": "Fast det är inte dom som ror, som ror så att svetten lackar"
+        },
+        {
+          "c": "    G",
+          "l": "Och piskan som kittlar, kittlar inte heller"
+        },
+        {
+          "c": "      E7     Am         B7",
+          "l": "Deras feeeta nackaaar"
+        }
+      ]
+    }
+  ]
+}

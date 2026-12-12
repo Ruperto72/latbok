@@ -1,0 +1,179 @@
+{
+  "title": "Keops Pyramid",
+  "artist": "Hoola Bandoola Band",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "Em Em D Em",
+          "l": ""
+        },
+        {
+          "c": "Em A Em Em/D",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "       Em              D",
+          "l": "Jag är en av dom som slavar på kung Keops pyramid"
+        },
+        {
+          "c": "       Em            D           Em",
+          "l": "Det är vi som jobbar nere intill foten."
+        },
+        {
+          "c": "    Em                           D",
+          "l": "Vi sliter och vi svettas för att inte tappa tid"
+        },
+        {
+          "c": "       Em              D           Em",
+          "l": "det är synd om dom som inte fyller kvoten."
+        },
+        {
+          "c": "        C             G             D           Em",
+          "l": "Har man en gång kommit hit blir man aldrig mera fri."
+        },
+        {
+          "c": "       C              G             D",
+          "l": "Om man slutar här, så slutar man i gropen."
+        },
+        {
+          "c": "       Bm                            Em",
+          "l": "Men om kungen sägs att han är son av solen."
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "       Em                          D",
+          "l": "Bakom femton dubbla reglar, bakom femton dubbla lås"
+        },
+        {
+          "c": "       Em         D            Em",
+          "l": "håller rikedomen hov i maktens salar."
+        },
+        {
+          "c": "          Em                             D",
+          "l": "Här finns ingenting som hotar, här finns ingenting som stör"
+        },
+        {
+          "c": "       Em           D           Em",
+          "l": "här är tankarna och rummen lika svala."
+        },
+        {
+          "c": "       C           G         D            Em",
+          "l": "Och om någon måste dö, eller några ska ha spö"
+        },
+        {
+          "c": "          C              G             D",
+          "l": "finns det andra som kan verkställa besluten."
+        },
+        {
+          "c": "         Bm                       Em",
+          "l": "Hit hörs aldrig ångestropen eller tjuten."
+        }
+      ]
+    },
+    {
+      "label": "Part 2",
+      "lines": [
+        {
+          "c": "        Em7",
+          "l": "Men när natten blir lång"
+        },
+        {
+          "c": "           Am7",
+          "l": "brukar vi sjunga en sång"
+        },
+        {
+          "c": "                                Em7",
+          "l": "som dom som styr oss kan höra i vinden."
+        },
+        {
+          "c": "",
+          "l": "Om ett folk som levde en gång"
+        },
+        {
+          "c": "          Am7",
+          "l": "som ville bygga ett torn"
+        },
+        {
+          "c": "                               Em7",
+          "l": "som skulle räcka ända upp till himlen."
+        },
+        {
+          "c": "       Am7",
+          "l": "Men ju högre man kom"
+        },
+        {
+          "c": "        Em7",
+          "l": "ju mera skilde sig dom"
+        },
+        {
+          "c": "              Am7            Em7",
+          "l": "som bodde där uppe ifrån dom andra."
+        },
+        {
+          "c": "                  Am7",
+          "l": "Och tillsist blev tornet så högt"
+        },
+        {
+          "c": "            Em7",
+          "l": "att dom där uppe och nere"
+        },
+        {
+          "c": "      D               Em",
+          "l": "inte längre förstod varandra."
+        },
+        {
+          "c": "        D             Em",
+          "l": "Och då rasade tornet samman."
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "       Em                                  D",
+          "l": "Så det verkar som om det i varje tid och i alla sorters folk"
+        },
+        {
+          "c": "       Em             D     Em",
+          "l": "finns några som vill skapa pyramider."
+        },
+        {
+          "c": "         Em                           D",
+          "l": "Där dom själva sitter överst och har makten i sin hand."
+        },
+        {
+          "c": "      Em             D            Em",
+          "l": "medan dom som lever nedanför dom lyder."
+        },
+        {
+          "c": "               C           G        D           Em",
+          "l": "Men om dom där uppe i det blå inte längre vill förstå"
+        },
+        {
+          "c": "         C          G               D",
+          "l": "utan föraktar alla dom som ger dom mat."
+        },
+        {
+          "c": "        Bm                          Em",
+          "l": "Ska pyramiderna tillsist bli deras grav."
+        }
+      ]
+    }
+  ]
+}

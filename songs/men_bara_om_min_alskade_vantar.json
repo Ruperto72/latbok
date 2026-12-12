@@ -1,0 +1,136 @@
+{
+  "title": "Men Bara Om Min Älskade Väntar",
+  "artist": "Nationalteatern",
+  "key": "G",
+  "timeSignature": "4/4",
+  "difficulty": "Lätt",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "    G         C            G",
+          "l": "Om idag inte var en ändlös landsväg"
+        },
+        {
+          "c": "    G         C            G",
+          "l": "Och inatt en vild och krokig stig"
+        },
+        {
+          "c": "C                              G",
+          "l": "Om imorgon inte kändes så oändlig"
+        },
+        {
+          "c": "C                  D                G",
+          "l": "Då är ensamhet ett ord som inte finns"
+        }
+      ]
+    },
+    {
+      "label": "Refräng",
+      "lines": [
+        {
+          "c": "C               D       G",
+          "l": "Men bara om min älskade väntar"
+        },
+        {
+          "c": "C                  D            G",
+          "l": "Om jag hör hennes hjärta sakta slå..."
+        },
+        {
+          "c": "C                             G",
+          "l": "Bara om hon låg här tätt intill mig"
+        },
+        {
+          "c": "C            D          G",
+          "l": "Kan jag bli den jag var igår"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "         G           C            G",
+          "l": "Jag kan inte se min spegelbild i vattnet"
+        },
+        {
+          "c": "         G        C         G",
+          "l": "Jag kan inte säga sorglösa ord"
+        },
+        {
+          "c": "C                              G",
+          "l": "Jag hör inte mitt eko slå mot gatan"
+        },
+        {
+          "c": "C               D             G",
+          "l": "Kan inte minnas vem jag var igår"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "C               D       G",
+          "l": "Men bara om min älskade väntar"
+        },
+        {
+          "c": "C                  D            G",
+          "l": "Om jag hör hennes hjärta sakta slå..."
+        },
+        {
+          "c": "C                             G",
+          "l": "Bara om hon låg här tätt intill mig"
+        },
+        {
+          "c": "C            D          G",
+          "l": "Kan jag bli den jag var igår"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "            G        C             G",
+          "l": "Det finns skönhet i flodens silversånger"
+        },
+        {
+          "c": "            G               C       G",
+          "l": "Det finns skönhet i gryningssolens sken"
+        },
+        {
+          "c": "C                              G",
+          "l": "Men då ser jag i min älskades öga"
+        },
+        {
+          "c": "C                    D                G",
+          "l": "En skönhet större än allting som jag vet"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 3",
+      "lines": [
+        {
+          "c": "C               D       G",
+          "l": "Men bara om min älskade väntar"
+        },
+        {
+          "c": "C                  D            G",
+          "l": "Om jag hör hennes hjärta sakta slå..."
+        },
+        {
+          "c": "C                             G",
+          "l": "Bara om hon låg här tätt intill mig"
+        },
+        {
+          "c": "C            D          G",
+          "l": "Kan jag bli den jag var igår"
+        }
+      ]
+    }
+  ]
+}
