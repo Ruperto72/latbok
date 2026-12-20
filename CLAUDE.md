@@ -7,7 +7,7 @@ och `POST /set-song-haften` fungerar bara lokalt via `python server.py`.
 
 ## Byggsystem
 
-Källkod ligger i roten (`app-*.js`, `chords.js`, `haften.js`, `sw.js`, `style.css`, `index.html`). GitHub Pages serverar direkt från roten — `dist/` är gitignorerad och används bara som lokal byggd kopia:
+Appens JS-moduler ligger i `js/` (`app-*.js`, `chords.js`, `haften.js`); `index.html`, `style.css` och `sw.js` ligger i roten — `sw.js` måste ligga där för att kontrollera hela appen. Node-skripten för bygget ligger i `scripts/` och laddas aldrig av webbläsaren. GitHub Pages serverar direkt från roten — `dist/` är gitignorerad och används bara som lokal byggd kopia:
 
 ```bash
 npm run dist   # stämplar sw.js + bygger dist/ med esbuild + kopierar assets
@@ -39,7 +39,7 @@ om den inte stämmer — kör alltså `npm run dist` efter en bump.
 `sw.js` (och `dist/sw.js`) cachar statiska filer med **cache-first**. Mobila enheter fastnar i gammal cache om `CACHE_NAME` inte byts.
 
 `CACHE_NAME` stämplas automatiskt med en hash av de cachade källfilerna
-(`index.html`, alla `app-*.js`, `chords.js`, `haften.js`, `style.css`, `manifest.json`):
+(`index.html`, alla moduler i `js/`, `style.css`, `manifest.json`):
 
 ```bash
 npm run cache         # stämplar sw.js — körs automatiskt av npm run dist
@@ -50,13 +50,14 @@ npm run cache:check   # felar om sw.js inte matchar källfilerna (körs i CI)
 någon av de filerna, och ta med `sw.js` i commiten.** CI kör `npm run cache:check`
 och felar annars. `dist/sw.js` skrivs av bygget och behöver inte röras för hand.
 
-**Ny JS-modul:** lägg till den i både `HASHED_FILES` (`scripts/cache-version.js`) och
-`PRECACHE_URLS` (`sw.js`). `cache:check` följer importerna från `app-main.js` och felar
-om en modul saknas i någon av listorna.
+**Ny JS-modul:** lägg den i `js/` och lägg till den i `HASHED_FILES`
+(`scripts/cache-version.js`), `PRECACHE_URLS` (`sw.js`) och som `modulepreload` i
+`index.html`. `cache:check` följer importerna från `js/app-main.js` och felar om en modul
+saknas i någon av listorna.
 
 ## Moduler
 
-`app-main.js` är startpunkten (`init()`, globala händelser, `window`-exporterna som
+`js/app-main.js` är startpunkten (`init()`, globala händelser, `window`-exporterna som
 `onclick`-attributen i HTML:en anropar, service workern). Resten:
 
 - `app-state.js` — konstanter och `state`, allt tillstånd som ändras under körning.

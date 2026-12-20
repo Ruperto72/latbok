@@ -8,7 +8,7 @@ import {
   isUgChordLine, parseUgImportText, preferSharpSpelling, rescueChordLines,
   isUgInlineChordLine, parseUgInlineChordLine,
   renderChordFlow,
-} from '../chords.js';
+} from '../js/chords.js';
 
 // ─── transposeChordName ───
 

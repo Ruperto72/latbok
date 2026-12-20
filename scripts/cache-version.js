@@ -5,28 +5,28 @@
 
 import { createHash } from 'crypto';
 import { readFileSync, writeFileSync } from 'fs';
-import { resolve } from 'path';
+import { posix, resolve } from 'path';
 import { fileURLToPath } from 'url';
 
 // sw.js själv ingår inte — dess innehåll ändras av den här stämplingen.
 const HASHED_FILES = [
   'index.html',
-  'app-main.js',
-  'app-state.js',
-  'app-actions.js',
-  'app-render.js',
-  'app-ui.js',
-  'app-auto-scroll.js',
-  'app-editor.js',
-  'chords.js',
-  'haften.js',
+  'js/app-main.js',
+  'js/app-state.js',
+  'js/app-actions.js',
+  'js/app-render.js',
+  'js/app-ui.js',
+  'js/app-auto-scroll.js',
+  'js/app-editor.js',
+  'js/chords.js',
+  'js/haften.js',
   'style.css',
   'manifest.json',
 ];
 
 const SW_FILE = 'sw.js';
 const CACHE_NAME_RE = /const CACHE_NAME = '([^']*)';/;
-const ENTRY = 'app-main.js';
+const ENTRY = 'js/app-main.js';
 
 // GitHub Pages serverar modulerna obuntlade. En modul som saknas i HASHED_FILES
 // bumpar inte CACHE_NAME när den ändras, och en som saknas i PRECACHE_URLS
@@ -39,7 +39,9 @@ export function moduleGaps(swSource = readFileSync(SW_FILE, 'utf8')) {
     if (seen.has(f)) continue;
     seen.add(f);
     const code = readFileSync(f, 'utf8');
-    for (const m of code.matchAll(/(?:from|import)\s*'\.\/([\w.-]+\.js)'/g)) queue.push(m[1]);
+    for (const m of code.matchAll(/(?:from|import)\s*'(\.\.?\/[\w./-]+\.js)'/g)) {
+      queue.push(posix.join(posix.dirname(f), m[1]));
+    }
   }
   const gaps = [];
   // modulepreload i index.html låter webbläsaren hämta modulerna parallellt i

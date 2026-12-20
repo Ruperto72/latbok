@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { CHORD_LIB, CHORD_VOICINGS } from '../chords.js';
+import { CHORD_LIB, CHORD_VOICINGS } from '../js/chords.js';
 
 // Testet räknar ut vilka toner varje grepp faktiskt ger och jämför med
 // ackordnamnet — annars kan ett felskrivet band ligga kvar obemärkt.

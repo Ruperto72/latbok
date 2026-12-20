@@ -96,15 +96,16 @@ Knappen **✎ Redigera låt** öppnar ett strukturerat redigeringsläge direkt i
 latbok/
 ├── index.html          ← Huvudsida (HTML-skelett)
 ├── style.css           ← All styling
-├── app-main.js         ← Startpunkt: init, globala händelser, service worker — ES-modul
-├── app-state.js        ← Delat tillstånd och konstanter
-├── app-actions.js      ← Låtladdning, häftesbyte, visningsinställningar
-├── app-render.js       ← HTML-generering (låtvisning, lista, redigerare)
-├── app-ui.js           ← Mobilblad, sidopanel, ackordpopup
-├── app-auto-scroll.js  ← Autoscroll
-├── app-editor.js       ← Låtredigerare, varianteditor, häftesdialog, import
-├── haften.js           ← Häfteslogik (rena funktioner)
-├── chords.js           ← Ackordbibliotek, transponering, SVG-diagram — ES-modul
+├── js/                 ← Appens ES-moduler
+│   ├── app-main.js     ← Startpunkt: init, globala händelser, service worker
+│   ├── app-state.js    ← Delat tillstånd, konstanter, inställningar
+│   ├── app-actions.js  ← Låtladdning, häftesbyte, visningsinställningar
+│   ├── app-render.js   ← HTML-generering (låtvisning, lista, redigerare)
+│   ├── app-ui.js       ← Mobilblad, sidopanel, ackordpopup
+│   ├── app-auto-scroll.js ← Autoscroll
+│   ├── app-editor.js   ← Låtredigerare, varianteditor, häftesdialog, import
+│   ├── haften.js       ← Häfteslogik (rena funktioner)
+│   └── chords.js       ← Ackordbibliotek, transponering, SVG-diagram
 ├── sw.js               ← Service Worker (offline-caching)
 ├── package.json        ← npm-skript och devDependencies
 ├── scripts/
@@ -295,7 +296,7 @@ Appen läser `songs/index.json` vid laddning och hämtar varje låtfil dynamiskt
 
 ## Ackordbibliotek
 
-Filen `chords.js` innehåller ~200 gitarrackord med fingersättningar plus ~120 alternativa
+Filen `js/chords.js` innehåller ~200 gitarrackord med fingersättningar plus ~120 alternativa
 grepp. **Samtliga kategorier täcker alla 12 grundtoner:**
 
 | Kategori | Täckning |
@@ -324,7 +325,7 @@ i biblioteket hoppas över (och visas som varning i redaktören).
 `tests/chords-lib.test.js` räknar ut vilka toner varje grepp faktiskt ger och jämför med
 ackordnamnet — nya grepp med fel band eller kategorier som tappar en grundton fastnar i CI.
 
-För att lägga till ett nytt ackord, utöka `CHORD_LIB` i `chords.js`:
+För att lägga till ett nytt ackord, utöka `CHORD_LIB` i `js/chords.js`:
 
 ```javascript
 'Cadd9': { frets: [-1,3,2,0,3,0], fingers: [0,2,1,0,3,0] },

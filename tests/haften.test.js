@@ -7,7 +7,7 @@ import {
   slugifyHaftId, uniqueHaftId, moveInList,
   toggleInHaft, sameFileList, matchesSongQuery,
   SORT_MODES, compareSongs, isValidSongFilename,
-} from '../haften.js';
+} from '../js/haften.js';
 
 describe('compareSongs', () => {
   const sortera = (låtar, mode) => [...låtar].sort((a, b) => compareSongs(a, b, mode))

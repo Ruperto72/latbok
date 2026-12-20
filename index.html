@@ -7,16 +7,16 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Modulerna importerar varandra i led; preload låter webbläsaren hämta alla parallellt.
-     Listan kontrolleras av npm run cache:check mot importerna från app-main.js. -->
-<link rel="modulepreload" href="app-main.js">
-<link rel="modulepreload" href="app-state.js">
-<link rel="modulepreload" href="app-actions.js">
-<link rel="modulepreload" href="app-render.js">
-<link rel="modulepreload" href="app-ui.js">
-<link rel="modulepreload" href="app-auto-scroll.js">
-<link rel="modulepreload" href="app-editor.js">
-<link rel="modulepreload" href="chords.js">
-<link rel="modulepreload" href="haften.js">
+     Listan kontrolleras av npm run cache:check mot importerna från js/app-main.js. -->
+<link rel="modulepreload" href="js/app-main.js">
+<link rel="modulepreload" href="js/app-state.js">
+<link rel="modulepreload" href="js/app-actions.js">
+<link rel="modulepreload" href="js/app-render.js">
+<link rel="modulepreload" href="js/app-ui.js">
+<link rel="modulepreload" href="js/app-auto-scroll.js">
+<link rel="modulepreload" href="js/app-editor.js">
+<link rel="modulepreload" href="js/chords.js">
+<link rel="modulepreload" href="js/haften.js">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#c8a84b">
@@ -67,7 +67,7 @@
     <!-- Mobile settings sheet (slides up from behind the bottom bar) -->
     <div class="mobile-sheet" id="mobileSheet" role="dialog" aria-label="Inställningar" aria-hidden="true" aria-modal="true">
       <div class="mobile-sheet__handle"></div>
-      <div class="mobile-sheet__version">Låtbok <span id="appVersion">v1.5.4</span></div>
+      <div class="mobile-sheet__version">Låtbok <span id="appVersion">v1.5.5</span></div>
       <div class="mobile-sheet__row">
         <span class="mobile-sheet__label">Textstorlek</span>
         <div class="mobile-sheet__ctrl">
@@ -120,6 +120,6 @@
   </main>
 </div>
 
-<script type="module" src="app-main.js"></script>
+<script type="module" src="js/app-main.js"></script>
 </body>
 </html>
