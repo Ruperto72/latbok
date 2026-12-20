@@ -42,9 +42,18 @@ export function moduleGaps(swSource = readFileSync(SW_FILE, 'utf8')) {
     for (const m of code.matchAll(/(?:from|import)\s*'\.\/([\w.-]+\.js)'/g)) queue.push(m[1]);
   }
   const gaps = [];
+  // modulepreload i index.html låter webbläsaren hämta modulerna parallellt i
+  // stället för en importnivå i taget. En post som fattas ger tillbaka väntan,
+  // en överbliven ger en 404.
+  const preloads = [...readFileSync('index.html', 'utf8')
+    .matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]);
   for (const f of seen) {
     if (!HASHED_FILES.includes(f)) gaps.push(`${f} importeras men saknas i HASHED_FILES i scripts/cache-version.js.`);
     if (!swSource.includes(`'./${f}'`)) gaps.push(`${f} importeras men saknas i PRECACHE_URLS i ${SW_FILE}.`);
+    if (!preloads.includes(f)) gaps.push(`${f} importeras men saknas som modulepreload i index.html.`);
+  }
+  for (const f of preloads) {
+    if (!seen.has(f)) gaps.push(`index.html har modulepreload för ${f}, som inte importeras från ${ENTRY}.`);
   }
   return gaps;
 }

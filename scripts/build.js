@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { cpSync, mkdirSync, readdirSync, rmSync } from 'fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
 const DIST = 'dist';
@@ -30,6 +30,10 @@ const staticFiles = [
 ];
 
 staticFiles.forEach(f => cpSync(f, join(DIST, f)));
+
+// dist har bara den buntade app-main.js — övriga modulepreload-länkar skulle ge 404
+writeFileSync(join(DIST, 'index.html'), readFileSync('index.html', 'utf8')
+  .replace(/^<link rel="modulepreload" href="(?!app-main\.js")[^"]+">\r?\n/gm, ''));
 
 // Copy songs directory (rensa först så borttagna låtar inte ligger kvar)
 rmSync(join(DIST, 'songs'), { recursive: true, force: true });
