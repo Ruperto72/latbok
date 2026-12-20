@@ -97,7 +97,14 @@ diagramfönstret `baseFret`…`baseFret+3`. Lägg aldrig till ett grepp utan att
 - `songs/index.json` — hela poolen: filnamnen för alla låtar, i alfabetisk ordning. Styr inte menyordningen — det gör häftesfilen (se nedan)
 - `songs/*.json` — en fil per låt
 - `songs/template.json` — mall för nya låtar
-- Song-filer hämtas **network-first** av service workern, så de uppdateras utan cache-bump
+- Song-filer hämtas **network-first** av service workern, så de uppdateras utan cache-bump.
+  `loadSongs()` hämtar dem med `fetchFresh()` (`cache: 'no-cache'`) — annars svarar
+  webbläsarens HTTP-cache med gammal data i upp till 10 min (GitHub Pages `max-age=600`),
+  även genom service workern
+- En PWA som öppnas från hemskärmen väcks oftast ur bakgrunden, så `init()` körs inte.
+  `refreshSongsInBackground()` (`app-actions.js`) körs därför vid `visibilitychange` →
+  synlig: högst en gång per minut, inte offline eller i redigerarna, och ritar bara om
+  när låtar eller häften faktiskt ändrats — och inte låtvyn under autoscroll
 - `loadSongs()` hämtar poolen (`songs/index.json`) och häftesregistret med alla häftens
   listor **parallellt**, och sätter `state.pool`/`state.haftLists` först när båda är
   klara — ett trasigt `index.json` lämnar tillståndet orört. Låtfilerna hämtas sedan

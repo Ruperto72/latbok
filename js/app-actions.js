@@ -24,6 +24,11 @@ export async function loadSongs(bustCache = false) {
   }
 }
 
+// no-cache: fråga alltid servern (ett billigt 304 om filen är oförändrad). Annars
+// svarar HTTP-cachen i upp till 10 min (GitHub Pages max-age=600) med gammal data,
+// även genom service workerns network-first, som skickar vidare samma cache-läge.
+const fetchFresh = url => fetch(url, { cache: 'no-cache' });
+
 async function loadSongsImpl(bustCache = false) {
   const qs = bustCache ? `?t=${Date.now()}` : '';
   try {
@@ -31,17 +36,17 @@ async function loadSongsImpl(bustCache = false) {
     // låtfilerna kan börja laddas en nätverksrunda tidigare. Tillståndet sätts
     // först när båda är klara, så ett trasigt index.json lämnar det orört.
     const poolPromise = (async () => {
-      const resp = await fetch(`songs/index.json${qs}`).catch(() => null);
+      const resp = await fetchFresh(`songs/index.json${qs}`).catch(() => null);
       return resp && resp.ok ? await resp.json() : [];
     })();
 
     const haftenPromise = (async () => {
-      const resp = await fetch(`songs/haften/index.json${qs}`).catch(() => null);
+      const resp = await fetchFresh(`songs/haften/index.json${qs}`).catch(() => null);
       const raw = resp && resp.ok ? await resp.json().catch(() => null) : null;
       const definierade = parseHaftenIndex(raw);
       const lists = {};
       await Promise.all(definierade.map(async (h) => {
-        const r = await fetch(`songs/haften/${h.id}.json${qs}`).catch(() => null);
+        const r = await fetchFresh(`songs/haften/${h.id}.json${qs}`).catch(() => null);
         const lista = r && r.ok ? await r.json().catch(() => null) : null;
         lists[h.id] = Array.isArray(lista) ? lista : [];
       }));
@@ -70,7 +75,7 @@ async function loadSongsImpl(bustCache = false) {
     const loaded = await Promise.all(
       files.map(async (filename) => {
         try {
-          const resp = await fetch(`songs/${filename}${qs}`);
+          const resp = await fetchFresh(`songs/${filename}${qs}`);
           if (!resp.ok) return null;
           const song = await resp.json();
           song._filename = filename;
@@ -89,6 +94,7 @@ async function loadSongsImpl(bustCache = false) {
     state.currentSong = idx !== -1 ? idx : 0;
     state.currentSongFile = getCurrentSong()?._filename || null;
 
+    state.songsLoadedAt = Date.now();
     renderHaftSelect();
 
     const subtitle = document.querySelector('.sidebar-header p');
@@ -141,6 +147,25 @@ export async function reloadSongs() {
   } finally {
     if (btn) btn.disabled = false;
   }
+}
+
+// En PWA som öppnas från hemskärmen väcks oftast ur bakgrunden i stället för att
+// starta om, så init() — och därmed loadSongs() — körs inte. Anropas när appen
+// blir synlig igen; ritar bara om om något faktiskt ändrats.
+const SONG_REFRESH_INTERVAL_MS = 60_000;
+
+export async function refreshSongsInBackground() {
+  if (Date.now() - state.songsLoadedAt < SONG_REFRESH_INTERVAL_MS) return;
+  if (!navigator.onLine || state.swBusy) return;
+  if (isSongEditorActive() || state.variantEditorMode) return;
+
+  const signature = () => JSON.stringify([state.haften, state.songs]);
+  const before = signature();
+  await loadSongs();
+  if (signature() === before) return;
+
+  renderSongList(currentSongQuery());
+  if (!state.scrollActive) renderSong();
 }
 
 export function selectSong(idx) {

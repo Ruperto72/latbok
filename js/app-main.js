@@ -4,8 +4,8 @@
 import { escHtml } from './chords.js';
 import { getSongList, isSongEditorActive, loadState, saveState, state } from './app-state.js';
 import {
-  changeFontSize, changeHaft, changeSort, closeVariantEditor, loadSongs, reloadIfSwPending,
-  reloadSongs, selectSong, toggleColumns, toggleHideChords, toggleSongEditor,
+  changeFontSize, changeHaft, changeSort, closeVariantEditor, loadSongs,
+  refreshSongsInBackground, reloadIfSwPending, reloadSongs, selectSong, toggleColumns, toggleHideChords, toggleSongEditor,
   toggleVariantEditor, transpose,
 } from './app-actions.js';
 import { changeScrollSpeed, toggleAutoScroll, userToggleAutoScroll } from './app-auto-scroll.js';
@@ -111,9 +111,10 @@ function setupGlobalEvents() {
     resizeTimer = setTimeout(alignMeasureColumns, 150);
   });
 
-  // Återaktivera Wake Lock varje gång fliken blir synlig igen
+  // Återaktivera Wake Lock och hämta ändrade låtar varje gång fliken blir synlig igen
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState === 'visible') {
+      refreshSongsInBackground();
       await requestWakeLock();
     }
   });

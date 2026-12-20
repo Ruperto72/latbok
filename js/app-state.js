@@ -56,6 +56,7 @@ export const state = {
   wakeLock: null,
   swReloadPending: false,
   swBusy: 0, // pågående loadSongs() — se där
+  songsLoadedAt: 0, // Date.now() vid senaste lyckade loadSongs()
 };
 
 // ─── Selektorer ───
