@@ -21,6 +21,20 @@ import { alignMeasureColumns, scrollActiveSongIntoView, setSongItemActive } from
 
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
 
+// Färgerna sätts i style.css (.sp-disc, .sp-wave, .sp-lens)
+const SPOTIFY_MARK = `
+  <circle class="sp-disc" cx="12" cy="12" r="11"/>
+  <path class="sp-wave" stroke-width="2" d="M6 9.2Q12 7.2 18 10.2"/>
+  <path class="sp-wave" stroke-width="1.7" d="M6.8 12.5Q12 11 16.9 13.3"/>
+  <path class="sp-wave" stroke-width="1.4" d="M7.6 15.6Q11.8 14.5 15.6 16.4"/>`;
+const SPOTIFY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPOTIFY_MARK}</svg>`;
+const SPOTIFY_SEARCH_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">
+  <g transform="scale(.86)">${SPOTIFY_MARK}</g>
+  <circle class="sp-badge" cx="18.2" cy="18.2" r="5.6"/>
+  <circle class="sp-lens" cx="17.4" cy="17.4" r="2.6"/>
+  <path class="sp-lens" d="M19.3 19.3L22 22"/>
+</svg>`;
+
 export function renderHaftSelect() {
   const wrap = document.getElementById('haftSelectWrap');
   const sel = document.getElementById('haftSelect');
@@ -122,8 +136,8 @@ export function renderSong() {
   const spotifyHref = IS_ANDROID ? spotifyAndroidIntent(spotifyWebUrl) : spotifyWebUrl;
   const spotifyTarget = IS_ANDROID ? '' : ' target="_blank" rel="noopener noreferrer"';
   const spotifyLink = spotifyUrl
-    ? `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
-    : `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link spotify-link--search" aria-label="Sök på Spotify">🔍 Spotify</a>`;
+    ? `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link" aria-label="Öppna på Spotify" title="Öppna på Spotify">${SPOTIFY_ICON}</a>`
+    : `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link spotify-link--search" aria-label="Sök på Spotify" title="Sök på Spotify">${SPOTIFY_SEARCH_ICON}</a>`;
 
   let html = `
     <div class="header">

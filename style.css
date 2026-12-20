@@ -248,20 +248,25 @@ body {
   margin-top: 6px;
 }
 
+/* Ikonen är 28px; paddingen ger ett tryckmål på 40px utan att flytta layouten */
 .spotify-link {
-  font-size: 12px;
-  color: var(--accent);
-  text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: opacity 0.15s;
-  margin-top: 2px;
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 6px;
+  margin: -4px -6px 0 12px;
+  border-radius: 50%;
+  transition: transform 0.15s, filter 0.15s;
 }
 
-.spotify-link:hover {
-  opacity: 0.85;
-}
+.spotify-link svg { width: 28px; height: 28px; display: block; }
+.spotify-link:hover { transform: scale(1.08); filter: brightness(1.12); }
+
+.spotify-link .sp-disc  { fill: #1db954; }
+.spotify-link .sp-wave  { fill: none; stroke: var(--bg); stroke-linecap: round; }
+
+.spotify-link--search .sp-disc { fill: var(--text-dim); }
+.spotify-link .sp-badge { fill: var(--bg); }
+.spotify-link .sp-lens  { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
 
 .section-label {
   font-family: 'JetBrains Mono', monospace;
@@ -1049,6 +1054,7 @@ body {
   .song-block { break-inside: avoid; margin-bottom: 2em; }
   .song-display .header h2 { color: #000; }
   .song-display .header .artist { color: #555; }
+  .spotify-link { display: none; }
   .chord-tag { color: #b8860b !important; border-bottom: none !important; }
   .chord-name { color: #b8860b !important; border-bottom: none !important; }
   .cl-segment-chord .chord-text { color: #000; }

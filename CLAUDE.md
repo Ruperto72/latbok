@@ -172,6 +172,26 @@ runt vilket fält som helst. Bygg aldrig HTML med ett oescapat låtfält, inte e
 siffror som `bpm`. `onclick`-attribut får bara innehålla fasta funktionsnamn och index,
 aldrig låtdata.
 
+## Spotify-länkar
+
+`renderSong()` visar en ikonlänk bredvid titeln: grön Spotify-ikon (`SPOTIFY_ICON`) om låten
+har ett giltigt `spotifyUrl`, annars grå med förstoringsglas (`SPOTIFY_SEARCH_ICON`) — en
+söklänk som byggs av artist och titel vid varje rendering. Ikonerna är inbäddad SVG i
+`app-render.js` med färgerna i `style.css`; länken har bara `aria-label`/`title`, ingen text.
+Spara aldrig sök-URL:er i låtfilerna; fältet är bara för verifierade direktlänkar.
+LLM-gissade track-id:n ser rimliga men leder ingenstans — slå upp dem innan de committas.
+
+- `normalizeSpotifyUrl()` (`js/chords.js`) är den enda vägen in: trimmar, gör `http` till
+  `https` och `spotify:track:…` till en webblänk, och svarar `''` för allt som inte går
+  till `open.spotify.com`. Värdet hamnar i `href`, där `escHtml()` inte stoppar
+  `javascript:` — rendera aldrig `s.spotifyUrl` direkt
+- Redigeraren (`setSpotifyUrl()` i `app-editor.js`) sparar den normaliserade länken,
+  tar bort nyckeln när fältet töms och visar `#sed-spotify-warn` om länken inte känns igen
+- **Android** får `spotifyAndroidIntent()` som `href` — en Chrome-intent mot
+  `com.spotify.music` med webblänken som `browser_fallback_url`, eftersom en vanlig
+  https-länk från en installerad PWA öppnas i en Chrome-flik. **iOS** får webblänken,
+  som är en universal link och öppnar appen själv. Ingen av dem är verifierad på enhet
+
 ## Lokal server (server.py)
 
 Servern skriver och raderar filer utan inloggning och är därför låst till den egna datorn:

@@ -12,6 +12,7 @@ En modern webbapp för körsånger med ackord, byggd som en PWA för GitHub Page
 - **Responsiv layout** — på mobil wrappas 4-taktsrader om till 2+2 utan att text pressas ihop
 - **2-kolumnläge** — komprimera långa låtar med balanserade kolumner (desktop)
 - **Justerbar textstorlek** — versrubriker och avstånd skalas proportionellt
+- **Spotify-länk** — en ikon bredvid låttiteln. Den gröna Spotify-ikonen går direkt till låten när låtfilen har en `spotifyUrl`; den grå med förstoringsglas söker på artist och titel. På mobilen öppnas länken i Spotify-appen om den är installerad, annars på webben
 
 Klicka på ett ackorddiagram för att se alternativa grepp för samma ackord:
 
@@ -66,7 +67,7 @@ Knappen **⭳ Från urklipp** (under ⚙ Inställningar) visas bara när appen k
 
 ### Låtredaktör (desktop)
 Knappen **✎ Redigera låt** öppnar ett strukturerat redigeringsläge direkt i webbläsaren:
-- **Metadata** — titel, artist, tonart, taktart, svårighet
+- **Metadata** — titel, artist, tonart, taktart, svårighet, capo och Spotify-länk. Spotify-länken kan klistras in direkt från Spotifys delningsmeny (även `spotify:track:…`); en länk som inte känns igen flaggas, och ett tomt fält tar bort länken
 - **Ackordmallar** — skapa, byt namn på och ta bort mallar; alla rader som refererar till en mall uppdateras automatiskt
 - **Delar & rader** — lägg till/ta bort delar och rader; välj ackordmall per rad eller skriv ackord fritt
 - **Texteditering** — redigera lyrics direkt; använd `|` för att markera taktgränser

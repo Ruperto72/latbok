@@ -111,7 +111,7 @@ och lägger tillbaka filnamnet i `songs/index.json` (och i de häften den ska in
 - **key**: Grundtonart (Am, C, G, etc)
 - **timeSignature**: Taktart (vanligtvis "4/4")
 - **difficulty**: "Lätt", "Medel" eller "Svår"
-- **spotifyUrl** (valfritt): Direktlänk till låten, `https://open.spotify.com/track/…`. Andra adresser ignoreras. Utelämna fältet om du inte har en verifierad länk — då visas en söklänk på artist och titel i stället
+- **spotifyUrl** (valfritt): Direktlänk till låten, `https://open.spotify.com/track/…`. Kopiera den från Spotify (Dela → Kopiera länk till låt) — hitta aldrig på ett id. Adresser som inte går till `open.spotify.com` ignoreras. Utelämna fältet om du inte har en verifierad länk — då visas en söklänk på artist och titel i stället
 - **chordTemplates**: Återanvändbara ackordsekvenser. Skriv `@namn` för att referera till dem
 - **sections**: Verser, refräng, bridge etc
   - **label**: Visas i appen ("Vers 1", "Refräng")
