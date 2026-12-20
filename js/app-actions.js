@@ -27,21 +27,32 @@ export async function loadSongs(bustCache = false) {
 async function loadSongsImpl(bustCache = false) {
   const qs = bustCache ? `?t=${Date.now()}` : '';
   try {
-    const poolResp = await fetch(`songs/index.json${qs}`).catch(() => null);
-    const poolFiles = poolResp && poolResp.ok ? await poolResp.json() : [];
+    // Poolen och häftesregistret beror inte på varandra — hämtas parallellt så att
+    // låtfilerna kan börja laddas en nätverksrunda tidigare. Tillståndet sätts
+    // först när båda är klara, så ett trasigt index.json lämnar det orört.
+    const poolPromise = (async () => {
+      const resp = await fetch(`songs/index.json${qs}`).catch(() => null);
+      return resp && resp.ok ? await resp.json() : [];
+    })();
+
+    const haftenPromise = (async () => {
+      const resp = await fetch(`songs/haften/index.json${qs}`).catch(() => null);
+      const raw = resp && resp.ok ? await resp.json().catch(() => null) : null;
+      const definierade = parseHaftenIndex(raw);
+      const lists = {};
+      await Promise.all(definierade.map(async (h) => {
+        const r = await fetch(`songs/haften/${h.id}.json${qs}`).catch(() => null);
+        const lista = r && r.ok ? await r.json().catch(() => null) : null;
+        lists[h.id] = Array.isArray(lista) ? lista : [];
+      }));
+      return { definierade, lists };
+    })();
+
+    const [poolFiles, { definierade, lists }] = await Promise.all([poolPromise, haftenPromise]);
+
     state.pool = Array.isArray(poolFiles) ? poolFiles : [];
     if (bustCache) state.poolMeta = {};
-
-    const haftenResp = await fetch(`songs/haften/index.json${qs}`).catch(() => null);
-    const haftenRaw = haftenResp && haftenResp.ok ? await haftenResp.json().catch(() => null) : null;
-    const definierade = parseHaftenIndex(haftenRaw);
-
-    state.haftLists = {};
-    await Promise.all(definierade.map(async (h) => {
-      const resp = await fetch(`songs/haften/${h.id}.json${qs}`).catch(() => null);
-      const lista = resp && resp.ok ? await resp.json().catch(() => null) : null;
-      state.haftLists[h.id] = Array.isArray(lista) ? lista : [];
-    }));
+    state.haftLists = lists;
 
     state.haften = definierade.length > 0
       ? [...definierade, { id: ALL_SONGS_ID, namn: 'Alla låtar' }]
