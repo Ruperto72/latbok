@@ -335,13 +335,22 @@ Format: `frets` = greppet per sträng (E A D G B e), där -1 = dämpad, 0 = öpp
 
 ## Lokal låtserver
 
-Låtredaktörens sparfunktion kräver en lokal server som hanterar `POST /save-song`. Starta med:
+Låtredaktören, importen och häftesdialogen sparar via en lokal server. Starta med:
 
 ```bash
 python server.py
 ```
 
-På GitHub Pages (produktion) är sparknappen inaktiverad — redigera JSON-filerna lokalt och pusha.
+och öppna `http://localhost:8005`. På GitHub Pages (produktion) är sparknappen
+inaktiverad — redigera lokalt och pusha.
+
+Servern skriver och raderar filer utan inloggning och är därför låst till den egna datorn:
+
+- Den lyssnar bara på `127.0.0.1` — den går inte att nå från mobilen eller andra datorer
+- POST-anrop måste ha `Content-Type: application/json` och `Host` `localhost:8005` eller
+  `127.0.0.1:8005`, så att andra webbsidor inte kan skriva via webbläsaren
+- Låtfilnamn måste vara gemener, siffror, `_` och `-` följt av `.json` (t.ex. `bella_ciao.json`)
+- Max 10 MB per anrop. Avvisade anrop loggas i terminalen
 
 ## Publicering
 

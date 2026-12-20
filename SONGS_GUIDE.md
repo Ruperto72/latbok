@@ -134,10 +134,13 @@ Am     G           D
 
 ## Filnamn
 
-Använd `snake_case`:
+Använd `snake_case`: bara gemener `a–z`, siffror, `_` och `-`, följt av `.json`.
+Den lokala servern vägrar spara eller radera andra namn, och appen gör om titeln till
+ett sådant namn (å/ä → a, ö → o) när den sparar en ny låt:
 - `bella_ciao.json` ✓
 - `amazing_grace.json` ✓
 - `Bella Ciao.json` ✗
+- `sång.json` ✗ (å/ä/ö fungerar inte i filnamnet — skriv `sang.json`)
 
 Lägg till filnamnet i `songs/index.json`:
 

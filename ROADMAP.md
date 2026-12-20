@@ -23,6 +23,29 @@
 
 ## Genomförda funktioner
 
+### ✅ Säkerhetshärdning
+**Mål:** Ingen låtdata ska kunna köra kod i appen, och den lokala servern ska inte gå
+att nå från andra datorer eller webbsidor.
+*(Implementerat 2026-12-20: Alla låtfält escapas innan de skrivs till HTML. Låtfilnamn
+valideras med `^[a-z0-9_-]+\.json$` i både app och server. `server.py` lyssnar bara på
+127.0.0.1, kräver `Content-Type: application/json` och rätt `Host`, har ingen
+CORS-header, begränsar anrop till 10 MB och loggar avvisade anrop.)*
+
+### ✅ Modulär kodstruktur
+**Mål:** Dela upp den 2 500 rader långa `app.js` så att koden går att överblicka.
+*(Implementerat 2026-12-20: Sju moduler i `js/` med `app-main.js` som startpunkt och allt
+tillstånd i `state` (`app-state.js`), läst via selektorer. Beteendet verifierades
+oförändrat med samma klickscenario i headless Edge före och efter. `npm run cache:check`
+felar om en modul saknas i service workerns cache, i cache-hashningen eller i
+`modulepreload`-listan.)*
+
+### ✅ Snabbare start
+**Mål:** Kortare tid till första låt vid första besöket.
+*(Implementerat 2026-12-20: `modulepreload` hämtar alla moduler parallellt i stället för en
+importnivå i taget, och `loadSongs()` hämtar poolen och häftesregistret samtidigt — en
+nätverksrunda mindre. Med strypt nät (150 ms latens) gick tiden till första låt från
+cirka 2,1 till 1,9 s. `haften.js` saknades i offline-cachen och ligger nu där.)*
+
 ### ✅ Import från urklipp
 **Mål:** Kunna klistra in ackord/text kopierad från en ackordsida på webben (t.ex.
 Ultimate Guitar) och få det omvandlat till en färdig låtfil, istället för att skriva

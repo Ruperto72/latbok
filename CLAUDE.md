@@ -98,6 +98,10 @@ diagramfönstret `baseFret`…`baseFret+3`. Lägg aldrig till ett grepp utan att
 - `songs/*.json` — en fil per låt
 - `songs/template.json` — mall för nya låtar
 - Song-filer hämtas **network-first** av service workern, så de uppdateras utan cache-bump
+- `loadSongs()` hämtar poolen (`songs/index.json`) och häftesregistret med alla häftens
+  listor **parallellt**, och sätter `state.pool`/`state.haftLists` först när båda är
+  klara — ett trasigt `index.json` lämnar tillståndet orört. Låtfilerna hämtas sedan
+  parallellt. Lägg inte in nya `await` i följd där; varje sådan kostar en nätverksrunda
 
 **Se [SONGS_GUIDE.md](SONGS_GUIDE.md) för steg-för-steg instruktioner när du lägger till nya låtar.**
 
@@ -158,6 +162,34 @@ något som saknas.
 Efter en radering kör klienten `loadSongs(true)`, som bygger om `pool`, `poolMeta`,
 `haften` och `haftLists` från disk. Raderas det aktiva häftet nollställs `currentHaftId`
 först så att `resolveHaftId()` väljer ett nytt.
+
+## HTML-rendering
+
+Allt som kommer från låtfiler, häften eller användarinmatning och skrivs in i
+`innerHTML` — även i attribut som `value="…"` och `data-file="…"` — går genom
+`escHtml()` (`js/chords.js`). Den tål tal, `null` och `undefined`, så den kan läggas
+runt vilket fält som helst. Bygg aldrig HTML med ett oescapat låtfält, inte ens
+siffror som `bpm`. `onclick`-attribut får bara innehålla fasta funktionsnamn och index,
+aldrig låtdata.
+
+## Lokal server (server.py)
+
+Servern skriver och raderar filer utan inloggning och är därför låst till den egna datorn:
+
+- **Lyssnar bara på `127.0.0.1:8005`** — inte på LAN. Redigering från mobilen fungerar inte
+- **`Host` måste vara `localhost:8005` eller `127.0.0.1:8005`** (403 annars) — skydd mot
+  DNS-rebinding
+- **`Content-Type: application/json` krävs** (415 annars). Det tvingar fram en
+  CORS-preflight som servern aldrig godkänner, så en främmande webbsida kan inte skriva
+  via webbläsaren. Lägg **aldrig** tillbaka `Access-Control-Allow-Origin`
+- **Max 10 MB** per request (413). Ogiltig JSON eller annat än ett JSON-objekt ger 400
+- **Låtfilnamn måste matcha `^[a-z0-9_-]+\.json$`** i alla endpoints (`_valid_song_filename()`).
+  Regeln speglas av `isValidSongFilename()` i `js/haften.js`, som `saveNewSongToBackend()`
+  kontrollerar före anropet — **håll dem i synk**, precis som `RESERVED_HAFT_IDS`
+- Alla 4xx-svar loggas som `WARNING` via `_reject()` med metod, sökväg, IP och det
+  avvisade värdet (loggat med `%r`, så radbrytningar i indata inte kan förfalska loggrader)
+
+Med curl: `curl -X POST localhost:8005/… -H 'Content-Type: application/json' -d '{…}'`.
 
 ## Import från urklipp
 
