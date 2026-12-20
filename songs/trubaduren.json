@@ -4,7 +4,8 @@
   "key": "C",
   "timeSignature": "4/4",
   "difficulty": "Lätt",
-  "chordTemplates": {},
+  "chordTemplates": {
+  },
   "sections": [
     {
       "label": "Vers 1",
@@ -13,31 +14,31 @@
           "c": "   C           F            C",
           "l": "Grevinnan hon satt vid ett fönster"
         },
-        {
+		{
           "c": "     Dm         G      C",
           "l": "Hon satt i sin jungfrubur"
         },
-        {
+		{
           "c": "   Am",
           "l": "I nattrock med gyllene mönster"
         },
-        {
+		{
           "c": "    Dm                   G",
           "l": "Då kom där en glad trubadur"
         },
-        {
+		{
           "c": "       C                F",
           "l": "Kom in här och spela en visa!"
         },
-        {
+		{
           "c": "     Dm                 G",
           "l": "Min man är i främmande land."
         },
-        {
+		{
           "c": "      F                        C   F",
           "l": "Din skönhet, min fru, vill jag prisa"
         },
-        {
+		{
           "c": "       Dm            G         C",
           "l": "Om du ger mig ditt hjärta och hand."
         }
@@ -50,31 +51,31 @@
           "c": "    C           F        C",
           "l": "Grevinnan hon vred sina händer"
         },
-        {
+		{
           "c": "     Dm           G          C",
           "l": "Min man , han är borta, min vän"
         },
-        {
+		{
           "c": "      Am",
           "l": "Han krigar i främmande länder"
         },
-        {
+		{
           "c": "     Dm                 G",
           "l": "Och kommer väl aldrig igen"
         },
-        {
+		{
           "c": "    C                   F",
           "l": "Kom in här och spela en visa!"
         },
-        {
+		{
           "c": "    Dm                    G",
           "l": "Så sorgsen jag är i mitt sinn."
         },
-        {
+		{
           "c": "      F                        C   F",
           "l": "Din skönhet, min fru, vill jag prisa"
         },
-        {
+		{
           "c": "     Dm           G       C",
           "l": "Sa' sångarn och klättrade in"
         }
@@ -87,31 +88,31 @@
           "c": "      C         F         C",
           "l": "Han knäppte på lutan och sade:"
         },
-        {
+		{
           "c": "      Dm           G         C",
           "l": "Ack, ge mig ditt hjärta och hand."
         },
-        {
+		{
           "c": "     Am",
           "l": "Och runt omkring livet hon hade"
         },
-        {
+		{
           "c": "    Dm              G",
           "l": "Ett ronsenrött sidenband"
         },
-        {
+		{
           "c": "    C                    F",
           "l": "Det tog hon och gav trubaduren"
         },
-        {
+		{
           "c": "    Dm              G",
           "l": "Att sätta på lutan sin"
         },
-        {
+		{
           "c": "   F                     C  F",
           "l": "Då hördes det steg i tamburen"
         },
-        {
+		{
           "c": "      Dm           G    C",
           "l": "Och greven själv trädde in"
         }
@@ -124,31 +125,31 @@
           "c": "      C           F          C",
           "l": "Och greven han skramla med svärdet"
         },
-        {
+		{
           "c": "       Dm        G            C",
           "l": "Och skratta ett vansinnigt skratt"
         },
-        {
+		{
           "c": "     Am",
           "l": "Och sade: Min sköna, hur är det?"
         },
-        {
+		{
           "c": "     Dm                 G",
           "l": "Min nådiga, hur är det fatt?"
         },
-        {
+		{
           "c": "    C                F",
           "l": "Vem fan är den där figuren"
         },
-        {
+		{
           "c": "    Dm                  G",
           "l": "Vad gör han vid grevens härd?"
         },
-        {
+		{
           "c": "        F              C  F",
           "l": "Och han pekade på trubaduren"
         },
-        {
+		{
           "c": "      Dm           G     C",
           "l": "Med sitt långa, blodiga svärd"
         }
@@ -161,31 +162,31 @@
           "c": "   C            F         C",
           "l": "Grevinnan, som nyss hade dånat"
         },
-        {
+		{
           "c": "     Dm         G        C",
           "l": "Hon sade: -Det är ju en narr"
         },
-        {
+		{
           "c": "    Am",
           "l": "Och alldeles nyss har han lånat"
         },
-        {
+		{
           "c": "     Dm                   G",
           "l": "Ett band till sin gamla gitarr."
         },
-        {
+		{
           "c": "    C                   F",
           "l": "Det där låter fasen så troligt"
         },
-        {
+		{
           "c": "     Dm                    G",
           "l": "Sade greven och mönstrade dem"
         },
-        {
+		{
           "c": "    F                     C   F",
           "l": "-O, Rickard!, sa hon, -så roligt!"
         },
-        {
+		{
           "c": "    Dm         G        C",
           "l": "Så roligt att du - kom hem."
         }
@@ -198,36 +199,35 @@
           "c": "    C        F          C",
           "l": "Å, jaså, förlåt lilla flickan"
         },
-        {
+		{
           "c": "      Dm          G          C",
           "l": "Sa' greven och strök hennes kind"
         },
-        {
+		{
           "c": "      Am",
           "l": "Men trubaduren han gick han"
         },
-        {
+		{
           "c": "     Dm                 G",
           "l": "Och hängde sig oppe på vind"
         },
-        {
+		{
           "c": "    C                 F",
           "l": "Och liksom av änglar buren"
         },
-        {
+		{
           "c": "         Dm             G",
           "l": "Till ett annat, sällare land"
         },
-        {
+		{
           "c": "      F          C  F",
           "l": "Där svävade trubaduren"
         },
-        {
+		{
           "c": "       Dm        G    C",
           "l": "I ett rosenrött sidenband"
         }
       ]
     }
-  ],
-  "spotifyUrl": "https://open.spotify.com/search/Ruben%20Nilson%20%2F%20Gunnar%20Turesson%20Trubaduren"
+  ]
 }

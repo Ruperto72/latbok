@@ -1,6 +1,7 @@
 {
   "title": "A Whiter Shade Of Pale",
   "artist": "Procol Harum",
+  "spotifyUrl": "https://open.spotify.com/track/7DsQgIwg23u9gooCxkRTu3",
   "key": "C",
   "timeSignature": "4/4",
   "difficulty": "Medel",
@@ -155,6 +156,5 @@
         }
       ]
     }
-  ],
-  "spotifyUrl": "https://open.spotify.com/track/2u3F7iN4l81X5FUhypx9c4"
+  ]
 }

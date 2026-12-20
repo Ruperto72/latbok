@@ -112,9 +112,11 @@ export function renderSong() {
   if (s.bpm) info += ` · ${s.bpm} bpm`;
   info += ` · ${s.difficulty}`;
 
-  const spotifySearchQuery = encodeURIComponent(`${s.artist} ${s.title}`);
-  const spotifyLink = s.spotifyUrl
-    ? `<a href="${escHtml(s.spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
+  // Bara riktiga Spotify-länkar — escHtml() stoppar inte javascript:-URL:er i href
+  const spotifyUrl = /^https:\/\/open\.spotify\.com\//.test(s.spotifyUrl || '') ? s.spotifyUrl : '';
+  const spotifySearchQuery = encodeURIComponent([s.artist, s.title].filter(Boolean).join(' '));
+  const spotifyLink = spotifyUrl
+    ? `<a href="${escHtml(spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
     : `<a href="https://open.spotify.com/search/${spotifySearchQuery}" target="_blank" rel="noopener noreferrer" class="spotify-link spotify-link--search" aria-label="Sök på Spotify">🔍 Spotify</a>`;
 
   let html = `

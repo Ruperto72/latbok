@@ -263,14 +263,6 @@ body {
   opacity: 0.85;
 }
 
-.spotify-link::before {
-  content: "🎵 ";
-}
-
-.spotify-link--search::before {
-  content: "🔍 ";
-}
-
 .section-label {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75em;
