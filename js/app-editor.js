@@ -2,7 +2,9 @@
 // Redigering: låtredigeraren, varianteditorn, häfteshanteraren och importen. Allt som
 // sparar till disk kräver den lokala servern (server.py).
 
-import { escHtml, lookupChord, parseUgImportText, transposeChordName } from './chords.js';
+import {
+  escHtml, lookupChord, normalizeSpotifyUrl, parseUgImportText, transposeChordName,
+} from './chords.js';
 import {
   ALL_SONGS_ID, haftenForSong, isValidSongFilename, moveInList, sameFileList,
   slugifyHaftId, toggleInHaft, uniqueHaftId, withSongInHaften,
@@ -860,12 +862,26 @@ export function attachVariantEditorHandlers() {
   });
 }
 
+// Tomt fält tar bort nyckeln ur låtfilen. En länk som inte känns igen behålls
+// som den skrevs, så att den kan rättas, men flaggas.
+function setSpotifyUrl(s, el) {
+  const raw = el.value.trim();
+  const url = normalizeSpotifyUrl(raw);
+  if (raw) s.spotifyUrl = url || raw;
+  else delete s.spotifyUrl;
+  el.value = s.spotifyUrl || '';
+  document.getElementById('sed-spotify-warn').hidden = !raw || !!url;
+}
+
 export function attachEditorHandlers() {
   const s = getCurrentSong();
 
   // Metadata
   document.querySelectorAll('.sed-input[data-prop]').forEach(el => {
-    el.addEventListener('change', () => { s[el.dataset.prop] = el.value; });
+    el.addEventListener('change', () => {
+      if (el.dataset.prop === 'spotifyUrl') setSpotifyUrl(s, el);
+      else s[el.dataset.prop] = el.value;
+    });
   });
 
   // Template name rename

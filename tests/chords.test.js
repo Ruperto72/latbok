@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   CHORD_LIB, ENHARMONIC, NOTES_SHARP, NOTES_FLAT,
   transposeChordName, parseChordLine,
-  lookupChord, toEnharmonic, escHtml,
+  lookupChord, toEnharmonic, escHtml, normalizeSpotifyUrl, spotifyAndroidIntent,
   getUniqueChords,
   isUgChordLine, parseUgImportText, preferSharpSpelling, rescueChordLines,
   isUgInlineChordLine, parseUgInlineChordLine,
@@ -146,6 +146,73 @@ describe('toEnharmonic', () => {
 
   it('returns null for invalid input', () => {
     assert.equal(toEnharmonic('xyz'), null);
+  });
+});
+
+// ─── normalizeSpotifyUrl ───
+
+describe('normalizeSpotifyUrl', () => {
+  const TRACK = 'https://open.spotify.com/track/72Z17vmmeQKAg8bptWvpVG';
+
+  it('keeps a canonical link', () => {
+    assert.equal(normalizeSpotifyUrl(TRACK), TRACK);
+  });
+
+  // Delningsmenyn i Spotify ger ibland blanksteg runt länken
+  it('trims whitespace', () => {
+    assert.equal(normalizeSpotifyUrl(`  ${TRACK}\n`), TRACK);
+  });
+
+  it('upgrades http to https', () => {
+    assert.equal(normalizeSpotifyUrl(TRACK.replace('https', 'http')), TRACK);
+  });
+
+  it('converts spotify: URIs', () => {
+    assert.equal(normalizeSpotifyUrl('spotify:track:72Z17vmmeQKAg8bptWvpVG'), TRACK);
+  });
+
+  it('keeps query strings and localized paths', () => {
+    const shared = 'https://open.spotify.com/intl-sv/track/72Z17vmmeQKAg8bptWvpVG?si=abc';
+    assert.equal(normalizeSpotifyUrl(shared), shared);
+  });
+
+  it('rejects other schemes and hosts', () => {
+    assert.equal(normalizeSpotifyUrl('javascript:alert(1)'), '');
+    assert.equal(normalizeSpotifyUrl('https://evil.example/open.spotify.com/track/x'), '');
+    assert.equal(normalizeSpotifyUrl('https://open.spotify.com.evil.example/track/x'), '');
+    assert.equal(normalizeSpotifyUrl('https://open.spotify.com/'), '');
+  });
+
+  it('returns empty for missing values', () => {
+    assert.equal(normalizeSpotifyUrl(undefined), '');
+    assert.equal(normalizeSpotifyUrl(''), '');
+  });
+});
+
+// ─── spotifyAndroidIntent ───
+
+describe('spotifyAndroidIntent', () => {
+  it('targets the Spotify app with the web link as fallback', () => {
+    assert.equal(
+      spotifyAndroidIntent('https://open.spotify.com/track/72Z17vmmeQKAg8bptWvpVG'),
+      'intent://open.spotify.com/track/72Z17vmmeQKAg8bptWvpVG#Intent;scheme=https;'
+        + 'package=com.spotify.music;'
+        + 'S.browser_fallback_url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F72Z17vmmeQKAg8bptWvpVG;end',
+    );
+  });
+
+  // Ett # i adressen skulle avsluta intent-delen i förtid
+  it('drops the fragment', () => {
+    assert.ok(spotifyAndroidIntent('https://open.spotify.com/track/abc#x').startsWith('intent://open.spotify.com/track/abc#Intent;'));
+  });
+
+  it('works for search links', () => {
+    assert.ok(spotifyAndroidIntent('https://open.spotify.com/search/Eddie%20Meduza%20Termos')
+      .startsWith('intent://open.spotify.com/search/Eddie%20Meduza%20Termos#Intent;'));
+  });
+
+  it('rejects non-Spotify links', () => {
+    assert.equal(spotifyAndroidIntent('javascript:alert(1)'), '');
   });
 });
 

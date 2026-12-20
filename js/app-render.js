@@ -2,7 +2,8 @@
 // Renderingslogik: låtlista, låtvisning, redigerarna och häftesdialogens listor.
 
 import {
-  escHtml, parseChordLine, renderChordDiagrams, renderChordFlow, transposeChordName,
+  escHtml, normalizeSpotifyUrl, parseChordLine, renderChordDiagrams, renderChordFlow,
+  spotifyAndroidIntent, transposeChordName,
 } from './chords.js';
 import {
   ALL_SONGS_ID, compareSongs, haftenForSong, matchesSongQuery, moveInList,
@@ -17,6 +18,8 @@ import {
   toggleHaftSong, validateChordString, validateSong,
 } from './app-editor.js';
 import { alignMeasureColumns, scrollActiveSongIntoView, setSongItemActive } from './app-ui.js';
+
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
 
 export function renderHaftSelect() {
   const wrap = document.getElementById('haftSelectWrap');
@@ -112,12 +115,15 @@ export function renderSong() {
   if (s.bpm) info += ` · ${s.bpm} bpm`;
   info += ` · ${s.difficulty}`;
 
-  // Bara riktiga Spotify-länkar — escHtml() stoppar inte javascript:-URL:er i href
-  const spotifyUrl = /^https:\/\/open\.spotify\.com\//.test(s.spotifyUrl || '') ? s.spotifyUrl : '';
-  const spotifySearchQuery = encodeURIComponent([s.artist, s.title].filter(Boolean).join(' '));
+  // iOS öppnar open.spotify.com i appen själv (universal link); Android behöver en intent
+  const spotifyUrl = normalizeSpotifyUrl(s.spotifyUrl);
+  const spotifyWebUrl = spotifyUrl
+    || `https://open.spotify.com/search/${encodeURIComponent([s.artist, s.title].filter(Boolean).join(' '))}`;
+  const spotifyHref = IS_ANDROID ? spotifyAndroidIntent(spotifyWebUrl) : spotifyWebUrl;
+  const spotifyTarget = IS_ANDROID ? '' : ' target="_blank" rel="noopener noreferrer"';
   const spotifyLink = spotifyUrl
-    ? `<a href="${escHtml(spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
-    : `<a href="https://open.spotify.com/search/${spotifySearchQuery}" target="_blank" rel="noopener noreferrer" class="spotify-link spotify-link--search" aria-label="Sök på Spotify">🔍 Spotify</a>`;
+    ? `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
+    : `<a href="${escHtml(spotifyHref)}"${spotifyTarget} class="spotify-link spotify-link--search" aria-label="Sök på Spotify">🔍 Spotify</a>`;
 
   let html = `
     <div class="header">
@@ -432,6 +438,7 @@ function renderSongEditor() {
       <label class="sed-field">Capo<input class="sed-input sed-input--sm" data-prop="capio" value="${escHtml(s.capio || '')}" placeholder="ex. 5th Fret"></label>
       <label class="sed-field sed-field--wide">Spotify-länk<input class="sed-input sed-input--wide" data-prop="spotifyUrl" value="${escHtml(s.spotifyUrl || '')}" placeholder="https://open.spotify.com/track/..."></label>
     </div>
+    <div class="sed-validation-warn" id="sed-spotify-warn"${s.spotifyUrl && !normalizeSpotifyUrl(s.spotifyUrl) ? '' : ' hidden'}>Spotify-länken känns inte igen — låten visar en söklänk i stället</div>
     <div style="margin-top:12px">
       <button class="sed-btn" id="sed-fix-all-pipes">🛠 Reparera alla saknade taktstreck i texten</button>
     </div>

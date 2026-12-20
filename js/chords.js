@@ -917,6 +917,26 @@ export function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => HTML_ESC[c]);
 }
 
+// Spotify-länk i kanonisk form, eller '' om värdet inte är en Spotify-länk.
+// Hamnar i href, där escHtml() inte stoppar javascript:-URL:er.
+export function normalizeSpotifyUrl(value) {
+  const v = String(value ?? '').trim();
+  const uri = /^spotify:(track|album|playlist|artist):([A-Za-z0-9]+)$/.exec(v);
+  if (uri) return `https://open.spotify.com/${uri[1]}/${uri[2]}`;
+  const url = /^https?:\/\/open\.spotify\.com\/(\S+)$/.exec(v);
+  return url ? `https://open.spotify.com/${url[1]}` : '';
+}
+
+// Android-intent som öppnar länken i Spotify-appen, eller på webben om appen
+// saknas. En vanlig https-länk från en installerad PWA öppnas annars i en
+// Chrome-flik utan att lämnas över till appen.
+export function spotifyAndroidIntent(webUrl) {
+  const url = normalizeSpotifyUrl(webUrl).split('#')[0];
+  if (!url) return '';
+  return `intent://${url.slice('https://'.length)}#Intent;scheme=https;package=com.spotify.music;`
+    + `S.browser_fallback_url=${encodeURIComponent(url)};end`;
+}
+
 // Generate SVG chord diagram
 export function chordSVG(chordData, size = 60) {
   if (!chordData) return '';
