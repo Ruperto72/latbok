@@ -1,12 +1,19 @@
 // ─── Låtbok — Service Worker ───
 
-const CACHE_NAME = 'latbok-9e067a27';
+const CACHE_NAME = 'latbok-cfd6166c';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './app.js',
+  './app-main.js',
+  './app-state.js',
+  './app-actions.js',
+  './app-render.js',
+  './app-ui.js',
+  './app-auto-scroll.js',
+  './app-editor.js',
   './chords.js',
+  './haften.js',
   './style.css',
   './manifest.json',
   './icon.svg',

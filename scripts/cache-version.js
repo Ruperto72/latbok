@@ -11,7 +11,13 @@ import { fileURLToPath } from 'url';
 // sw.js själv ingår inte — dess innehåll ändras av den här stämplingen.
 const HASHED_FILES = [
   'index.html',
-  'app.js',
+  'app-main.js',
+  'app-state.js',
+  'app-actions.js',
+  'app-render.js',
+  'app-ui.js',
+  'app-auto-scroll.js',
+  'app-editor.js',
   'chords.js',
   'haften.js',
   'style.css',
@@ -20,6 +26,28 @@ const HASHED_FILES = [
 
 const SW_FILE = 'sw.js';
 const CACHE_NAME_RE = /const CACHE_NAME = '([^']*)';/;
+const ENTRY = 'app-main.js';
+
+// GitHub Pages serverar modulerna obuntlade. En modul som saknas i HASHED_FILES
+// bumpar inte CACHE_NAME när den ändras, och en som saknas i PRECACHE_URLS
+// finns inte offline — båda lämnar mobilerna med trasig eller gammal kod.
+export function moduleGaps(swSource = readFileSync(SW_FILE, 'utf8')) {
+  const seen = new Set();
+  const queue = [ENTRY];
+  while (queue.length) {
+    const f = queue.shift();
+    if (seen.has(f)) continue;
+    seen.add(f);
+    const code = readFileSync(f, 'utf8');
+    for (const m of code.matchAll(/(?:from|import)\s*'\.\/([\w.-]+\.js)'/g)) queue.push(m[1]);
+  }
+  const gaps = [];
+  for (const f of seen) {
+    if (!HASHED_FILES.includes(f)) gaps.push(`${f} importeras men saknas i HASHED_FILES i scripts/cache-version.js.`);
+    if (!swSource.includes(`'./${f}'`)) gaps.push(`${f} importeras men saknas i PRECACHE_URLS i ${SW_FILE}.`);
+  }
+  return gaps;
+}
 
 // Radslut normaliseras till LF — arbetsträdet har CRLF på Windows (core.autocrlf)
 // men LF på CI-runnern, och hashen måste bli densamma i båda.
@@ -48,7 +76,7 @@ const FIX_HINT = 'Kör "npm run cache" (eller "npm run dist") och committa ändr
 // --check samlar alla fel innan den avslutar, så CI visar allt som är inaktuellt
 // på en gång i stället för bara det första.
 function main(check) {
-  const errors = [];
+  const errors = moduleGaps();
 
   const version = `v${JSON.parse(readFileSync('package.json', 'utf8')).version}`;
   const html = readFileSync(VERSION_FILE, 'utf8');

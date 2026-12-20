@@ -96,7 +96,14 @@ Knappen **✎ Redigera låt** öppnar ett strukturerat redigeringsläge direkt i
 latbok/
 ├── index.html          ← Huvudsida (HTML-skelett)
 ├── style.css           ← All styling
-├── app.js              ← Huvudlogik (rendering, redaktör, autoscroll) — ES-modul
+├── app-main.js         ← Startpunkt: init, globala händelser, service worker — ES-modul
+├── app-state.js        ← Delat tillstånd och konstanter
+├── app-actions.js      ← Låtladdning, häftesbyte, visningsinställningar
+├── app-render.js       ← HTML-generering (låtvisning, lista, redigerare)
+├── app-ui.js           ← Mobilblad, sidopanel, ackordpopup
+├── app-auto-scroll.js  ← Autoscroll
+├── app-editor.js       ← Låtredigerare, varianteditor, häftesdialog, import
+├── haften.js           ← Häfteslogik (rena funktioner)
 ├── chords.js           ← Ackordbibliotek, transponering, SVG-diagram — ES-modul
 ├── sw.js               ← Service Worker (offline-caching)
 ├── package.json        ← npm-skript och devDependencies

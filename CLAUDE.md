@@ -7,7 +7,7 @@ och `POST /set-song-haften` fungerar bara lokalt via `python server.py`.
 
 ## Byggsystem
 
-Källkod ligger i roten (`app.js`, `chords.js`, `sw.js`, `style.css`, `index.html`). GitHub Pages serverar direkt från roten — `dist/` är gitignorerad och används bara som lokal byggd kopia:
+Källkod ligger i roten (`app-*.js`, `chords.js`, `haften.js`, `sw.js`, `style.css`, `index.html`). GitHub Pages serverar direkt från roten — `dist/` är gitignorerad och används bara som lokal byggd kopia:
 
 ```bash
 npm run dist   # stämplar sw.js + bygger dist/ med esbuild + kopierar assets
@@ -39,7 +39,7 @@ om den inte stämmer — kör alltså `npm run dist` efter en bump.
 `sw.js` (och `dist/sw.js`) cachar statiska filer med **cache-first**. Mobila enheter fastnar i gammal cache om `CACHE_NAME` inte byts.
 
 `CACHE_NAME` stämplas automatiskt med en hash av de cachade källfilerna
-(`index.html`, `app.js`, `chords.js`, `haften.js`, `style.css`, `manifest.json`):
+(`index.html`, alla `app-*.js`, `chords.js`, `haften.js`, `style.css`, `manifest.json`):
 
 ```bash
 npm run cache         # stämplar sw.js — körs automatiskt av npm run dist
@@ -49,6 +49,27 @@ npm run cache:check   # felar om sw.js inte matchar källfilerna (körs i CI)
 **Regel: kör `npm run dist` (eller `npm run cache`) innan du committar en ändring i
 någon av de filerna, och ta med `sw.js` i commiten.** CI kör `npm run cache:check`
 och felar annars. `dist/sw.js` skrivs av bygget och behöver inte röras för hand.
+
+**Ny JS-modul:** lägg till den i både `HASHED_FILES` (`scripts/cache-version.js`) och
+`PRECACHE_URLS` (`sw.js`). `cache:check` följer importerna från `app-main.js` och felar
+om en modul saknas i någon av listorna.
+
+## Moduler
+
+`app-main.js` är startpunkten (`init()`, globala händelser, `window`-exporterna som
+`onclick`-attributen i HTML:en anropar, service workern). Resten:
+
+- `app-state.js` — konstanter och `state`, allt tillstånd som ändras under körning.
+  Importerade variabler kan inte tilldelas om, så skriv alltid `state.songs = …`
+- `app-actions.js` — låtladdning, häftesbyte, val av låt, visningsinställningar, prefs
+  och omladdningen vid ny version (`scheduleSwReload()`)
+- `app-render.js` — all HTML-generering: låtlista, låtvisning, redigerarna, häftesdialogens listor
+- `app-ui.js` — mobilbladet, sidopanelen, ackordpopupen, kolumnjustering, wake lock
+- `app-auto-scroll.js` — autoscroll
+- `app-editor.js` — låtredigeraren, varianteditorn, häfteshanteraren och importen
+
+En ny funktion som anropas från ett `onclick`-attribut måste också läggas i
+`Object.assign(window, …)` i `app-main.js`.
 
 ## Ackordbiblioteket
 
@@ -108,7 +129,7 @@ Bara lokalt; raden `#mobileHaftRow` döljs annars av `isLocal`-checken i `init()
   överlever ett klick
 
 `songs` innehåller bara **aktivt häftes** låtar, så poolkolumnen kan inte hämta titlar
-därifrån. `pool` + `poolMeta` på modulnivå i `app.js` håller hela poolen; `ensurePoolMeta()`
+därifrån. `state.pool` + `state.poolMeta` (`app-state.js`) håller hela poolen; `ensurePoolMeta()`
 fyller på titlar för resten och måste köras om efter `loadSongs(true)`, som nollställer
 `poolMeta`.
 

@@ -9,9 +9,9 @@ mkdirSync(DIST, { recursive: true });
 
 // Bundle JS
 await build({
-  entryPoints: ['app.js'],
+  entryPoints: ['app-main.js'],
   bundle: true,
-  outfile: join(DIST, 'app.js'),
+  outfile: join(DIST, 'app-main.js'),
   format: 'esm',
   minify: true,
   sourcemap: true,

@@ -1,13 +1,13 @@
 {
   "name": "latbok",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Låtbok — Ackord & Text för kören",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild app.js --bundle --outfile=dist/app.bundle.js --format=esm --minify --sourcemap",
-    "build:dev": "esbuild app.js --bundle --outfile=dist/app.bundle.js --format=esm --sourcemap",
-    "watch": "esbuild app.js --bundle --outfile=dist/app.bundle.js --format=esm --sourcemap --watch",
+    "build": "esbuild app-main.js --bundle --outfile=dist/app.bundle.js --format=esm --minify --sourcemap",
+    "build:dev": "esbuild app-main.js --bundle --outfile=dist/app.bundle.js --format=esm --sourcemap",
+    "watch": "esbuild app-main.js --bundle --outfile=dist/app.bundle.js --format=esm --sourcemap --watch",
     "dist": "npm run cache && node scripts/build.js",
     "test": "node --test tests/chords.test.js tests/haften.test.js tests/chords-lib.test.js",
     "cache": "node scripts/cache-version.js",
