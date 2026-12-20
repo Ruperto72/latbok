@@ -112,9 +112,17 @@ export function renderSong() {
   if (s.bpm) info += ` · ${s.bpm} bpm`;
   info += ` · ${s.difficulty}`;
 
+  const spotifySearchQuery = encodeURIComponent(`${s.artist} ${s.title}`);
+  const spotifyLink = s.spotifyUrl
+    ? `<a href="${escHtml(s.spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="spotify-link" aria-label="Öppna på Spotify">🎵 Spotify</a>`
+    : `<a href="https://open.spotify.com/search/${spotifySearchQuery}" target="_blank" rel="noopener noreferrer" class="spotify-link spotify-link--search" aria-label="Sök på Spotify">🔍 Spotify</a>`;
+
   let html = `
     <div class="header">
-      <h2>${escHtml(s.title)}</h2>
+      <div class="header-top">
+        <h2>${escHtml(s.title)}</h2>
+        ${spotifyLink}
+      </div>
       <div class="artist">${escHtml(s.artist)}</div>
       <div class="info">${escHtml(info)}</div>
     </div>
@@ -420,6 +428,7 @@ function renderSongEditor() {
         ${VALID_DIFFICULTIES.map(d => `<option value="${d}"${s.difficulty === d ? ' selected' : ''}>${d}</option>`).join('')}
       </select></label>
       <label class="sed-field">Capo<input class="sed-input sed-input--sm" data-prop="capio" value="${escHtml(s.capio || '')}" placeholder="ex. 5th Fret"></label>
+      <label class="sed-field sed-field--wide">Spotify-länk<input class="sed-input sed-input--wide" data-prop="spotifyUrl" value="${escHtml(s.spotifyUrl || '')}" placeholder="https://open.spotify.com/track/..."></label>
     </div>
     <div style="margin-top:12px">
       <button class="sed-btn" id="sed-fix-all-pipes">🛠 Reparera alla saknade taktstreck i texten</button>
