@@ -2,11 +2,11 @@
 // Startpunkt: init(), globala händelser, window-exporter för onclick och service workern.
 
 import { escHtml } from './chords.js';
-import { state } from './app-state.js';
+import { getSongList, isSongEditorActive, loadState, saveState, state } from './app-state.js';
 import {
-  changeFontSize, changeHaft, changeSort, closeVariantEditor, loadFromStorage, loadSongs,
-  reloadIfSwPending, reloadSongs, savePrefs, selectSong, toggleColumns, toggleHideChords,
-  toggleSongEditor, toggleVariantEditor, transpose,
+  changeFontSize, changeHaft, changeSort, closeVariantEditor, loadSongs, reloadIfSwPending,
+  reloadSongs, selectSong, toggleColumns, toggleHideChords, toggleSongEditor,
+  toggleVariantEditor, transpose,
 } from './app-actions.js';
 import { changeScrollSpeed, toggleAutoScroll, userToggleAutoScroll } from './app-auto-scroll.js';
 import {
@@ -26,11 +26,11 @@ import {
 
 async function init() {
   try {
-    await loadFromStorage();
+    await loadState();
     await loadSongs();
 
     // Reset editor modes
-    if (state.songEditorMode) { state.songEditorMode = false; updateMobileEditorBtn(); }
+    if (isSongEditorActive()) { state.songEditorMode = false; updateMobileEditorBtn(); }
     if (state.variantEditorMode) { state.variantEditorMode = false; state.variantEditorSong = null; }
 
     renderSongList();
@@ -60,13 +60,13 @@ async function init() {
     renderSong();
     // Utan häfte är tomheten ett laddningsfel, inte ett tomt häfte — skrivs
     // efter renderSong() som annars ritar "Häftet är tomt" över meddelandet.
-    if (state.songs.length === 0 && !state.currentHaftId) {
+    if (getSongList().length === 0 && !state.currentHaftId) {
       document.getElementById('songDisplay').innerHTML =
         `<div style="padding:40px;color:#f66;font-family:monospace">Inga låtar laddades. Kontrollera konsolen.</div>`;
     }
     // Persistera valt häfte (t.ex. från ?haft=) redan vid start. Hoppas över när
     // inga häften kunde laddas, så ett misslyckat anrop inte nollar sparat val.
-    if (state.haften.length > 0) savePrefs();
+    if (state.haften.length > 0) saveState();
     // Håll skärmen tänd så länge låten visas — telefonens skärmsläckare slår
     // annars till mitt i en sång.
     requestWakeLock();

@@ -1,7 +1,7 @@
 // ─── Låtbok — app-auto-scroll.js ───
 
-import { state } from './app-state.js';
-import { savePrefs, scheduleSwReload } from './app-actions.js';
+import { saveState, state } from './app-state.js';
+import { scheduleSwReload } from './app-actions.js';
 import { updateMobileScrollBtn } from './app-ui.js';
 
 // Start/stopp från knappen eller mellanslag. Bara ett stopp användaren själv gör
@@ -69,5 +69,5 @@ export function changeScrollSpeed(dir) {
   state.scrollLevel = Math.max(1, Math.min(9, state.scrollLevel + dir));
   const msl = document.getElementById('mobileScrollSpeedLabel');
   if (msl) msl.textContent = state.scrollLevel;
-  savePrefs();
+  saveState();
 }

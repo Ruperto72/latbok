@@ -7,7 +7,9 @@ import {
 import {
   ALL_SONGS_ID, compareSongs, haftenForSong, matchesSongQuery, moveInList,
 } from './haften.js';
-import { COL_CLASSES, VALID_DIFFICULTIES, state } from './app-state.js';
+import {
+  COL_CLASSES, VALID_DIFFICULTIES, getCurrentSong, getSongList, isSongEditorActive, state,
+} from './app-state.js';
 import { selectSong } from './app-actions.js';
 import {
   attachChordDiagramListeners, attachEditorHandlers, attachVariantEditorHandlers,
@@ -47,7 +49,7 @@ export function renderSongList(filter = '') {
 
   // currentSong och selectSong() är index i songs-arrayen, så den får aldrig
   // sorteras om. Sorteringen sker på en kopia som bär originalindexet med sig.
-  const poster = state.songs
+  const poster = getSongList()
     .map((s, i) => ({ s, i }))
     .filter(({ s }) => !f || s.title.toLowerCase().includes(f) || s.artist.toLowerCase().includes(f))
     .sort((a, b) => compareSongs(a.s, b.s, state.sortMode));
@@ -81,9 +83,9 @@ export function renderSong() {
   // Verktygsraden återställs före den tomma grenen — annars ligger
   // redigerarens läge kvar när sista låten raderas.
   const controls = document.querySelector('.controls');
-  if (controls) controls.style.display = state.songEditorMode ? 'none' : '';
+  if (controls) controls.style.display = isSongEditorActive() ? 'none' : '';
 
-  if (state.songs.length === 0) {
+  if (getSongList().length === 0) {
     renderEmptyHaft();
     return;
   }
@@ -94,13 +96,13 @@ export function renderSong() {
     return;
   }
 
-  if (state.songEditorMode) {
+  if (isSongEditorActive()) {
     display.className = 'song-display song-display--editor';
     display.innerHTML = renderSongEditor();
     attachEditorHandlers();
     return;
   }
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   const transposedKey = state.transposeSemitones !== 0
     ? transposeChordName(s.key, state.transposeSemitones) : s.key;
 
@@ -399,7 +401,7 @@ export function renderHaftManagerList() {
 }
 
 function renderSongEditor() {
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   const tplNames = s.chordTemplates ? Object.keys(s.chordTemplates) : [];
   const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
@@ -597,7 +599,7 @@ function renderVariantEditor() {
 
   // Header
   html += `<div class="variant-editor-header">
-    <h2>Variant av ${escHtml(s._originalFilename ? state.songs.find(song => song._filename === s._originalFilename)?.title || 'låt' : 'låt')}</h2>
+    <h2>Variant av ${escHtml(s._originalFilename ? getSongList().find(song => song._filename === s._originalFilename)?.title || 'låt' : 'låt')}</h2>
     <button class="variant-editor-back" onclick="closeVariantEditor()">← Tillbaka</button>
   </div>`;
 

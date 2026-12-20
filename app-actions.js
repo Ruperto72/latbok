@@ -2,7 +2,9 @@
 // Tillståndsändringar: låtladdning, häftesbyte, val av låt, visningsinställningar och prefs.
 
 import { ALL_SONGS_ID, SORT_MODES, parseHaftenIndex, resolveHaftId } from './haften.js';
-import { COL, PREFS_KEY, state } from './app-state.js';
+import {
+  COL, getCurrentSong, getSongList, isSongEditorActive, saveState, state,
+} from './app-state.js';
 import { toggleAutoScroll } from './app-auto-scroll.js';
 import { renderHaftSelect, renderSong, renderSongList } from './app-render.js';
 import {
@@ -70,16 +72,16 @@ async function loadSongsImpl(bustCache = false) {
     );
 
     state.songs = loaded.filter(s => s !== null);
-    for (const s of state.songs) state.poolMeta[s._filename] = { title: s.title, artist: s.artist };
+    for (const s of getSongList()) state.poolMeta[s._filename] = { title: s.title, artist: s.artist };
 
-    const idx = state.songs.findIndex(s => s._filename === state.currentSongFile);
+    const idx = getSongList().findIndex(s => s._filename === state.currentSongFile);
     state.currentSong = idx !== -1 ? idx : 0;
-    state.currentSongFile = state.songs[state.currentSong]?._filename || null;
+    state.currentSongFile = getCurrentSong()?._filename || null;
 
     renderHaftSelect();
 
     const subtitle = document.querySelector('.sidebar-header p');
-    if (subtitle) subtitle.textContent = `${state.songs.length} låtar — ackord & text`;
+    if (subtitle) subtitle.textContent = `${getSongList().length} låtar — ackord & text`;
 
   } catch (e) {
     console.error('Failed to load song index:', e);
@@ -108,48 +110,13 @@ export async function changeHaft(id) {
   updateMobileEditorBtn();
   renderSongList();
   renderSong();
-  savePrefs();
-}
-
-export async function loadFromStorage() {
-  try {
-    const raw = localStorage.getItem(PREFS_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (p.fontSize) state.fontSize = p.fontSize;
-      if (p.columnsMode !== undefined) {
-        // Mappa tidigare 4-läges värden (0=1smal,1=1bred,2=2smal,3=2bred) till nya 2-läges
-        state.columnsMode = (p.columnsMode >= 2) ? COL.TWO : COL.ONE;
-      }
-      else if (p.twoColumns !== undefined) state.columnsMode = p.twoColumns ? COL.TWO : COL.ONE;
-      if (p.hideChords !== undefined) state.hideChords = p.hideChords;
-      if (p.sidebarHidden !== undefined) state.sidebarHidden = p.sidebarHidden;
-      if (p.scrollLevel !== undefined) state.scrollLevel = p.scrollLevel;
-      if (SORT_MODES.includes(p.sortMode)) state.sortMode = p.sortMode;
-      if (p.haftId) state.currentHaftId = p.haftId;
-      if (p.currentSongFile) state.currentSongFile = p.currentSongFile;
-    }
-  } catch (e) {}
-  state.storageReady = true;
-}
-
-export async function savePrefs() {
-  if (!state.storageReady) return;
-  try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({
-      fontSize: state.fontSize, columnsMode: state.columnsMode, hideChords: state.hideChords, sidebarHidden: state.sidebarHidden, scrollLevel: state.scrollLevel, sortMode: state.sortMode,
-      haftId: state.currentHaftId,
-      currentSongFile: state.songs[state.currentSong]?._filename || null,
-    }));
-  } catch (e) {
-    console.error('Failed to save prefs:', e);
-  }
+  saveState();
 }
 
 export function changeSort(mode) {
   if (!SORT_MODES.includes(mode)) return;
   state.sortMode = mode;
-  savePrefs();
+  saveState();
   renderSongList(currentSongQuery());
 }
 
@@ -167,16 +134,16 @@ export async function reloadSongs() {
 
 export function selectSong(idx) {
   if (state.scrollActive) toggleAutoScroll();
-  if (state.songEditorMode) { state.songEditorMode = false; updateMobileEditorBtn(); }
+  if (isSongEditorActive()) { state.songEditorMode = false; updateMobileEditorBtn(); }
   state.currentSong = idx;
-  state.currentSongFile = state.songs[idx]?._filename || null;
+  state.currentSongFile = getSongList()[idx]?._filename || null;
   state.transposeSemitones = 0;
   // Listan är sorterad/filtrerad, så DOM-positionen är inte songs-indexet.
   document.querySelectorAll('.song-item').forEach(el => {
     setSongItemActive(el, Number(el.dataset.index) === idx);
   });
   renderSong();
-  savePrefs();
+  saveState();
   if (window.innerWidth <= 768) {
     closeMobileSidebar();
     closeSettingsSheet();
@@ -193,29 +160,29 @@ export function changeFontSize(dir) {
   const mfl = document.getElementById('mobileFontLabel');
   if (mfl) mfl.textContent = state.fontSize;
   renderSong();
-  savePrefs();
+  saveState();
 }
 
 export function toggleColumns() {
   state.columnsMode = (state.columnsMode + 1) % COL.COUNT;
   updateMobileColBtn();
   renderSong();
-  savePrefs();
+  saveState();
 }
 
 export function toggleHideChords() {
   state.hideChords = !state.hideChords;
   updateMobileChordsBtn();
   renderSong();
-  savePrefs();
+  saveState();
 }
 
 export function toggleSongEditor() {
-  state.songEditorMode = !state.songEditorMode;
-  if (state.songEditorMode && state.scrollActive) toggleAutoScroll();
+  state.songEditorMode = !isSongEditorActive();
+  if (isSongEditorActive() && state.scrollActive) toggleAutoScroll();
   updateMobileEditorBtn();
   renderSong();
-  if (!state.songEditorMode) scheduleSwReload();
+  if (!isSongEditorActive()) scheduleSwReload();
 }
 
 export function toggleVariantEditor(song) {
@@ -245,7 +212,7 @@ export function closeVariantEditor() {
 // Anropas igen när något av det tar slut (scheduleSwReload) och när appen göms.
 export function reloadIfSwPending() {
   if (!state.swReloadPending || state.swBusy) return;
-  if (state.songEditorMode || state.variantEditorMode ||
+  if (isSongEditorActive() || state.variantEditorMode ||
       document.querySelector('.variant-save-dialog-backdrop')) return;
   if (state.scrollActive && document.visibilityState === 'visible') return;
   state.swReloadPending = false;

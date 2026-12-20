@@ -2,8 +2,7 @@
 // Gränssnittsdetaljer: mobilbladet, sidopanelen, ackordpopupen, kolumnjustering och wake lock.
 
 import { chordSVG, escHtml, getAllVoicings } from './chords.js';
-import { COL, MOBILE_BREAKPOINT, state } from './app-state.js';
-import { savePrefs } from './app-actions.js';
+import { COL, MOBILE_BREAKPOINT, isSongEditorActive, saveState, state } from './app-state.js';
 
 export function setSongItemActive(el, active) {
   el.classList.toggle('active', active);
@@ -90,9 +89,9 @@ export function updateMobileColBtn() {
 export function updateMobileEditorBtn() {
   const btn = document.getElementById('mobileEditorBtn');
   if (!btn) return;
-  btn.textContent = state.songEditorMode ? 'På' : 'Av';
-  btn.className = 'mobile-sheet__toggle' + (state.songEditorMode ? ' mobile-sheet__toggle--on' : '');
-  btn.setAttribute('aria-pressed', state.songEditorMode);
+  btn.textContent = isSongEditorActive() ? 'På' : 'Av';
+  btn.className = 'mobile-sheet__toggle' + (isSongEditorActive() ? ' mobile-sheet__toggle--on' : '');
+  btn.setAttribute('aria-pressed', isSongEditorActive());
 }
 
 export function closeSettingsSheet() {
@@ -239,7 +238,7 @@ export function toggleSidebar() {
   } else {
     state.sidebarHidden = !state.sidebarHidden;
     document.querySelector('.app').classList.toggle('sidebar-hidden', state.sidebarHidden);
-    savePrefs();
+    saveState();
     if (!state.sidebarHidden) scrollActiveSongIntoView();
   }
 }

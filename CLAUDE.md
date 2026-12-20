@@ -60,8 +60,11 @@ om en modul saknas i någon av listorna.
 `onclick`-attributen i HTML:en anropar, service workern). Resten:
 
 - `app-state.js` — konstanter och `state`, allt tillstånd som ändras under körning.
-  Importerade variabler kan inte tilldelas om, så skriv alltid `state.songs = …`
-- `app-actions.js` — låtladdning, häftesbyte, val av låt, visningsinställningar, prefs
+  Importerade variabler kan inte tilldelas om, så skriv alltid `state.songs = …`.
+  Läs via selektorerna `getCurrentSong()`, `getSongList()` och `isSongEditorActive()`.
+  `loadState()`/`saveState()` sparar bara inställningarna (nyckeln `latbok-preferences`) —
+  aldrig låtdata, som hämtas network-first så att ändringar når mobilerna
+- `app-actions.js` — låtladdning, häftesbyte, val av låt, visningsinställningar
   och omladdningen vid ny version (`scheduleSwReload()`)
 - `app-render.js` — all HTML-generering: låtlista, låtvisning, redigerarna, häftesdialogens listor
 - `app-ui.js` — mobilbladet, sidopanelen, ackordpopupen, kolumnjustering, wake lock

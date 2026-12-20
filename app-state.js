@@ -2,6 +2,8 @@
 // Delat tillstånd. Andra moduler kan inte tilldela om en importerad variabel,
 // så allt som ändras under körning ligger som egenskaper på state.
 
+import { SORT_MODES } from './haften.js';
+
 // Column layout modes
 export const COL = {
   ONE:   0,  // 1 kolumn
@@ -55,6 +57,59 @@ export const state = {
   swReloadPending: false,
   swBusy: 0, // pågående loadSongs() — se där
 };
+
+// ─── Selektorer ───
+
+export function getCurrentSong() {
+  return state.songs[state.currentSong] || null;
+}
+
+export function getSongList() {
+  return state.songs;
+}
+
+export function isSongEditorActive() {
+  return state.songEditorMode;
+}
+
+// ─── Persistens ───
+// Bara inställningar sparas, under samma nyckel som tidigare. Låtdata sparas
+// aldrig: låtfilerna hämtas network-first för att ändringar ska nå mobilerna.
+
+export async function loadState() {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.fontSize) state.fontSize = p.fontSize;
+      if (p.columnsMode !== undefined) {
+        // Mappa tidigare 4-läges värden (0=1smal,1=1bred,2=2smal,3=2bred) till nya 2-läges
+        state.columnsMode = (p.columnsMode >= 2) ? COL.TWO : COL.ONE;
+      }
+      else if (p.twoColumns !== undefined) state.columnsMode = p.twoColumns ? COL.TWO : COL.ONE;
+      if (p.hideChords !== undefined) state.hideChords = p.hideChords;
+      if (p.sidebarHidden !== undefined) state.sidebarHidden = p.sidebarHidden;
+      if (p.scrollLevel !== undefined) state.scrollLevel = p.scrollLevel;
+      if (SORT_MODES.includes(p.sortMode)) state.sortMode = p.sortMode;
+      if (p.haftId) state.currentHaftId = p.haftId;
+      if (p.currentSongFile) state.currentSongFile = p.currentSongFile;
+    }
+  } catch (e) {}
+  state.storageReady = true;
+}
+
+export async function saveState() {
+  if (!state.storageReady) return;
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({
+      fontSize: state.fontSize, columnsMode: state.columnsMode, hideChords: state.hideChords, sidebarHidden: state.sidebarHidden, scrollLevel: state.scrollLevel, sortMode: state.sortMode,
+      haftId: state.currentHaftId,
+      currentSongFile: getCurrentSong()?._filename || null,
+    }));
+  } catch (e) {
+    console.error('Failed to save prefs:', e);
+  }
+}
 
 export function getState() { return { ...state }; }
 export function updateState(newState) { Object.assign(state, newState); }

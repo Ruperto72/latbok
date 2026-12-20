@@ -7,10 +7,11 @@ import {
   ALL_SONGS_ID, haftenForSong, isValidSongFilename, moveInList, sameFileList,
   slugifyHaftId, toggleInHaft, uniqueHaftId, withSongInHaften,
 } from './haften.js';
-import { VALID_DIFFICULTIES, VALID_TIME_SIGNATURES, state } from './app-state.js';
 import {
-  closeVariantEditor, loadSongs, reloadSongs, savePrefs, scheduleSwReload,
-  toggleVariantEditor,
+  VALID_DIFFICULTIES, VALID_TIME_SIGNATURES, getCurrentSong, getSongList, saveState, state,
+} from './app-state.js';
+import {
+  closeVariantEditor, loadSongs, reloadSongs, scheduleSwReload, toggleVariantEditor,
 } from './app-actions.js';
 import {
   haftManagerHtml, renderHaftManagerList, renderHaftManagerPool, renderHaftSelect,
@@ -202,7 +203,7 @@ export function saveVariantSong() {
 
   const filename = filenameFromTitle(title);
 
-  if (state.songs.some(s => s._filename === filename)) {
+  if (getSongList().some(s => s._filename === filename)) {
     alert(`Det finns redan en låt med filnamnet ${filename}. Byt titel.`);
     return;
   }
@@ -464,7 +465,7 @@ export async function deleteHaft() {
     updateMobileEditorBtn();
     renderSongList();
     renderSong();
-    savePrefs();
+    saveState();
 
     haftManagerLoad(redigerbaraHaften()[0]?.id);
     state.haftPoolQuery = '';
@@ -675,7 +676,7 @@ export async function saveUgImportSong() {
   if (!song) return;
 
   const filename = filenameFromTitle(song.title);
-  if (state.songs.some(s => s._filename === filename)) {
+  if (getSongList().some(s => s._filename === filename)) {
     alert(`Det finns redan en låt med filnamnet ${filename}. Byt titel.`);
     return;
   }
@@ -734,7 +735,7 @@ export function updateTemplateMeasure(tplName, index, newChord) {
 }
 
 export function transposeSongData(semitones) {
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   s.key = transposeChordName(s.key, semitones);
   if (s.chordTemplates) {
     Object.keys(s.chordTemplates).forEach(name => {
@@ -796,7 +797,7 @@ export function validateChordString(chordStr) {
 }
 
 export async function deleteSong() {
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   if (!s || !s._filename) return;
   const filename = s._filename;
 
@@ -817,7 +818,7 @@ export async function deleteSong() {
     updateMobileEditorBtn();
     renderSongList();
     renderSong();
-    savePrefs();
+    saveState();
   } catch (err) {
     console.error('Kunde inte radera låten:', err);
     alert(`Fel vid radering: ${err.message}`);
@@ -825,7 +826,7 @@ export async function deleteSong() {
 }
 
 export async function setSongHaften() {
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   if (!s || !s._filename) return;
   const valda = [...document.querySelectorAll('.sed-save-bar .sed-haft-check input:checked')].map(i => i.value);
   try {
@@ -860,7 +861,7 @@ export function attachVariantEditorHandlers() {
 }
 
 export function attachEditorHandlers() {
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
 
   // Metadata
   document.querySelectorAll('.sed-input[data-prop]').forEach(el => {
@@ -1085,7 +1086,7 @@ export function attachEditorHandlers() {
   // Clone
   const cloneBtn = document.getElementById('sed-clone-btn');
   if (cloneBtn) {
-    cloneBtn.addEventListener('click', () => toggleVariantEditor(state.songs[state.currentSong]));
+    cloneBtn.addEventListener('click', () => toggleVariantEditor(getCurrentSong()));
   }
 
   // Save
@@ -1094,7 +1095,7 @@ export function attachEditorHandlers() {
 
 async function saveSongEditorToFile() {
   if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-  const s = state.songs[state.currentSong];
+  const s = getCurrentSong();
   if (!s._filename) return;
   const { _filename, ...exportSong } = s;
   if (exportSong.chordTemplates && Object.keys(exportSong.chordTemplates).length === 0) {
