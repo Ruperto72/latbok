@@ -6,7 +6,7 @@ import {
   haftenForSong, withSongInHaften,
   slugifyHaftId, uniqueHaftId, moveInList,
   toggleInHaft, sameFileList, matchesSongQuery,
-  SORT_MODES, compareSongs,
+  SORT_MODES, compareSongs, isValidSongFilename,
 } from '../haften.js';
 
 describe('compareSongs', () => {
@@ -333,5 +333,19 @@ describe('moveInList', () => {
     const list = ['a', 'b', 'c'];
     moveInList(list, 0, 2);
     assert.deepEqual(list, ['a', 'b', 'c']);
+  });
+});
+
+describe('isValidSongFilename', () => {
+  it('accepts lowercase slug filenames', () => {
+    assert.equal(isValidSongFilename('amazing_grace.json'), true);
+    assert.equal(isValidSongFilename('vem-kan-segla-2.json'), true);
+  });
+
+  it('rejects paths, uppercase, empty names and other extensions', () => {
+    for (const f of ['../x.json', 'a/b.json', 'a\\b.json', 'C:x.json', 'Abc.json',
+      '.json', 'a.json.bak', 'a.JSON', 'a b.json', '<img>.json', '', null, undefined, 42]) {
+      assert.equal(isValidSongFilename(f), false, String(f));
+    }
   });
 });

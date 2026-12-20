@@ -170,6 +170,13 @@ describe('escHtml', () => {
   it('leaves normal text unchanged', () => {
     assert.equal(escHtml('Hello World'), 'Hello World');
   });
+
+  // Låtfiler kan ha tal (bpm) eller sakna fält — de ska renderas, inte krascha.
+  it('accepts non-string values', () => {
+    assert.equal(escHtml(120), '120');
+    assert.equal(escHtml(null), '');
+    assert.equal(escHtml(undefined), '');
+  });
 });
 
 // ─── CHORD_LIB completeness ───

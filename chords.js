@@ -914,7 +914,7 @@ export function lookupChord(name) {
 const HTML_ESC = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
 
 export function escHtml(s) {
-  return s.replace(/[&<>"']/g, c => HTML_ESC[c]);
+  return String(s ?? '').replace(/[&<>"']/g, c => HTML_ESC[c]);
 }
 
 // Generate SVG chord diagram

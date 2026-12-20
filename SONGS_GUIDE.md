@@ -6,7 +6,7 @@ Har du hittat en låt med ackord på nätet? Klistra in den direkt istället fö
 att skriva om den för hand. Importen finns bara när appen körs lokalt (localhost) —
 knappen är dold på GitHub Pages, precis som låtredaktören:
 
-1. Starta `python server.py` och öppna appen på `http://localhost:8000`
+1. Starta `python server.py` och öppna appen på `http://localhost:8005`
 2. Kopiera ackord/text från ackordsidan (ackordvy, inte tabulatur)
 3. Klicka **⚙ Inställningar** i bottenbaren och välj **⭳ Från urklipp**
 4. Klistra in texten och klicka **Tolka text** — kontrollera förhandsvisningen

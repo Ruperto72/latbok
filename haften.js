@@ -83,6 +83,13 @@ export function uniqueHaftId(base, taken) {
 // Sorteringslägen för låtlistan. 'haft' är häftets egen menyordning — den är
 // handplockad och ska alltid vara default. Titel/artist är bara en vy; själva
 // häftesfilen sorteras aldrig om.
+// Speglar _valid_song_filename() i server.py — inga sökvägar, bara gemener.
+const SONG_FILENAME_RE = /^[a-z0-9_-]+\.json$/;
+
+export function isValidSongFilename(f) {
+  return typeof f === 'string' && SONG_FILENAME_RE.test(f);
+}
+
 export const SORT_MODES = ['haft', 'title', 'artist'];
 
 const collator = new Intl.Collator('sv', { sensitivity: 'base', numeric: true });

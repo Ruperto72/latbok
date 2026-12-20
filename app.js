@@ -12,6 +12,7 @@ import {
   slugifyHaftId, uniqueHaftId, moveInList,
   toggleInHaft, sameFileList, matchesSongQuery,
   SORT_MODES, compareSongs,
+  isValidSongFilename,
 } from './haften.js';
 
 // Column layout modes
@@ -277,7 +278,7 @@ async function init() {
   } catch (e) {
     console.error('init() kraschade:', e);
     document.getElementById('songDisplay').innerHTML =
-      `<div style="padding:40px;color:#f66;font-family:monospace">Startfel: ${e.message}<br><pre style="font-size:11px;margin-top:8px;opacity:.7">${e.stack}</pre></div>`;
+      `<div style="padding:40px;color:#f66;font-family:monospace">Startfel: ${escHtml(e.message)}<br><pre style="font-size:11px;margin-top:8px;opacity:.7">${escHtml(e.stack)}</pre></div>`;
   }
 }
 
@@ -306,7 +307,7 @@ function renderSongList(filter = '') {
       <div class="song-meta">
         <span class="tag">${escHtml(s.key)}</span>
         <span class="tag">${escHtml(s.difficulty)}</span>
-        ${s.bpm ? `<span class="tag">${s.bpm} bpm</span>` : ''}
+        ${s.bpm ? `<span class="tag">${escHtml(s.bpm)} bpm</span>` : ''}
       </div>
     `;
     div.onclick = () => selectSong(i);
@@ -637,7 +638,7 @@ function renderSong() {
     <div class="header">
       <h2>${escHtml(s.title)}</h2>
       <div class="artist">${escHtml(s.artist)}</div>
-      <div class="info">${info}</div>
+      <div class="info">${escHtml(info)}</div>
     </div>
   `;
 
@@ -778,7 +779,7 @@ function renderSong() {
   } catch (e) {
     console.error('renderSong crash:', e);
     document.getElementById('songDisplay').innerHTML =
-      `<div style="padding:40px;color:#f66;font-family:monospace">FEL: ${e.message}</div>`;
+      `<div style="padding:40px;color:#f66;font-family:monospace">FEL: ${escHtml(e.message)}</div>`;
   }
 }
 
@@ -1076,6 +1077,9 @@ function filenameFromTitle(title) {
 // Sparar en ny låtfil via den lokala servern. Servern lägger själv till
 // filnamnet i songs/index.json. Kastar vid nätverksfel/icke-OK-svar.
 async function saveNewSongToBackend(filename, songObj) {
+  if (!isValidSongFilename(filename)) {
+    throw new Error(`Ogiltigt filnamn "${filename}" — titeln måste innehålla bokstäver a–z eller siffror`);
+  }
   const resp = await fetch('/save-song', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
