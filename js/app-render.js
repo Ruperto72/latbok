@@ -88,7 +88,14 @@ export function renderSongList(filter = '') {
       </div>
     `;
     div.onclick = () => selectSong(i);
-    div.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSong(i); } };
+    div.onkeydown = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      // Mellanslag på låten som redan visas går vidare till autoscrollen, så att
+      // man kan klicka på en låt och starta den direkt.
+      if (e.key === ' ' && i === state.currentSong) return;
+      e.preventDefault();
+      selectSong(i);
+    };
     list.appendChild(div);
   });
   scrollActiveSongIntoView();

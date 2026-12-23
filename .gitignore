@@ -5,3 +5,4 @@ Thumbs.db
 .superpowers/
 node_modules/
 dist/
+__pycache__/

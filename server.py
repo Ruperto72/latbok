@@ -12,6 +12,7 @@ import logging
 import os
 import re
 import threading
+import time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 HAFTEN_DIR = os.path.join('songs', 'haften')
@@ -37,8 +38,24 @@ def _read_json(path, default):
 
 
 def _write_json(path, data):
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    """Skriver till en temporärfil och byter namn, så att ett avbrott aldrig
+    lämnar en halvskriven fil. Anropas med index_lock hållet."""
+    tmp = path + '.tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        for forsok in range(5):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                # Windows nekar bytet medan en annan tråd läser filen
+                if forsok == 4:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 # Speglar isValidSongFilename() och RESERVED_SONG_FILENAMES i haften.js. Poolens

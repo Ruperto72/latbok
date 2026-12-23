@@ -7,12 +7,25 @@ export const NOTES_FLAT  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'
 // redan finns i låtdata eller klistras in vid import — aldrig som utdata.
 export function transposeChordName(chord, semitones) {
   if (semitones === 0) return chord;
-  return chord.replace(/(?<![A-Za-z])([A-G])(#|b)?/g, (match, note, acc) => {
+  // N.C. (no chord) är inget ackord — C:et där får inte transponeras
+  return chord.replace(/(?<![A-Za-z]|N\.)([A-G])(#|b)?/g, (match, note, acc) => {
     let idx = NOTES_SHARP.indexOf(note + (acc || ''));
     if (idx === -1) idx = NOTES_FLAT.indexOf(note + (acc || ''));
     if (idx === -1) return match;
     return NOTES_SHARP[(((idx + semitones) % 12) + 12) % 12];
   });
+}
+
+// Transponerar en låts tonart, mallar och egna ackordrader på plats. Rader som
+// pekar på en mall (@namn) följer med mallen.
+export function transposeSong(song, semitones) {
+  song.key = transposeChordName(song.key || 'C', semitones);
+  for (const name of Object.keys(song.chordTemplates || {})) {
+    song.chordTemplates[name] = transposeChordName(song.chordTemplates[name] || '', semitones);
+  }
+  song.sections.forEach(sec => sec.lines.forEach(line => {
+    if (line.c && !line.c.startsWith('@')) line.c = transposeChordName(line.c, semitones);
+  }));
 }
 
 // Skriver om b-stavade ackord till # utan att flytta något: alla fem bytena är

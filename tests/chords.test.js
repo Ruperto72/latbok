@@ -7,7 +7,7 @@ import {
   getUniqueChords,
   isUgChordLine, parseUgImportText, preferSharpSpelling, rescueChordLines,
   isUgInlineChordLine, parseUgInlineChordLine,
-  renderChordFlow, fitLyricMeasures,
+  renderChordFlow, fitLyricMeasures, transposeSong,
 } from '../js/chords.js';
 
 // ─── transposeChordName ───
@@ -16,6 +16,11 @@ describe('transposeChordName', () => {
   it('returns chord unchanged when semitones is 0', () => {
     assert.equal(transposeChordName('Am', 0), 'Am');
     assert.equal(transposeChordName('G7', 0), 'G7');
+  });
+
+  it('lämnar N.C. orört', () => {
+    assert.equal(transposeChordName('N.C.', 2), 'N.C.');
+    assert.equal(transposeChordName('N.C. C', 2), 'N.C. D');
   });
 
   it('transposes up by 1 semitone', () => {
@@ -690,6 +695,27 @@ describe('parseUgImportText with inline chords', () => {
     const result = parseUgImportText(text);
     assert.deepEqual(result.sections.map(s => s.label), ['Vers 1', 'Refräng']);
     assert.equal(result.sections[1].lines[0].l, 'Praise God from whom all blessings flow');
+  });
+});
+
+// ─── transposeSong ───
+
+describe('transposeSong', () => {
+  it('transponerar tonart, mallar och egna ackordrader men inte mallreferenser', () => {
+    const song = {
+      key: 'Am', chordTemplates: { A: '.|Am|G' },
+      sections: [{ label: 'Vers', lines: [{ c: '@A', l: '' }, { c: 'C   G/B', l: 'x' }, { l: 'y' }] }],
+    };
+    transposeSong(song, 2);
+    assert.equal(song.key, 'Bm');
+    assert.deepEqual(song.chordTemplates, { A: '.|Bm|A' });
+    assert.deepEqual(song.sections[0].lines.map(r => r.c), ['@A', 'D   A/C#', undefined]);
+  });
+
+  it('klarar låtar utan mallar', () => {
+    const song = { key: 'C', sections: [{ lines: [{ c: 'C', l: '' }] }] };
+    transposeSong(song, 1);
+    assert.equal(song.sections[0].lines[0].c, 'C#');
   });
 });
 

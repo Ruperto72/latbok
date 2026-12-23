@@ -3,7 +3,7 @@
 // sparar till disk kräver den lokala servern (server.py).
 
 import {
-  escHtml, fitLyricMeasures, lookupChord, normalizeSpotifyUrl, parseUgImportText, transposeChordName,
+  escHtml, fitLyricMeasures, lookupChord, normalizeSpotifyUrl, parseUgImportText, transposeSong,
 } from './chords.js';
 import {
   ALL_SONGS_ID, RESERVED_SONG_FILENAMES, haftenForSong, isValidSongFilename, moveInList, sameFileList,
@@ -41,17 +41,8 @@ export function attachChordDiagramListeners() {
 }
 
 export function transposeAllChords(semitones) {
-  if (!state.variantEditorSong || !state.variantEditorSong.chordTemplates) return;
-  Object.keys(state.variantEditorSong.chordTemplates).forEach(tplName => {
-    const chords = state.variantEditorSong.chordTemplates[tplName].split('|');
-    const transposed = chords.map(chord => {
-      if (!chord || chord === '.') return chord;
-      return transposeChordName(chord, semitones);
-    });
-    state.variantEditorSong.chordTemplates[tplName] = transposed.join('|');
-  });
-  const currentKey = state.variantEditorSong.key || 'C';
-  state.variantEditorSong.key = transposeChordName(currentKey, semitones);
+  if (!state.variantEditorSong) return;
+  transposeSong(state.variantEditorSong, semitones);
   renderSong();
 }
 
@@ -214,12 +205,15 @@ export function saveVariantSong() {
   }
 
   // Prepare the new song object
+  const { capio, bpm } = state.variantEditorSong;
   const newSong = {
     title: title,
     artist: artist || 'Okänd',
     key: key || state.variantEditorSong.key || 'C',
     timeSignature: state.variantEditorSong.timeSignature || '4/4',
     difficulty: state.variantEditorSong.difficulty || 'Lätt',
+    ...(capio && { capio }),
+    ...(bpm && { bpm }),
     sections: state.variantEditorSong.sections || [],
     chordTemplates: state.variantEditorSong.chordTemplates || {},
   };
@@ -667,6 +661,7 @@ function buildUgImportSong() {
     key: key || 'C',
     timeSignature: '4/4',
     difficulty,
+    ...(state.ugImportParsed.capo && { capio: state.ugImportParsed.capo }),
     chordTemplates: {},
     sections: state.ugImportParsed.sections.map(s => ({ label: s.label, lines: s.lines.map(l => ({ c: l.c, l: l.l })) })),
   };
@@ -740,20 +735,7 @@ export function updateTemplateMeasure(tplName, index, newChord) {
 }
 
 export function transposeSongData(semitones) {
-  const s = getCurrentSong();
-  s.key = transposeChordName(s.key, semitones);
-  if (s.chordTemplates) {
-    Object.keys(s.chordTemplates).forEach(name => {
-      s.chordTemplates[name] = transposeChordName(s.chordTemplates[name], semitones);
-    });
-  }
-  s.sections.forEach(sec => {
-    sec.lines.forEach(line => {
-      if (line.c && !line.c.startsWith('@')) {
-        line.c = transposeChordName(line.c, semitones);
-      }
-    });
-  });
+  transposeSong(getCurrentSong(), semitones);
   renderSong();
 }
 

@@ -82,8 +82,11 @@ function setupGlobalEvents() {
   // Tangentbordsgenvägar
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-    
+    if (e.defaultPrevented) return;   // redan hanterad, t.ex. av låtlistan
+
     if (e.code === 'Space') {
+      // Mellanslag aktiverar en fokuserad knapp eller länk
+      if (e.target.closest('button, a, [role="button"]')) return;
       e.preventDefault();
       userToggleAutoScroll();
     } else if (e.key === '+' || e.key === '=') {

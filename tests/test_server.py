@@ -61,6 +61,12 @@ class SaveSongTest(unittest.TestCase):
         self.assertEqual(self.post('/save-song', {'filename': 'a.json', 'content': {'title': 'X'}}), 200)
         self.assertEqual(self.read('songs/a.json'), {'title': 'X'})
 
+    def test_misslyckad_skrivning_lamnar_filen_orord(self):
+        with self.assertRaises(TypeError):
+            server._write_json('songs/a.json', {'title': 'X', 'fel': object()})
+        self.assertEqual(self.read('songs/a.json'), {'title': 'A'})
+        self.assertFalse(os.path.exists('songs/a.json.tmp'))
+
     def test_register_och_mall_ar_skyddade(self):
         for name in ('index.json', 'template.json'):
             self.assertEqual(self.post('/save-song', {'filename': name, 'content': {}}), 400)
