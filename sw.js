@@ -1,6 +1,6 @@
 // ─── Låtbok — Service Worker ───
 
-const CACHE_NAME = 'latbok-a89850e1';
+const CACHE_NAME = 'latbok-c87be649';
 
 const PRECACHE_URLS = [
   './',

@@ -258,16 +258,12 @@ export function renderSong() {
             // Ackorden vävs in i textflödet så att de följer med sin stavelse
             // när raden radbryts (se renderChordFlow i chords.js).
             html += `<div class="cl-flow">${renderChordFlow(lyric, chords, state.transposeSemitones)}</div>`;
+          } else if (chords.length > 0) {
+            // Ackordrad utan text (intro, mellanspel) — samma flöde, så att en
+            // lång rad radbryts i stället för att klippas vid skärmkanten.
+            html += `<div class="cl-flow cl-flow--chords">${renderChordFlow('', chords, state.transposeSemitones)}</div>`;
           } else {
-            // Ackordrad utan text (intro, mellanspel) — inget flöde att haka i,
-            // så här behålls den teckenpositionerade ackordraden.
-            html += `<div class="cl-abs-chord-row">`;
-            chords.forEach(ch => {
-              const name = state.transposeSemitones !== 0
-                ? transposeChordName(ch.name, state.transposeSemitones) : ch.name;
-              html += `<span class="chord-tag" style="left:${ch.pos}ch"><span>${escHtml(name)}</span></span>`;
-            });
-            html += `</div>`;
+            html += `<div class="cl-abs-chord-row"></div>`; // tomrad som styckepaus
           }
           html += `</div>`;
         }
