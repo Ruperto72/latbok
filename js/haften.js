@@ -83,11 +83,13 @@ export function uniqueHaftId(base, taken) {
 // Sorteringslägen för låtlistan. 'haft' är häftets egen menyordning — den är
 // handplockad och ska alltid vara default. Titel/artist är bara en vy; själva
 // häftesfilen sorteras aldrig om.
-// Speglar _valid_song_filename() i server.py — inga sökvägar, bara gemener.
+// Speglar _valid_song_filename() i server.py — inga sökvägar, bara gemener, och
+// inte poolens register eller mallen, som ligger i samma mapp.
+export const RESERVED_SONG_FILENAMES = ['index.json', 'template.json'];
 const SONG_FILENAME_RE = /^[a-z0-9_-]+\.json$/;
 
 export function isValidSongFilename(f) {
-  return typeof f === 'string' && SONG_FILENAME_RE.test(f);
+  return typeof f === 'string' && SONG_FILENAME_RE.test(f) && !RESERVED_SONG_FILENAMES.includes(f);
 }
 
 export const SORT_MODES = ['haft', 'title', 'artist'];

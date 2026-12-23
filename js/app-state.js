@@ -55,6 +55,7 @@ export const state = {
   scrollLastSet: 0, // senast satta värde, för att upptäcka manuell scroll
   wakeLock: null,
   swReloadPending: false,
+  loadSeq: 0, // löpnummer för senast startade loadSongs() — äldre svar kastas
   swBusy: 0, // pågående loadSongs() — se där
   songsLoadedAt: 0, // Date.now() vid senaste lyckade loadSongs()
 };
@@ -84,8 +85,8 @@ export async function loadState() {
       const p = JSON.parse(raw);
       if (p.fontSize) state.fontSize = p.fontSize;
       if (p.columnsMode !== undefined) {
-        // Mappa tidigare 4-läges värden (0=1smal,1=1bred,2=2smal,3=2bred) till nya 2-läges
-        state.columnsMode = (p.columnsMode >= 2) ? COL.TWO : COL.ONE;
+        // 2 och 3 är tvåkolumnslägena från den gamla varianten med fyra lägen
+        state.columnsMode = (p.columnsMode >= COL.TWO) ? COL.TWO : COL.ONE;
       }
       else if (p.twoColumns !== undefined) state.columnsMode = p.twoColumns ? COL.TWO : COL.ONE;
       if (p.hideChords !== undefined) state.hideChords = p.hideChords;

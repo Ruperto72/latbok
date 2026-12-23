@@ -58,9 +58,10 @@ async function init() {
       document.querySelector('.app').classList.add('sidebar-hidden');
     }
     renderSong();
-    // Utan häfte är tomheten ett laddningsfel, inte ett tomt häfte — skrivs
-    // efter renderSong() som annars ritar "Häftet är tomt" över meddelandet.
-    if (getSongList().length === 0 && !state.currentHaftId) {
+    // Utan häften, eller om laddningen misslyckades, är tomheten ett laddningsfel och
+    // inte ett tomt häfte — skrivs efter renderSong() som annars ritar "Häftet är
+    // tomt" över meddelandet.
+    if (getSongList().length === 0 && (state.haften.length === 0 || !state.songsLoadedAt)) {
       document.getElementById('songDisplay').innerHTML =
         `<div style="padding:40px;color:#f66;font-family:monospace">Inga låtar laddades. Kontrollera konsolen.</div>`;
     }
@@ -81,8 +82,11 @@ function setupGlobalEvents() {
   // Tangentbordsgenvägar
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-    
+    if (e.defaultPrevented) return;   // redan hanterad, t.ex. av låtlistan
+
     if (e.code === 'Space') {
+      // Mellanslag aktiverar en fokuserad knapp eller länk
+      if (e.target.closest('button, a, [role="button"]')) return;
       e.preventDefault();
       userToggleAutoScroll();
     } else if (e.key === '+' || e.key === '=') {

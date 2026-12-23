@@ -1240,6 +1240,11 @@ logSW('Service Worker loaded');
 
 ### 4.4 server.py Error Handling
 
+> ⚠️ **Klistra inte in koden nedan som den står.** Den är äldre än säkerhetsfixarna i
+> `server.py` och skulle ta bort dem: den lyssnar på alla gränssnitt, skickar
+> `Access-Control-Allow-Origin: *` och saknar kontrollerna av `Host` och `Content-Type`.
+> Se "Lokal server (server.py)" i `CLAUDE.md`. Ta bara över felhanteringen.
+
 **🎯 Mål:** Förbättra error handling i utvecklingsservern  
 **⏰ Tid:** 2 timmar  
 **🔗 Beror på:** 4.1  

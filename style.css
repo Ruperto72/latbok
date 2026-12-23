@@ -655,12 +655,25 @@ body {
   line-height: 1.2;
 }
 
+/* Ackordrad utan text: ackorden ligger på själva raden, inte ovanför den */
+.cl-flow--chords,
+.hide-chords .cl-flow--chords {
+  min-height: 1.25em;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.cl-flow--chords .cl-anchor .chord-tag {
+  top: 0;
+  bottom: auto;
+}
+
 /* Dolda ackord: ta bort både ackorden och utrymmet de reserverar */
 .hide-chords .cl-flow {
   line-height: 1.5;
   text-decoration: none;
 }
-.hide-chords .cl-anchor .chord-tag { display: none; }
+.hide-chords .cl-anchor .chord-tag,
+.hide-chords .cl-tail { display: none; }
 
 .chord-tag {
   position: absolute;

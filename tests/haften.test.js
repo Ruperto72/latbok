@@ -342,6 +342,11 @@ describe('isValidSongFilename', () => {
     assert.equal(isValidSongFilename('vem-kan-segla-2.json'), true);
   });
 
+  it('nekar poolens register och mallen', () => {
+    assert.equal(isValidSongFilename('index.json'), false);
+    assert.equal(isValidSongFilename('template.json'), false);
+  });
+
   it('rejects paths, uppercase, empty names and other extensions', () => {
     for (const f of ['../x.json', 'a/b.json', 'a\\b.json', 'C:x.json', 'Abc.json',
       '.json', 'a.json.bak', 'a.JSON', 'a b.json', '<img>.json', '', null, undefined, 42]) {

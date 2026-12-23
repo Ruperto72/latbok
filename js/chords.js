@@ -7,12 +7,25 @@ export const NOTES_FLAT  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'
 // redan finns i låtdata eller klistras in vid import — aldrig som utdata.
 export function transposeChordName(chord, semitones) {
   if (semitones === 0) return chord;
-  return chord.replace(/(?<![A-Za-z])([A-G])(#|b)?/g, (match, note, acc) => {
+  // N.C. (no chord) är inget ackord — C:et där får inte transponeras
+  return chord.replace(/(?<![A-Za-z]|N\.)([A-G])(#|b)?/g, (match, note, acc) => {
     let idx = NOTES_SHARP.indexOf(note + (acc || ''));
     if (idx === -1) idx = NOTES_FLAT.indexOf(note + (acc || ''));
     if (idx === -1) return match;
     return NOTES_SHARP[(((idx + semitones) % 12) + 12) % 12];
   });
+}
+
+// Transponerar en låts tonart, mallar och egna ackordrader på plats. Rader som
+// pekar på en mall (@namn) följer med mallen.
+export function transposeSong(song, semitones) {
+  song.key = transposeChordName(song.key || 'C', semitones);
+  for (const name of Object.keys(song.chordTemplates || {})) {
+    song.chordTemplates[name] = transposeChordName(song.chordTemplates[name] || '', semitones);
+  }
+  song.sections.forEach(sec => sec.lines.forEach(line => {
+    if (line.c && !line.c.startsWith('@')) line.c = transposeChordName(line.c, semitones);
+  }));
 }
 
 // Skriver om b-stavade ackord till # utan att flytta något: alla fem bytena är
@@ -22,6 +35,14 @@ const FLAT_TO_SHARP = { 'Db':'C#', 'Eb':'D#', 'Gb':'F#', 'Ab':'G#', 'Bb':'A#' };
 
 export function preferSharpSpelling(text) {
   return (text || '').replace(/([A-G])b/g, (m, rot) => FLAT_TO_SHARP[rot + 'b'] || m);
+}
+
+// Anpassar en textrads takter (|) till ett givet antal. Saknade takter fylls på
+// tomma; överskjutande text läggs ihop med sista takten — den får aldrig kastas.
+export function fitLyricMeasures(lyric, count) {
+  const parts = (lyric || '').split('|');
+  while (parts.length < count) parts.push('');
+  return [...parts.slice(0, count - 1), parts.slice(count - 1).join('')].join('|');
 }
 
 export function parseChordLine(chordStr) {
@@ -364,16 +385,29 @@ export function renderChordFlow(lyric, chords, transposeSemitones = 0) {
   const text = lyric || '';
   let html = '';
   let cursor = 0;
+  let slut = null; // kolumnen efter senaste ackordet bortom textens slut
 
   chords.forEach(ch => {
-    // Ackordoffset kan peka bortom radens slut (ackordraden är ibland längre
-    // än texten) — klamra då till slutet i stället för att tappa ackordet.
-    const pos = Math.max(cursor, Math.min(ch.pos, text.length));
-    if (pos > cursor) html += escHtml(text.slice(cursor, pos));
     const name = transposeSemitones !== 0
       ? transposeChordName(ch.name, transposeSemitones) : ch.name;
-    html += `<span class="cl-anchor"><span class="chord-tag"><span>${escHtml(name)}</span></span></span>`;
-    cursor = pos;
+    const anchor = `<span class="cl-anchor"><span class="chord-tag"><span>${escHtml(name)}</span></span></span>`;
+
+    if (ch.pos < text.length) {
+      const pos = Math.max(cursor, ch.pos);
+      html += escHtml(text.slice(cursor, pos)) + anchor;
+      cursor = pos;
+      return;
+    }
+
+    // Ackordraden är ofta längre än texten. Ankarna har ingen bredd, så utan text
+    // att vila på skulle ackorden ritas ovanpå varandra: fyll ut med blanksteg fram
+    // till ackordets kolumn. De hårda blankstegen är lika breda som namnet och får
+    // ackordet att radbrytas som ett ord.
+    html += escHtml(text.slice(cursor));
+    cursor = text.length;
+    const gap = slut === null ? ch.pos - text.length : Math.max(1, ch.pos - slut);
+    html += `<span class="cl-tail">${' '.repeat(gap)}${anchor}${'\u00a0'.repeat(name.length)}</span>`;
+    slut = (slut ?? text.length) + gap + name.length;
   });
 
   html += escHtml(text.slice(cursor));

@@ -12,6 +12,7 @@ import logging
 import os
 import re
 import threading
+import time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 HAFTEN_DIR = os.path.join('songs', 'haften')
@@ -37,16 +38,35 @@ def _read_json(path, default):
 
 
 def _write_json(path, data):
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    """Skriver till en temporärfil och byter namn, så att ett avbrott aldrig
+    lämnar en halvskriven fil. Anropas med index_lock hållet."""
+    tmp = path + '.tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        for forsok in range(5):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                # Windows nekar bytet medan en annan tråd läser filen
+                if forsok == 4:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
-# Speglar isValidSongFilename() i haften.js.
+# Speglar isValidSongFilename() och RESERVED_SONG_FILENAMES i haften.js. Poolens
+# register och mallen ligger i samma mapp som låtarna och får aldrig skrivas över.
+RESERVED_SONG_FILENAMES = {'index.json', 'template.json'}
 SONG_FILENAME_RE = re.compile(r'[a-z0-9_-]+\.json')
 
 
 def _valid_song_filename(name):
-    return isinstance(name, str) and bool(SONG_FILENAME_RE.fullmatch(name))
+    return (isinstance(name, str) and bool(SONG_FILENAME_RE.fullmatch(name))
+            and name not in RESERVED_SONG_FILENAMES)
 
 
 def _valid_haft_id(hid):
@@ -89,16 +109,17 @@ class Handler(SimpleHTTPRequestHandler):
                     return
 
                 path = os.path.join('songs', filename)
-                with open(path, 'w', encoding='utf-8') as f:
-                    json.dump(content, f, ensure_ascii=False, indent=2)
-
-                if filename not in ('index.json', 'template.json'):
-                    with index_lock:
-                        pool = _read_json(POOL_INDEX, [])
-                        if filename not in pool:
-                            pool.append(filename)
-                            pool.sort()
-                            _write_json(POOL_INDEX, pool)
+                with index_lock:
+                    pool = _read_json(POOL_INDEX, [])
+                    # ny: en ny låt (import, variant) får aldrig ersätta en befintlig
+                    if data.get('ny') and (filename in pool or os.path.exists(path)):
+                        self._reject(409, f'Det finns redan en låt med filnamnet {filename}')
+                        return
+                    _write_json(path, content)
+                    if filename not in pool:
+                        pool.append(filename)
+                        pool.sort()
+                        _write_json(POOL_INDEX, pool)
 
                 self._respond(200, 'OK')
             except Exception as e:
@@ -201,8 +222,6 @@ class Handler(SimpleHTTPRequestHandler):
 
                 with index_lock:
                     pool = _read_json(POOL_INDEX, [])
-                    # Kravet att låten finns i poolen spärrar samtidigt
-                    # index.json och template.json från att raderas.
                     if filename not in pool:
                         self._reject(404, f'Okänd låt: {filename}')
                         return

@@ -12,9 +12,10 @@ Appens JS-moduler ligger i `js/` (`app-*.js`, `chords.js`, `haften.js`); `index.
 ```bash
 npm run dist   # stämplar sw.js + bygger dist/ med esbuild + kopierar assets
 npm test       # enhetstester för chords.js, haften.js och ackordbiblioteket
+python -m unittest discover -s tests   # tester för server.py
 ```
 
-`.github/workflows/test.yml` kör `npm test` och `npm run cache:check` på varje push
+`.github/workflows/test.yml` kör `npm test`, servertesterna och `npm run cache:check` på varje push
 och pull request.
 
 När du ändrar en fil i roten ska motsvarande fil i `dist/` uppdateras också, antingen via `npm run dist` eller manuellt.
@@ -106,9 +107,12 @@ diagramfönstret `baseFret`…`baseFret+3`. Lägg aldrig till ett grepp utan att
   synlig: högst en gång per minut, inte offline eller i redigerarna, och ritar bara om
   när låtar eller häften faktiskt ändrats — och inte låtvyn under autoscroll
 - `loadSongs()` hämtar poolen (`songs/index.json`) och häftesregistret med alla häftens
-  listor **parallellt**, och sätter `state.pool`/`state.haftLists` först när båda är
-  klara — ett trasigt `index.json` lämnar tillståndet orört. Låtfilerna hämtas sedan
-  parallellt. Lägg inte in nya `await` i följd där; varje sådan kostar en nätverksrunda
+  listor **parallellt**. Låtfilerna hämtas sedan parallellt. Lägg inte in nya `await` i följd där; varje
+  sådan kostar en nätverksrunda
+- Allt tillstånd sätts på en gång sist i `loadSongsImpl()`, utan `await` emellan, och bara
+  om ingen nyare laddning startat (`state.loadSeq`). `loadSongs()` svarar `'ok'`, `'fel'`
+  (tillståndet orört) eller `'inaktuell'`. 404 betyder att filen inte finns; andra fel
+  behåller det som redan är laddat
 
 **Se [SONGS_GUIDE.md](SONGS_GUIDE.md) för steg-för-steg instruktioner när du lägger till nya låtar.**
 
@@ -161,8 +165,7 @@ konsekvensen:
 - `POST /delete-song { filename }` — plockar låten ur `songs/index.json`, ur varje häfte
   som innehåller den, och raderar `songs/<filnamn>`. Knappen 🗑 Radera låt i låtredigeraren
 
-`/delete-song` kräver att filnamnet finns i `songs/index.json`, vilket samtidigt spärrar
-`index.json` och `template.json` från att raderas. **Referenserna skrivs före filen tas
+`/delete-song` kräver att filnamnet finns i `songs/index.json`. **Referenserna skrivs före filen tas
 bort** — ett avbrott mitt i ska lämna en föräldralös fil, inte ett häfte som pekar på
 något som saknas.
 
@@ -212,7 +215,9 @@ Servern skriver och raderar filer utan inloggning och är därför låst till de
 - **Max 10 MB** per request (413). Ogiltig JSON eller annat än ett JSON-objekt ger 400
 - **Låtfilnamn måste matcha `^[a-z0-9_-]+\.json$`** i alla endpoints (`_valid_song_filename()`).
   Regeln speglas av `isValidSongFilename()` i `js/haften.js`, som `saveNewSongToBackend()`
-  kontrollerar före anropet — **håll dem i synk**, precis som `RESERVED_HAFT_IDS`
+  kontrollerar före anropet — **håll dem i synk**, precis som `RESERVED_HAFT_IDS`.
+  `index.json` och `template.json` är reserverade (`RESERVED_SONG_FILENAMES`)
+- **Nya låtar sparas med `ny: true`** i `POST /save-song` och får 409 om filen redan finns
 - Alla 4xx-svar loggas som `WARNING` via `_reject()` med metod, sökväg, IP och det
   avvisade värdet (loggat med `%r`, så radbrytningar i indata inte kan förfalska loggrader)
 

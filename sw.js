@@ -1,6 +1,6 @@
 // ─── Låtbok — Service Worker ───
 
-const CACHE_NAME = 'latbok-46f8083b';
+const CACHE_NAME = 'latbok-c87be649';
 
 const PRECACHE_URLS = [
   './',
@@ -25,6 +25,10 @@ const PRECACHE_URLS = [
 // index.html — som då hamnar i den nya cachen och serveras cache-first tills
 // nästa CACHE_NAME-byte.
 const fresh = url => new Request(url, { cache: 'reload' });
+
+// Bara den egna cachen — caches.match() söker i alla cacher på samma origin.
+const matchCached = (request, options) =>
+  caches.open(CACHE_NAME).then(c => c.match(request, options));
 
 // Install: precache core assets
 self.addEventListener('install', (event) => {
@@ -57,7 +61,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      // Origin delas med andra projekt på samma github.io-adress — rör bara våra egna
+      Promise.all(keys.filter(k => k.startsWith('latbok-') && k !== CACHE_NAME).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -78,16 +83,22 @@ self.addEventListener('fetch', (event) => {
             const clone = resp.clone();
             caches.open(CACHE_NAME).then(c => c.put(url.origin + url.pathname, clone));
           }
+          // Ett tillfälligt serverfel ska inte få låtar och häften att försvinna
+          if (resp.status >= 500) {
+            return matchCached(event.request, { ignoreSearch: true }).then(c => c || resp);
+          }
           return resp;
         })
-        .catch(() => caches.match(event.request, { ignoreSearch: true }))
+        .catch(() => matchCached(event.request, { ignoreSearch: true }))
     );
     return;
   }
 
-  // All other assets: cache-first
+  // All other assets: cache-first. Sidan själv matchas utan query-sträng, så att
+  // ?haft=<id>-länkar fungerar offline och aldrig cachar en egen index.html.
+  const ignoreSearch = event.request.mode === 'navigate';
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    matchCached(event.request, { ignoreSearch }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((resp) => {
         if (resp.ok && event.request.method === 'GET') {
