@@ -14,10 +14,13 @@ import {
 
 // Omladdning vid ny version får inte slå till mitt i en låtladdning — anroparen
 // (t.ex. changeHaft) har ofta kvar att spara sitt tillstånd efter await.
-export async function loadSongs(bustCache = false) {
+//
+// Svarar 'ok', 'fel' (tillståndet är orört) eller 'inaktuell' (en nyare laddning
+// har startat, eller en redigerare öppnats under en bakgrundsladdning).
+export async function loadSongs(bustCache = false, { bakgrund = false } = {}) {
   state.swBusy++;
   try {
-    return await loadSongsImpl(bustCache);
+    return await loadSongsImpl(bustCache, bakgrund);
   } finally {
     state.swBusy--;
     scheduleSwReload();
@@ -29,63 +32,84 @@ export async function loadSongs(bustCache = false) {
 // även genom service workerns network-first, som skickar vidare samma cache-läge.
 const fetchFresh = url => fetch(url, { cache: 'no-cache' });
 
-async function loadSongsImpl(bustCache = false) {
+// null om filen inte finns (404). Kastar vid alla andra fel, så att ett tillfälligt
+// serverfel inte tas för att filen är borttagen.
+async function fetchJson(url) {
+  const resp = await fetchFresh(url);
+  if (resp.status === 404) return null;
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} för ${url}`);
+  return resp.json();
+}
+
+async function loadSongsImpl(bustCache, bakgrund) {
+  const seq = ++state.loadSeq;
   const qs = bustCache ? `?t=${Date.now()}` : '';
   try {
     // Poolen och häftesregistret beror inte på varandra — hämtas parallellt så att
-    // låtfilerna kan börja laddas en nätverksrunda tidigare. Tillståndet sätts
-    // först när båda är klara, så ett trasigt index.json lämnar det orört.
-    const poolPromise = (async () => {
-      const resp = await fetchFresh(`songs/index.json${qs}`).catch(() => null);
-      return resp && resp.ok ? await resp.json() : [];
-    })();
+    // låtfilerna kan börja laddas en nätverksrunda tidigare.
+    const poolPromise = fetchJson(`songs/index.json${qs}`);
 
     const haftenPromise = (async () => {
-      const resp = await fetchFresh(`songs/haften/index.json${qs}`).catch(() => null);
-      const raw = resp && resp.ok ? await resp.json().catch(() => null) : null;
-      const definierade = parseHaftenIndex(raw);
+      let definierade;
+      try {
+        definierade = parseHaftenIndex(await fetchJson(`songs/haften/index.json${qs}`));
+      } catch (e) {
+        // Behåll häftena vi redan har (inga alls vid första laddningen)
+        console.warn('Kunde inte ladda häftesregistret:', e);
+        return { haften: state.haften, lists: state.haftLists };
+      }
       const lists = {};
       await Promise.all(definierade.map(async (h) => {
-        const r = await fetchFresh(`songs/haften/${h.id}.json${qs}`).catch(() => null);
-        const lista = r && r.ok ? await r.json().catch(() => null) : null;
-        lists[h.id] = Array.isArray(lista) ? lista : [];
+        try {
+          const lista = await fetchJson(`songs/haften/${h.id}.json${qs}`);
+          lists[h.id] = Array.isArray(lista) ? lista : [];
+        } catch (e) {
+          console.warn(`Kunde inte ladda häftet ${h.id}:`, e);
+          lists[h.id] = state.haftLists[h.id] || [];
+        }
       }));
-      return { definierade, lists };
+      const haften = definierade.length > 0
+        ? [...definierade, { id: ALL_SONGS_ID, namn: 'Alla låtar' }]
+        : definierade;
+      return { haften, lists };
     })();
 
-    const [poolFiles, { definierade, lists }] = await Promise.all([poolPromise, haftenPromise]);
+    const [poolRaw, { haften, lists }] = await Promise.all([poolPromise, haftenPromise]);
+    const pool = Array.isArray(poolRaw) ? poolRaw : [];
 
-    state.pool = Array.isArray(poolFiles) ? poolFiles : [];
-    if (bustCache) state.poolMeta = {};
-    state.haftLists = lists;
-
-    state.haften = definierade.length > 0
-      ? [...definierade, { id: ALL_SONGS_ID, namn: 'Alla låtar' }]
-      : definierade;
-
+    // Utan häften visas hela poolen. Ett sparat häftesval behålls ändå, så att det
+    // gäller igen när häftesregistret går att läsa.
     const urlId = state.haftUrlConsumed ? null : new URLSearchParams(location.search).get('haft');
-    state.haftUrlConsumed = true;
-    state.currentHaftId = resolveHaftId(state.haften, urlId, state.currentHaftId);
-
-    // Utan häften (saknad eller trasig index.json) visas hela poolen.
-    const files = state.currentHaftId && state.currentHaftId !== ALL_SONGS_ID
-      ? state.haftLists[state.currentHaftId] || []
-      : poolFiles;
+    const haftId = haften.length > 0
+      ? resolveHaftId(haften, urlId, state.currentHaftId)
+      : state.currentHaftId;
+    const files = haften.length > 0 && haftId !== ALL_SONGS_ID ? lists[haftId] || [] : pool;
 
     const loaded = await Promise.all(
       files.map(async (filename) => {
         try {
-          const resp = await fetchFresh(`songs/${filename}${qs}`);
-          if (!resp.ok) return null;
-          const song = await resp.json();
-          song._filename = filename;
+          const song = await fetchJson(`songs/${filename}${qs}`);
+          if (song) song._filename = filename;
           return song;
         } catch (e) {
           console.warn(`Could not load songs/${filename}:`, e);
-          return null;
+          return getSongList().find(s => s._filename === filename) || null;
         }
       })
     );
+
+    // Hit men inte längre: allt tillstånd sätts på en gång nedan, utan await emellan.
+    // Annars kan en långsam bakgrundsladdning skriva över ett häftesbyte som hunnit
+    // före, och då pekar låtlistans index på fel låtar.
+    if (seq !== state.loadSeq) return 'inaktuell';
+    if (bakgrund && (isSongEditorActive() || state.variantEditorMode)) return 'inaktuell';
+
+    state.pool = pool;
+    if (bustCache) state.poolMeta = {};
+    state.haften = haften;
+    state.haftLists = lists;
+    state.haftUrlConsumed = true;
+    state.currentHaftId = haftId;
 
     state.songs = loaded.filter(s => s !== null);
     for (const s of getSongList()) state.poolMeta[s._filename] = { title: s.title, artist: s.artist };
@@ -99,18 +123,11 @@ async function loadSongsImpl(bustCache = false) {
 
     const subtitle = document.querySelector('.sidebar-header p');
     if (subtitle) subtitle.textContent = `${getSongList().length} låtar — ackord & text`;
+    return 'ok';
 
   } catch (e) {
     console.error('Failed to load song index:', e);
-    renderHaftSelect();
-    document.getElementById('songDisplay').innerHTML = `
-      <div style="text-align:center;padding:80px 20px;color:var(--text-dim)">
-        <p style="font-size:40px;margin-bottom:12px">⚠️</p>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:13px">
-          Kunde inte ladda låtfiler.<br>
-          Kontrollera att songs/index.json finns.
-        </p>
-      </div>`;
+    return seq === state.loadSeq ? 'fel' : 'inaktuell';
   }
 }
 
@@ -121,12 +138,19 @@ export async function changeHaft(id) {
   state.variantEditorMode = false;
   state.variantEditorSong = null;
   state.transposeSemitones = 0;
+  const förra = { currentHaftId: state.currentHaftId, currentSongFile: state.currentSongFile };
   state.currentHaftId = id;
   state.currentSongFile = null;
-  await loadSongs(true);
+  const resultat = await loadSongs(true);
+  if (resultat === 'inaktuell') return;   // den nyare laddningen ritar
+  if (resultat === 'fel') {
+    Object.assign(state, förra);
+    renderHaftSelect();
+  }
   updateMobileEditorBtn();
   renderSongList();
   renderSong();
+  if (resultat === 'ok') window.scrollTo(0, 0);
   saveState();
 }
 
@@ -161,7 +185,7 @@ export async function refreshSongsInBackground() {
 
   const signature = () => JSON.stringify([state.haften, state.songs]);
   const before = signature();
-  await loadSongs();
+  if (await loadSongs(false, { bakgrund: true }) !== 'ok') return;
   if (signature() === before) return;
 
   renderSongList(currentSongQuery());
@@ -179,6 +203,7 @@ export function selectSong(idx) {
     setSongItemActive(el, Number(el.dataset.index) === idx);
   });
   renderSong();
+  window.scrollTo(0, 0);
   saveState();
   if (window.innerWidth <= 768) {
     closeMobileSidebar();

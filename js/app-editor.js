@@ -3,10 +3,10 @@
 // sparar till disk kräver den lokala servern (server.py).
 
 import {
-  escHtml, lookupChord, normalizeSpotifyUrl, parseUgImportText, transposeChordName,
+  escHtml, fitLyricMeasures, lookupChord, normalizeSpotifyUrl, parseUgImportText, transposeChordName,
 } from './chords.js';
 import {
-  ALL_SONGS_ID, haftenForSong, isValidSongFilename, moveInList, sameFileList,
+  ALL_SONGS_ID, RESERVED_SONG_FILENAMES, haftenForSong, isValidSongFilename, moveInList, sameFileList,
   slugifyHaftId, toggleInHaft, uniqueHaftId, withSongInHaften,
 } from './haften.js';
 import {
@@ -172,14 +172,17 @@ function filenameFromTitle(title) {
 // filnamnet i songs/index.json. Kastar vid nätverksfel/icke-OK-svar.
 async function saveNewSongToBackend(filename, songObj) {
   if (!isValidSongFilename(filename)) {
-    throw new Error(`Ogiltigt filnamn "${filename}" — titeln måste innehålla bokstäver a–z eller siffror`);
+    throw new Error(RESERVED_SONG_FILENAMES.includes(filename)
+      ? `Filnamnet "${filename}" är reserverat — byt titel`
+      : `Ogiltigt filnamn "${filename}" — titeln måste innehålla bokstäver a–z eller siffror`);
   }
-  const resp = await fetch('/save-song', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ filename, content: songObj }),
-  });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  // ny: servern svarar 409 i stället för att skriva över en befintlig fil
+  await postJson('/save-song', { filename, content: songObj, ny: true });
+}
+
+// Filnamnet jämförs med hela poolen — songs innehåller bara det aktiva häftets låtar.
+function filenameTaken(filename) {
+  return state.pool.includes(filename) || getSongList().some(s => s._filename === filename);
 }
 
 export function saveVariantSong() {
@@ -205,7 +208,7 @@ export function saveVariantSong() {
 
   const filename = filenameFromTitle(title);
 
-  if (getSongList().some(s => s._filename === filename)) {
+  if (filenameTaken(filename)) {
     alert(`Det finns redan en låt med filnamnet ${filename}. Byt titel.`);
     return;
   }
@@ -678,7 +681,7 @@ export async function saveUgImportSong() {
   if (!song) return;
 
   const filename = filenameFromTitle(song.title);
-  if (getSongList().some(s => s._filename === filename)) {
+  if (filenameTaken(filename)) {
     alert(`Det finns redan en låt med filnamnet ${filename}. Byt titel.`);
     return;
   }
@@ -759,13 +762,9 @@ function syncLyricsToChords(line, s) {
   const c = line.c || '';
   const cStr = c.startsWith('@') ? (s.chordTemplates?.[c.slice(1)] || '') : c;
   const cCount = cStr.split('|').length;
-  const lParts = (line.l || '').split('|');
-  if (lParts.length !== cCount) {
-    while (lParts.length < cCount) lParts.push('');
-    line.l = lParts.slice(0, cCount).join('|');
-    return true;
-  }
-  return false;
+  if ((line.l || '').split('|').length === cCount) return false;
+  line.l = fitLyricMeasures(line.l, cCount);
+  return true;
 }
 
 export function validateSong(s) {
@@ -1007,9 +1006,7 @@ export function attachEditorHandlers() {
         const tplKey = el.value.slice(1);
         const tplStr = s.chordTemplates?.[tplKey] || '';
         const tplCount = tplStr.split('|').length;
-        const lParts = (line.l || '').split('|');
-        while (lParts.length < tplCount) lParts.push('');
-        line.l = lParts.slice(0, tplCount).join('|');
+        line.l = fitLyricMeasures(line.l, tplCount);
         line.c = el.value;
       }
       renderSong();

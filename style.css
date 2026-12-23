@@ -660,7 +660,8 @@ body {
   line-height: 1.5;
   text-decoration: none;
 }
-.hide-chords .cl-anchor .chord-tag { display: none; }
+.hide-chords .cl-anchor .chord-tag,
+.hide-chords .cl-tail { display: none; }
 
 .chord-tag {
   position: absolute;

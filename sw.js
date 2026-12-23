@@ -1,6 +1,6 @@
 // ─── Låtbok — Service Worker ───
 
-const CACHE_NAME = 'latbok-46f8083b';
+const CACHE_NAME = 'latbok-5ccd0ee0';
 
 const PRECACHE_URLS = [
   './',
@@ -78,6 +78,10 @@ self.addEventListener('fetch', (event) => {
             const clone = resp.clone();
             caches.open(CACHE_NAME).then(c => c.put(url.origin + url.pathname, clone));
           }
+          // Ett tillfälligt serverfel ska inte få låtar och häften att försvinna
+          if (resp.status >= 500) {
+            return caches.match(event.request, { ignoreSearch: true }).then(c => c || resp);
+          }
           return resp;
         })
         .catch(() => caches.match(event.request, { ignoreSearch: true }))
@@ -85,9 +89,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // All other assets: cache-first
+  // All other assets: cache-first. Sidan själv matchas utan query-sträng, så att
+  // ?haft=<id>-länkar fungerar offline och aldrig cachar en egen index.html.
+  const ignoreSearch = event.request.mode === 'navigate';
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((resp) => {
         if (resp.ok && event.request.method === 'GET') {

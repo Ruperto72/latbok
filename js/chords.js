@@ -24,6 +24,14 @@ export function preferSharpSpelling(text) {
   return (text || '').replace(/([A-G])b/g, (m, rot) => FLAT_TO_SHARP[rot + 'b'] || m);
 }
 
+// Anpassar en textrads takter (|) till ett givet antal. Saknade takter fylls på
+// tomma; överskjutande text läggs ihop med sista takten — den får aldrig kastas.
+export function fitLyricMeasures(lyric, count) {
+  const parts = (lyric || '').split('|');
+  while (parts.length < count) parts.push('');
+  return [...parts.slice(0, count - 1), parts.slice(count - 1).join('')].join('|');
+}
+
 export function parseChordLine(chordStr) {
   const chords = [];
   const regex = /(\S+)/g;
@@ -364,16 +372,29 @@ export function renderChordFlow(lyric, chords, transposeSemitones = 0) {
   const text = lyric || '';
   let html = '';
   let cursor = 0;
+  let slut = null; // kolumnen efter senaste ackordet bortom textens slut
 
   chords.forEach(ch => {
-    // Ackordoffset kan peka bortom radens slut (ackordraden är ibland längre
-    // än texten) — klamra då till slutet i stället för att tappa ackordet.
-    const pos = Math.max(cursor, Math.min(ch.pos, text.length));
-    if (pos > cursor) html += escHtml(text.slice(cursor, pos));
     const name = transposeSemitones !== 0
       ? transposeChordName(ch.name, transposeSemitones) : ch.name;
-    html += `<span class="cl-anchor"><span class="chord-tag"><span>${escHtml(name)}</span></span></span>`;
-    cursor = pos;
+    const anchor = `<span class="cl-anchor"><span class="chord-tag"><span>${escHtml(name)}</span></span></span>`;
+
+    if (ch.pos < text.length) {
+      const pos = Math.max(cursor, ch.pos);
+      html += escHtml(text.slice(cursor, pos)) + anchor;
+      cursor = pos;
+      return;
+    }
+
+    // Ackordraden är ofta längre än texten. Ankarna har ingen bredd, så utan text
+    // att vila på skulle ackorden ritas ovanpå varandra: fyll ut med blanksteg fram
+    // till ackordets kolumn. De hårda blankstegen är lika breda som namnet och får
+    // ackordet att radbrytas som ett ord.
+    html += escHtml(text.slice(cursor));
+    cursor = text.length;
+    const gap = slut === null ? ch.pos - text.length : Math.max(1, ch.pos - slut);
+    html += `<span class="cl-tail">${' '.repeat(gap)}${anchor}${'\u00a0'.repeat(name.length)}</span>`;
+    slut = (slut ?? text.length) + gap + name.length;
   });
 
   html += escHtml(text.slice(cursor));

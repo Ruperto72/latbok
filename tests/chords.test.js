@@ -7,7 +7,7 @@ import {
   getUniqueChords,
   isUgChordLine, parseUgImportText, preferSharpSpelling, rescueChordLines,
   isUgInlineChordLine, parseUgInlineChordLine,
-  renderChordFlow,
+  renderChordFlow, fitLyricMeasures,
 } from '../js/chords.js';
 
 // ─── transposeChordName ───
@@ -693,6 +693,24 @@ describe('parseUgImportText with inline chords', () => {
   });
 });
 
+// ─── fitLyricMeasures ───
+
+describe('fitLyricMeasures', () => {
+  it('fyller på saknade takter', () => {
+    assert.equal(fitLyricMeasures('ett', 3), 'ett||');
+    assert.equal(fitLyricMeasures(undefined, 2), '|');
+  });
+
+  it('lägger överskjutande text i sista takten i stället för att kasta den', () => {
+    assert.equal(fitLyricMeasures('ett |två |tre', 2), 'ett |två tre');
+    assert.equal(fitLyricMeasures('ett |två |tre', 1), 'ett två tre');
+  });
+
+  it('lämnar rätt antal takter orört', () => {
+    assert.equal(fitLyricMeasures('ett |två', 2), 'ett |två');
+  });
+});
+
 // ─── renderChordFlow ───
 
 describe('renderChordFlow', () => {
@@ -721,7 +739,8 @@ describe('renderChordFlow', () => {
     const html = flow('kort text', '     C                   G7');
     assert.ok(html.includes('>C<'));
     assert.ok(html.includes('>G7<'));
-    assert.equal(plain(html), 'kort text');
+    // Texten är oförändrad; utfyllnaden ligger i ett eget element
+    assert.equal(html.replace(/<span class="cl-tail">.*$/, '').replace(/<span class="cl-anchor">.*?<\/span><\/span><\/span>/g, ''), 'kort text');
   });
 
   it('lägger ackord i textordning även vid udda positioner', () => {
@@ -744,6 +763,13 @@ describe('renderChordFlow', () => {
     assert.ok(!html.includes('<b>'));
     assert.ok(html.includes('&lt;b&gt;'));
     assert.ok(html.includes('&lt;X&gt;'));
+  });
+
+  it('ger ackord bortom textens slut varsin plats', () => {
+    const html = flow('oss.', '    C  F#m  G');
+    const utanNamn = html.replace(/<span class="chord-tag">.*?<\/span><\/span>/g, '^')
+      .replace(/<[^>]+>/g, '').replace(/\u00a0/g, '_');
+    assert.equal(utanNamn, 'oss.^_  ^___  ^_');
   });
 
   it('hanterar tom text utan att krascha', () => {
