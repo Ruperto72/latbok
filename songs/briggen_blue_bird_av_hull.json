@@ -1,6 +1,7 @@
 {
   "title": "Briggen Blue Bird Av Hull",
   "artist": "Imperiet",
+  "spotifyUrl": "https://open.spotify.com/track/4ZquU8ADRO4QkZKUS2W9uo",
   "key": "Am",
   "timeSignature": "4/4",
   "difficulty": "Medel",
@@ -179,23 +180,12 @@
         {
           "c": "                                 E",
           "l": "Det blev dödstyst bland männen i vrån."
-        },
-        {
-          "c": "",
-          "l": "  -----"
-        },
-        {
-          "c": "",
-          "l": "  -----"
-        },
-        {
-          "c": "",
-          "l": "  -----"
-        },
-        {
-          "c": "",
-          "l": "  -----"
-        },
+        }
+      ]
+    },
+    {
+      "label": "Vers 5",
+      "lines": [
         {
           "c": "        Am                   E",
           "l": "Gubben Stranne tog sakta sydvästen utav."
