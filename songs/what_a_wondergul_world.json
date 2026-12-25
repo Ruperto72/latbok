@@ -1,5 +1,5 @@
 {
-  "title": "What A Wonderfull World",
+  "title": "What A Wonderful World",
   "artist": "Louis Armstrong",
   "spotifyUrl": "https://open.spotify.com/track/29U7stRjqHU6rMiS8BfaI9",
   "key": "C",
@@ -20,16 +20,16 @@
       "label": "Vers 1",
       "lines": [
         {
-          "c": "      C        Em     F         Em",
-          "l": "I se trees of green, red roses too"
+          "c": "       C        Em     F         Em",
+          "l": "I see trees of green, red roses too"
         },
         {
           "c": "Dm          C      E7         Am",
           "l": "I see them bloom, for me and you"
         },
         {
-          "c": "      G#          Dm7         G           C       G",
-          "l": "And I thing to myself, what a wonderfull world"
+          "c": "      G#          Dm7         G          C       G",
+          "l": "And I think to myself, what a wonderful world"
         }
       ]
     },
@@ -42,11 +42,11 @@
         },
         {
           "c": "Dm                  C       E7           Am",
-          "l": "The bright blessed day, the dark scared night"
+          "l": "The bright blessed day, the dark sacred night"
         },
         {
-          "c": "      G#          Dm7         G           C   Dm  Dm  C",
-          "l": "And I thing to myself, what a wonderfull world"
+          "c": "      G#          Dm7         G          C   Dm  Dm  C",
+          "l": "And I think to myself, what a wonderful world"
         }
       ]
     },
@@ -80,15 +80,15 @@
         },
         {
           "c": "Dm                  C       E7           Am",
-          "l": "They'll learn much more then I'll ever know"
+          "l": "They'll learn much more than I'll ever know"
         },
         {
-          "c": "      G#          Dm7         G           C    A#7  A7",
-          "l": "And I thing to myself, what a wonderfull world"
+          "c": "      G#          Dm7         G          C    A#7  A7",
+          "l": "And I think to myself, what a wonderful world"
         },
         {
-          "c": "      Dm7             G                     Cmaj7",
-          "l": "Yes I think to myself,   what a wonderfull world"
+          "c": "      Dm7             G                    Cmaj7",
+          "l": "Yes I think to myself,   what a wonderful world"
         }
       ]
     }
