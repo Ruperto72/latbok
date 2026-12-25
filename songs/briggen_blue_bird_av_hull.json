@@ -1,0 +1,234 @@
+{
+  "title": "Briggen Blue Bird Av Hull",
+  "artist": "Imperiet",
+  "key": "Am",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "        Am",
+          "l": "Det var Blue Bird av Hull,"
+        },
+        {
+          "c": "        E",
+          "l": "det var Blue Bird, en brigg,"
+        },
+        {
+          "c": "        Am          E         Am",
+          "l": "som med sviktande stompar stod på"
+        },
+        {
+          "c": "               G           C       Dm",
+          "l": "Över Soten i snöstorm med nedisad rigg,"
+        },
+        {
+          "c": "                         E",
+          "l": "själva julafton sjuttiotvå."
+        },
+        {
+          "c": "      Dm",
+          "l": "Surra svensken till rors,"
+        },
+        {
+          "c": "          E",
+          "l": "han kan dreja en spak,"
+        },
+        {
+          "c": "        Dm          E              Am",
+          "l": "ropar skepparn, - All rigth boys, lös av!"
+        },
+        {
+          "c": "         Am             E         Am          E",
+          "l": "Och Karl Stranne från Smögen blev surrad till rors"
+        },
+        {
+          "c": "   Am",
+          "l": "på Blue Bird som var dömd att bli vrak."
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "         Am",
+          "l": "Han fick Hållö fyrs blänk,"
+        },
+        {
+          "c": "        E",
+          "l": "fast av snöglopp och stänk,"
+        },
+        {
+          "c": "         Am              E          Am",
+          "l": "han stod halvblind - han fick den i lo,"
+        },
+        {
+          "c": "                 G            C             Dm",
+          "l": "och i lä där låg Smögen, hans hem, där hans mor"
+        },
+        {
+          "c": "                             E",
+          "l": "just fått brevet från Middlesborough."
+        },
+        {
+          "c": "         Dm                     E",
+          "l": "- Nå vad säger du Karl, går hon klar? - Nej, kapten!"
+        },
+        {
+          "c": "       Dm                     E",
+          "l": "Vi får blossa, för här är det slut!"
+        },
+        {
+          "c": "       Am                    E",
+          "l": "Vi har Hållö om styrbord och brott strax i lä!"
+        },
+        {
+          "c": "         Am       E       Am",
+          "l": "- Ut med ankarna! Båtarna ut!"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "        Am",
+          "l": "Men hon red inte opp."
+        },
+        {
+          "c": "        E",
+          "l": "Och hon fick ett par brott,"
+        },
+        {
+          "c": "        Am       E          Am",
+          "l": "som tog båten de hade gjort klar."
+        },
+        {
+          "c": "           Am          G            C            Dm",
+          "l": "- Jag tror nog sa Karl Stranne, att far min gått ut,"
+        },
+        {
+          "c": "                       E",
+          "l": "emot oss. Jag litar på far!"
+        },
+        {
+          "c": "  Dm                         E",
+          "l": "- Båt i lä! Båt i lä! Det är far - Det är vi!"
+        },
+        {
+          "c": "       Dm                   E",
+          "l": "Det är far min från Smögen! Hallå!"
+        },
+        {
+          "c": "  Am                      E",
+          "l": "- Båt i lä! sjöng han ut, dom är här! Jumpa i"
+        },
+        {
+          "c": "Am            E            Am",
+          "l": "alle man - vi blir bärgade då!"
+        }
+      ]
+    },
+    {
+      "label": "Vers 4",
+      "lines": [
+        {
+          "c": "Am                          E",
+          "l": "Det var Stranne, den äldre, en viking, en örn,"
+        },
+        {
+          "c": "         Am     G           C          Dm",
+          "l": "tog sitt renade brännvin ur vinskåpets hörn"
+        },
+        {
+          "c": "                               E",
+          "l": "till att bjuda de skeppsbrutna på."
+        },
+        {
+          "c": "          Dm                    E",
+          "l": "- Hur var namnet på skutan, han sporde och slog"
+        },
+        {
+          "c": "    Dm               E",
+          "l": "nio supar i spetsiga glas."
+        },
+        {
+          "c": "  Am                              E",
+          "l": "- Briggen Blue Bird! - Det tionde glaset han tog"
+        },
+        {
+          "c": "        Am         E        Am",
+          "l": "och han slog det i golvet i kras!"
+        },
+        {
+          "c": "         Am                         E",
+          "l": " - Sa ni Blue Bird, kapten, briggen Blue Bird av Hull?"
+        },
+        {
+          "c": "      Am",
+          "l": "Gud i himlen! var är då min son?"
+        },
+        {
+          "c": "               G                C         Dm",
+          "l": "Var är pojken, kapten? För vår frälsares skull!"
+        },
+        {
+          "c": "                                 E",
+          "l": "Det blev dödstyst bland männen i vrån."
+        },
+        {
+          "c": "",
+          "l": "  -----"
+        },
+        {
+          "c": "",
+          "l": "  -----"
+        },
+        {
+          "c": "",
+          "l": "  -----"
+        },
+        {
+          "c": "",
+          "l": "  -----"
+        },
+        {
+          "c": "        Am                   E",
+          "l": "Gubben Stranne tog sakta sydvästen utav."
+        },
+        {
+          "c": "        Am      E       Am",
+          "l": "- Spara modern, kapten, denna kväll!"
+        },
+        {
+          "c": "                  G           C          Dm",
+          "l": "Nämn ej namnet på briggen som har gått i kvav,"
+        },
+        {
+          "c": "                                 E",
+          "l": "nämn ej Blue Bird av Hull, är Ni snäll!"
+        },
+        {
+          "c": "    Dm                         E",
+          "l": "Och kaptenen steg upp. Han var grå, han var tärd,"
+        },
+        {
+          "c": "        Dm                          E",
+          "l": "stormen tjöt, knappt man hörde hans ord."
+        },
+        {
+          "c": "        Am               E",
+          "l": "När han sa med skälvande röst till sin värd:"
+        },
+        {
+          "c": "            Am          E       Am",
+          "l": "- Karl stod surrad och glömdes ombord!"
+        }
+      ]
+    }
+  ]
+}

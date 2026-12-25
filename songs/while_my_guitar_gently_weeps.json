@@ -1,0 +1,170 @@
+{
+  "title": "While My Guitar Gently Weeps",
+  "artist": "The Beatles",
+  "key": "Am",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Intro",
+      "lines": [
+        {
+          "c": "Am Am/G F#m7b5 Fmaj7",
+          "l": ""
+        },
+        {
+          "c": "Am G D E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "  Am          Am/G         F#m7b5            Fmaj7",
+          "l": "I look at you all, see the love there that's sleeping"
+        },
+        {
+          "c": "Am            G          D Dsus4 D Dsus2 D Esus4 E",
+          "l": "  While my guitar gently weeps"
+        },
+        {
+          "c": "  Am          Am/G         F#m7b5       Fmaj7",
+          "l": "I look at the floor, and I see it needs sweeping"
+        },
+        {
+          "c": "Am            G          C     E",
+          "l": "  Still my guitar gently weeps"
+        }
+      ]
+    },
+    {
+      "label": "Refräng 1",
+      "lines": [
+        {
+          "c": "A              C#m  F#m        C#m",
+          "l": "  I don't know why      nobody told you"
+        },
+        {
+          "c": "Bm                   E Esus4 E",
+          "l": "  How to unfold your love"
+        },
+        {
+          "c": "A              C#m  F#m            C#m",
+          "l": "  I don't know how      someone controlled you"
+        },
+        {
+          "c": "Bm                     E Esus4 E",
+          "l": "  They bought and sold you"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "  Am          Am/G         F#m7b5      Fmaj7",
+          "l": "I look at the world, and I notice it's turning"
+        },
+        {
+          "c": "Am            G          D Dsus4 D Dsus2 D Esus4 E",
+          "l": "  While my guitar gently weeps"
+        },
+        {
+          "c": "     Am       Am/G         F#m7b5    Fmaj7",
+          "l": "With every mistake we must surely be learning"
+        },
+        {
+          "c": "Am            G          C     E",
+          "l": "  Still my guitar gently weeps"
+        }
+      ]
+    },
+    {
+      "label": "Intrumental",
+      "lines": [
+        {
+          "c": "Am Am/G F#m7b5 Fmaj7",
+          "l": ""
+        },
+        {
+          "c": "Am G D E",
+          "l": ""
+        },
+        {
+          "c": "Am Am/G F#m7b5 Fmaj7",
+          "l": ""
+        },
+        {
+          "c": "Am G C E",
+          "l": ""
+        }
+      ]
+    },
+    {
+      "label": "Refräng 2",
+      "lines": [
+        {
+          "c": "A              C#m  F#m            C#m",
+          "l": "  I don't know how      you were diverted"
+        },
+        {
+          "c": "Bm                   E Esus4 E",
+          "l": "  You were perverted too"
+        },
+        {
+          "c": "A              C#m  F#m            C#m",
+          "l": "  I don't know how      you were inverted"
+        },
+        {
+          "c": "Bm               E Esus4 E",
+          "l": "  No one alerted you"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "  Am          Am/G         F#m7b5            Fmaj7",
+          "l": "I look at you all, see the love there that's sleeping"
+        },
+        {
+          "c": "Am            G          D Dsus4 D Dsus2 D Esus4 E",
+          "l": "  While my guitar gently weeps"
+        },
+        {
+          "c": "Am          Am/G       F#m7b5       Fmaj7",
+          "l": "Look at you all..."
+        },
+        {
+          "c": "Am            G          C     E",
+          "l": "  Still my guitar gently weeps"
+        }
+      ]
+    },
+    {
+      "label": "Outro",
+      "lines": [
+        {
+          "c": "Am Am/G F#m7b5 Fmaj7",
+          "l": ""
+        },
+        {
+          "c": "Am G D E",
+          "l": ""
+        },
+        {
+          "c": "Am Am/G F#m7b5 Fmaj7",
+          "l": ""
+        },
+        {
+          "c": "Am G C E",
+          "l": ""
+        }
+      ]
+    }
+  ]
+}

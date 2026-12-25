@@ -1,0 +1,133 @@
+{
+  "title": "Märk Hur Vår Skugga",
+  "artist": "Imperiet",
+  "key": "Em",
+  "timeSignature": "4/4",
+  "difficulty": "Medel",
+  "chordTemplates": {},
+  "sections": [
+    {
+      "label": "Vers 1",
+      "lines": [
+        {
+          "c": "Em             B            Em",
+          "l": "Märk hur vår skugga, märk Movitz mon frère"
+        },
+        {
+          "c": "           Am         B",
+          "l": "Inom ett mörker sig slutar"
+        },
+        {
+          "c": "Em             B        Em         Am",
+          "l": "Hur guld och purpur i skoveln, den där"
+        },
+        {
+          "c": "Em         Am      B   Em",
+          "l": "Byts till grus och klutar"
+        },
+        {
+          "c": "G                       D",
+          "l": "Vinkar Charon från sin brusande älv"
+        },
+        {
+          "c": "Em                     B",
+          "l": "Och tre gånger sen dödgrävaren själv"
+        },
+        {
+          "c": "Em                   B",
+          "l": "Mer du din druva ej kryster"
+        },
+        {
+          "c": "Em         B          Em            Am",
+          "l": "Därföre, Movitz, kom hjälp mig och välv"
+        },
+        {
+          "c": "Em       Am       B   Em",
+          "l": "Gravvård över vår syster"
+        }
+      ]
+    },
+    {
+      "label": "Vers 2",
+      "lines": [
+        {
+          "c": "Em            B           Em",
+          "l": "Lillklockan klämtar till storklockans dön"
+        },
+        {
+          "c": "            Am        B",
+          "l": "Lövad står kantorn i porten"
+        },
+        {
+          "c": "Em           B         Em      Am",
+          "l": "Och vid de skrålande gossarnas bön"
+        },
+        {
+          "c": "Em      Am   B  Em",
+          "l": "Helgar denna orten"
+        },
+        {
+          "c": "G                        D",
+          "l": "Vägen upp till templets griftprydda stad"
+        },
+        {
+          "c": "Em                      B",
+          "l": "Trampas mellan rosors gulnade blad"
+        },
+        {
+          "c": "Em                    B",
+          "l": "Multnade plankor och bårar"
+        },
+        {
+          "c": "Em              B        Em         Am",
+          "l": "Till dess den långa och svartklädda rad"
+        },
+        {
+          "c": "Em         Am       B  Em",
+          "l": "Djupt sig bugar med tårar"
+        }
+      ]
+    },
+    {
+      "label": "Vers 3",
+      "lines": [
+        {
+          "c": "Em            B          Em",
+          "l": "Så gick till vila från slagsmål och bal"
+        },
+        {
+          "c": "           Am          B",
+          "l": "Grälmakar Lövberg din maka"
+        },
+        {
+          "c": "Em           B        Em         Am",
+          "l": "Där, ditåt gräset långhalsig och smal"
+        },
+        {
+          "c": "Em      Am      B Em",
+          "l": "Hon än glor tillbaka"
+        },
+        {
+          "c": "G                      D",
+          "l": "Hon från Dantobommen skildes idag"
+        },
+        {
+          "c": "Em                   B",
+          "l": "Och med henne alla lustiga lag"
+        },
+        {
+          "c": "Em                      B",
+          "l": "Vem skall nu flaskan befalla"
+        },
+        {
+          "c": "Em           B        Em         Am",
+          "l": "Torstig var hon och uttorstig är jag"
+        },
+        {
+          "c": "Em     Am      B  Em",
+          "l": "Vi är torstiga alla"
+        }
+      ]
+    }
+  ]
+}
